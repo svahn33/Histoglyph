@@ -42,3 +42,35 @@ assert.equal(total(perfect),500);
 assert.equal(points({correct:true,hint:true}),75);
 assert.equal(points({correct:false,hints:3}),0);
 assert.deepEqual(stats({"2026-03-28":perfect,"2026-03-29":perfect,"2026-03-30":[]}, "2026-03-30"),{days:2,current:2,best:2,average:500,perfect:2});
+
+import {expansionDate,shift} from "../js/daily.js";
+import {readFileSync} from "node:fs";
+const ranks=JSON.parse(readFileSync(new URL("../data/difficulty.json",import.meta.url)));
+const original=people.filter(p=>!p.added);
+const additions=people.filter(p=>p.added===expansionDate);
+assert.equal(additions.length,502);
+assert.equal(new Set(people.map(p=>p.id)).size,people.length);
+for(const p of additions){
+  assert.equal(p.difficulty,ranks[p.id]);
+  assert.ok(p.portrait && p.source && facts[p.id][2]);
+  assert.ok(p.birth_year<p.death_year);
+  for(const place of [p.birth_place,p.death_place]){
+    assert.ok(place.name && Number.isFinite(place.latitude) && Math.abs(place.latitude)<=90);
+    assert.ok(Number.isFinite(place.longitude) && Math.abs(place.longitude)<=180);
+  }
+}
+for(const [mode,min] of [['easy',65],['medium',105]]){
+  const last=new Map();
+  let shortest=Infinity;
+  for(let i=-110;i<3000;i++){
+    const date=shift(expansionDate,i);
+    const group=challenge(people,date,mode);
+    if(i<0) assert.deepEqual(group,challenge(original,date,mode));
+    for(const person of group){
+      if(i>=0 && last.has(person.id))shortest=Math.min(shortest,i-last.get(person.id));
+      last.set(person.id,i);
+    }
+  }
+  assert.equal(shortest,min);
+  console.log(mode, last.size, "people, minimum interval", shortest, "days");
+}

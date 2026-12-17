@@ -59,11 +59,21 @@ Five correct answers without help earn 500 points. Each hint costs 25 points
 on that person. Older Boolean hint flags count as one hint. Practice uses
 histoglyph.practice.v2.<level> and never changes daily streaks. The archive covers
 today and the prior 34 Stockholm dates. Accuracy groups use birth year.
-All 1,202 people have a role and short biographical note in data/facts.js.
+All 1,704 people have a role and short biographical note in data/facts.js.
 The first 155 were written for levels 1 and 2. Additional notes use structured
 Wikidata statements (CC0), with source links on the answer cards. The Te
 Weherua account uses Te Ara. Historical depictions may be later interpretations.
-The 1,152 local illustrations include 94 Supabase images and Wikimedia Commons
+The 1,654 local illustrations include 94 Supabase images and Wikimedia Commons
 files with source, credit and licence information in data/people.js. Preserve
 these credits and links on redistribution. No live image API is used.
 Run node --test tools/daily.test.mjs after catalog changes.
+
+## December 2026 expansion
+
+From 18 December (Stockholm time), Easy has 329 people and Medium has 529.
+The new group of 502 people is marked with its introduction date in the catalog.
+Within each rank the new group plays first, followed by the old lineup at its
+next scheduled position. Earlier dates retain the old daily schedule. Minimum
+repeat intervals are 65 days on Easy and 105 on Medium. Hard is unchanged.
+The additional entries use Wikidata place coordinates, roles and biographical
+facts, with locally stored Wikimedia Commons illustrations and source links.

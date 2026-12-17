@@ -18,14 +18,31 @@ export const levels = {
   hard: [4, 4, 4, 5, 5]
 };
 
+// Keep earlier daily and archive lineups stable across the catalog expansion.
+export const expansionDate = "2026-12-18";
+const firstDay = Date.parse(expansionDate) / 86400000;
+
+function draw(people, rank, count, day) {
+  const pool = people.filter(p => p.difficulty === rank);
+  const old = shuffled(pool.filter(p => !p.added));
+  const take = (deck, offset) => Array.from({length: count}, (_, i) =>
+    deck[(offset + i) % deck.length]);
+  if (day < firstDay) return take(old, day * count);
+  // New faces first, then resume the previous deck exactly where it left off.
+  // This also extends the interval for people who played before the update.
+  const next = firstDay * count % old.length;
+  const fresh = shuffled(pool.filter(p => p.added === expansionDate));
+  const deck = fresh.concat(old.slice(next), old.slice(0, next));
+  return take(deck, (day - firstDay) * count);
+}
+
 export function challenge(people, date, mode) {
   if (!Object.hasOwn(levels, mode)) throw new Error("Choose a difficulty");
   const day = Date.parse(date) / 86400000;
   const pattern = levels[mode];
   return [...new Set(pattern)].flatMap(rank => {
-    const deck = shuffled(people.filter(p => p.difficulty === rank));
     const count = pattern.filter(n => n === rank).length;
-    return Array.from({length: count}, (_, i) => deck[(day * count + i) % deck.length]);
+    return draw(people, rank, count, day);
   });
 }
 

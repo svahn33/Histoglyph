@@ -5853,5 +5853,2515 @@ export default {
     "Military officer",
     "Serbian Field Marshal. Held office as Chief of the Serbian General Staff.",
     "https://www.wikidata.org/wiki/Q1138038"
+  ],
+  "person-q80048": [
+    "Gangster",
+    "This Chicago crime boss made a fortune selling illegal alcohol during Prohibition. He eventually went to prison for tax evasion.",
+    "https://www.wikidata.org/wiki/Q80048"
+  ],
+  "person-q106481": [
+    "Actor",
+    "This British actor played Hans Gruber in Die Hard and Professor Snape in the Harry Potter films.",
+    "https://www.wikidata.org/wiki/Q106481"
+  ],
+  "person-q15897": [
+    "Singer",
+    "This London singer blended soul and jazz on Back to Black, an album that included the hit Rehab.",
+    "https://www.wikidata.org/wiki/Q15897"
+  ],
+  "person-q55767": [
+    "Writer",
+    "This Swedish author created Pippi Longstocking and wrote about the adventures of the children of Bullerby.",
+    "https://www.wikidata.org/wiki/Q55767"
+  ],
+  "person-q505476": [
+    "DJ and producer",
+    "The Swedish DJ behind Levels mixed electronic dance music with acoustic guitar on Wake Me Up.",
+    "https://www.wikidata.org/wiki/Q505476"
+  ],
+  "person-q213812": [
+    "Baseball player",
+    "He began his major league career as a pitcher before becoming a home-run legend with the New York Yankees.",
+    "https://www.wikidata.org/wiki/Q213812"
+  ],
+  "person-q214565": [
+    "Writer",
+    "British children's writer and illustrator. Known for “The Tale of Peter Rabbit” and “The Tale of Squirrel Nutkin”.",
+    "https://www.wikidata.org/wiki/Q214565"
+  ],
+  "person-q373895": [
+    "Actress",
+    "This American television comedian played Rose Nylund on The Golden Girls and Sue Ann Nivens on The Mary Tyler Moore Show.",
+    "https://www.wikidata.org/wiki/Q373895"
+  ],
+  "person-q44200": [
+    "Gunfighter",
+    "This outlaw fought in the Lincoln County War in New Mexico and was killed by Sheriff Pat Garrett.",
+    "https://www.wikidata.org/wiki/Q44200"
+  ],
+  "person-q455511": [
+    "Painter",
+    "On The Joy of Painting, he showed television audiences how to create landscapes with a palette knife and a few broad brushes.",
+    "https://www.wikidata.org/wiki/Q455511"
+  ],
+  "person-q36184": [
+    "Novelist",
+    "Irish novelist and short story writer. Known for “Dracula” and “Under the Sunset”.",
+    "https://www.wikidata.org/wiki/Q36184"
+  ],
+  "person-q168847": [
+    "Actress",
+    "American actress and singer. Known for “Happy Feet” and “Uptown Girls”.",
+    "https://www.wikidata.org/wiki/Q168847"
+  ],
+  "person-q202285": [
+    "Soldier",
+    "American soldier and showman. Honours include Medal of Honor.",
+    "https://www.wikidata.org/wiki/Q202285"
+  ],
+  "person-q9204": [
+    "Writer",
+    "British writer, lay theologian, and scholar. Known for “The Chronicles of Narnia” and “Mere Christianity”.",
+    "https://www.wikidata.org/wiki/Q9204"
+  ],
+  "person-q108941": [
+    "Actress",
+    "She portrayed Princess Leia in Star Wars and wrote the semi-autobiographical novel Postcards from the Edge.",
+    "https://www.wikidata.org/wiki/Q108941"
+  ],
+  "person-q5066520": [
+    "Actor",
+    "He portrayed baseball pioneer Jackie Robinson in 42 and played the king of Wakanda in Black Panther.",
+    "https://www.wikidata.org/wiki/Q5066520"
+  ],
+  "person-q159694": [
+    "Fashion designer",
+    "His 1947 Paris collection brought full skirts and narrow waists back into fashion in a style called the New Look.",
+    "https://www.wikidata.org/wiki/Q159694"
+  ],
+  "person-q174311": [
+    "Actor",
+    "He played Superman on screen and became an advocate for spinal cord research after a riding accident.",
+    "https://www.wikidata.org/wiki/Q174311"
+  ],
+  "person-q296": [
+    "Painter",
+    "French painter. Known for “Impression, Sunrise” and “Water Lilies”.",
+    "https://www.wikidata.org/wiki/Q296"
+  ],
+  "person-q5383": [
+    "Musician",
+    "This English musician adopted the stage persona Ziggy Stardust and recorded Space Oddity and Heroes.",
+    "https://www.wikidata.org/wiki/Q5383"
+  ],
+  "person-q9685": [
+    "British royal",
+    "She married the future King Charles III in 1981 and later drew attention to the dangers of landmines.",
+    "https://www.wikidata.org/wiki/Q9685"
+  ],
+  "person-q41406": [
+    "Painter",
+    "This Norwegian artist painted The Scream, with its swirling sky and a figure standing on a road overlooking a fjord.",
+    "https://www.wikidata.org/wiki/Q41406"
+  ],
+  "person-q181282": [
+    "Racing driver",
+    "A former racing driver, he founded the Italian sports car company whose emblem is a prancing horse.",
+    "https://www.wikidata.org/wiki/Q181282"
+  ],
+  "person-q311999": [
+    "Entrepreneur",
+    "Italian industrialist, founder of Automobili Lamborghini.",
+    "https://www.wikidata.org/wiki/Q311999"
+  ],
+  "person-q4457": [
+    "Footballer",
+    "He won the football World Cup with West Germany as captain in 1974 and as manager in 1990.",
+    "https://www.wikidata.org/wiki/Q4457"
+  ],
+  "person-q2643": [
+    "Musician",
+    "The lead guitarist of the Beatles wrote Something and Here Comes the Sun.",
+    "https://www.wikidata.org/wiki/Q2643"
+  ],
+  "person-q127318": [
+    "King",
+    "King of Great Britain and Ireland from 1760 to 1820. Held office as King of Ireland.",
+    "https://www.wikidata.org/wiki/Q127318"
+  ],
+  "person-q130311": [
+    "Singer",
+    "He rose to fame with Wham! before releasing the solo album Faith and the hit Freedom! ’90.",
+    "https://www.wikidata.org/wiki/Q130311"
+  ],
+  "person-q83321": [
+    "Writer",
+    "Venetian adventurer and writer. Known for “Histoire de ma vie” and “Story of my flight from the prisons of the Venetian Republic”.",
+    "https://www.wikidata.org/wiki/Q83321"
+  ],
+  "person-q5443": [
+    "Actress",
+    "This Swedish star moved from silent cinema to speaking roles in Hollywood and retired after just a few dozen films.",
+    "https://www.wikidata.org/wiki/Q5443"
+  ],
+  "person-q43989": [
+    "Mystic",
+    "This Siberian mystic gained influence at the Russian court through his relationship with the family of Nicholas II.",
+    "https://www.wikidata.org/wiki/Q43989"
+  ],
+  "person-q36488": [
+    "Inventor",
+    "Italian inventor and radio pioneer. Known for “Vatican Radio”.",
+    "https://www.wikidata.org/wiki/Q36488"
+  ],
+  "person-q52947": [
+    "King",
+    "Elected king in 1523, he ended the Kalmar Union in Sweden and established a hereditary monarchy.",
+    "https://www.wikidata.org/wiki/Q52947"
+  ],
+  "person-q52930": [
+    "King",
+    "This Swedish king founded the Swedish Academy and was shot at a masked ball at the Royal Opera in Stockholm.",
+    "https://www.wikidata.org/wiki/Q52930"
+  ],
+  "person-q131545": [
+    "Escape artist",
+    "This escape artist drew crowds by freeing himself from handcuffs, locked containers and a water-filled tank.",
+    "https://www.wikidata.org/wiki/Q131545"
+  ],
+  "person-q194280": [
+    "Publisher",
+    "He launched Playboy magazine in Chicago in 1953. Marilyn Monroe appeared on its first cover.",
+    "https://www.wikidata.org/wiki/Q194280"
+  ],
+  "person-q82104": [
+    "Author",
+    "The author of Casino Royale drew on his wartime experience in British naval intelligence to create James Bond.",
+    "https://www.wikidata.org/wiki/Q82104"
+  ],
+  "person-q54168": [
+    "Entrepreneur",
+    "American financier, banker, and art collector. Studied at Cheshire Academy.",
+    "https://www.wikidata.org/wiki/Q54168"
+  ],
+  "person-q221048": [
+    "Baseball player",
+    "American baseball player. Associated with nonviolence.",
+    "https://www.wikidata.org/wiki/Q221048"
+  ],
+  "person-q5950": [
+    "Musician",
+    "The singer of I Got You (I Feel Good) helped shape funk with tightly arranged rhythms and energetic stage performances.",
+    "https://www.wikidata.org/wiki/Q5950"
+  ],
+  "person-q83359": [
+    "Actor",
+    "He starred in Rebel Without a Cause and East of Eden before dying in a car crash at age 24.",
+    "https://www.wikidata.org/wiki/Q83359"
+  ],
+  "person-q213626": [
+    "Cowboy",
+    "American outlaw, confederate guerrilla, and train robber.",
+    "https://www.wikidata.org/wiki/Q213626"
+  ],
+  "person-q17163": [
+    "Footballer",
+    "This Dutch footballer helped popularise Total Football at Ajax and later coached Barcelona to its first European Cup.",
+    "https://www.wikidata.org/wiki/Q17163"
+  ],
+  "person-q160278": [
+    "Entrepreneur",
+    "He co-founded Standard Oil and used part of his fortune to support medical research and education.",
+    "https://www.wikidata.org/wiki/Q160278"
+  ],
+  "person-q76716": [
+    "Fashion designer",
+    "Known for dark glasses and a white ponytail, this designer led the fashion houses Chanel and Fendi.",
+    "https://www.wikidata.org/wiki/Q76716"
+  ],
+  "person-q25369": [
+    "Basketball player",
+    "He spent his entire NBA career with the Los Angeles Lakers and won five championships with the team.",
+    "https://www.wikidata.org/wiki/Q25369"
+  ],
+  "person-q16345": [
+    "Actor",
+    "American actor. Known for “Vulcan salute”.",
+    "https://www.wikidata.org/wiki/Q16345"
+  ],
+  "person-q38082": [
+    "Author",
+    "British author and scholar. Known for “Alice's Adventures in Wonderland” and “Through the Looking-Glass”.",
+    "https://www.wikidata.org/wiki/Q38082"
+  ],
+  "person-q37615": [
+    "Opera singer",
+    "This Italian tenor brought opera to stadium audiences as one of the Three Tenors. His signature aria was Nessun dorma.",
+    "https://www.wikidata.org/wiki/Q37615"
+  ],
+  "person-q47152": [
+    "Writer",
+    "As a teenager, she began writing Frankenstein during a stay near Lake Geneva in the summer of 1816.",
+    "https://www.wikidata.org/wiki/Q47152"
+  ],
+  "person-q171758": [
+    "Actor",
+    "He played Chandler Bing for ten seasons on Friends and later wrote a memoir about addiction and recovery.",
+    "https://www.wikidata.org/wiki/Q171758"
+  ],
+  "person-q44473": [
+    "American football player",
+    "The American football star rushed for over 2,000 yards in a single NFL season before turning to acting.",
+    "https://www.wikidata.org/wiki/Q44473"
+  ],
+  "person-q53713": [
+    "Prime Minister",
+    "This Swedish prime minister was shot in central Stockholm in 1986 while walking home from a cinema.",
+    "https://www.wikidata.org/wiki/Q53713"
+  ],
+  "person-q213864": [
+    "Actor",
+    "He played Brian O’Conner, an undercover police officer drawn into street racing in the Fast & Furious films.",
+    "https://www.wikidata.org/wiki/Q213864"
+  ],
+  "person-q7542": [
+    "Musician",
+    "The Minneapolis musician behind Purple Rain played many instruments and once replaced his stage name with a symbol.",
+    "https://www.wikidata.org/wiki/Q7542"
+  ],
+  "person-q10633": [
+    "Queen",
+    "She was married to George VI and remained in London during the Blitz. Her elder daughter became queen in 1952.",
+    "https://www.wikidata.org/wiki/Q10633"
+  ],
+  "person-q544387": [
+    "Singer",
+    "This pianist and singer mixed gospel with rhythm and blues and recorded a celebrated version of Georgia on My Mind.",
+    "https://www.wikidata.org/wiki/Q544387"
+  ],
+  "person-q25161": [
+    "Writer",
+    "He flew fighter planes during World War II before writing children’s books such as Matilda and Charlie and the Chocolate Factory.",
+    "https://www.wikidata.org/wiki/Q25161"
+  ],
+  "person-q134333": [
+    "Actor",
+    "This English actor played James Bond in seven films, beginning with Live and Let Die in 1973.",
+    "https://www.wikidata.org/wiki/Q134333"
+  ],
+  "person-q4573": [
+    "Actor",
+    "The Scottish actor who played James Bond in Dr. No later won an Oscar for The Untouchables.",
+    "https://www.wikidata.org/wiki/Q4573"
+  ],
+  "person-q104049": [
+    "Actor",
+    "Bahamian and American actor and diplomat. Held office as ambassador of the Bahamas.",
+    "https://www.wikidata.org/wiki/Q104049"
+  ],
+  "person-q181900": [
+    "Writer",
+    "Working with artists including Jack Kirby and Steve Ditko, he helped create Spider-Man and the Fantastic Four.",
+    "https://www.wikidata.org/wiki/Q181900"
+  ],
+  "person-q19837": [
+    "Entrepreneur",
+    "He co-founded Apple, helped build Pixar and presented the first iPhone in 2007.",
+    "https://www.wikidata.org/wiki/Q19837"
+  ],
+  "person-q159347": [
+    "Actor",
+    "This actor rode a motorcycle in The Great Escape and drove a Ford Mustang through San Francisco in Bullitt.",
+    "https://www.wikidata.org/wiki/Q159347"
+  ],
+  "person-q218369": [
+    "Association football player",
+    "Swedish football manager. Studied at Örebro University.",
+    "https://www.wikidata.org/wiki/Q218369"
+  ],
+  "person-q46248": [
+    "Author",
+    "English fantasy author. Known for “Good Omens” and “Nation”.",
+    "https://www.wikidata.org/wiki/Q46248"
+  ],
+  "person-q131814": [
+    "Singer",
+    "This singer returned to the top of the charts in the 1980s with What’s Love Got to Do with It.",
+    "https://www.wikidata.org/wiki/Q131814"
+  ],
+  "person-q311655": [
+    "Musician",
+    "American musician. Studied at Gainesville High School (Florida).",
+    "https://www.wikidata.org/wiki/Q311655"
+  ],
+  "person-q692": [
+    "Playwright",
+    "The playwright from Stratford-upon-Avon wrote Hamlet, Macbeth and Romeo and Juliet for the English stage.",
+    "https://www.wikidata.org/wiki/Q692"
+  ],
+  "person-q254": [
+    "Composer",
+    "This composer toured Europe as a child and later wrote The Magic Flute and The Marriage of Figaro.",
+    "https://www.wikidata.org/wiki/Q254"
+  ],
+  "person-q1631": [
+    "Singer",
+    "Known as the Little Sparrow, this French singer made La Vie en rose and Non, je ne regrette rien famous.",
+    "https://www.wikidata.org/wiki/Q1631"
+  ],
+  "person-q207036": [
+    "Author",
+    "British author known for creating Winnie-the-Pooh. Known for “Winnie-the-Pooh”.",
+    "https://www.wikidata.org/wiki/Q207036"
+  ],
+  "person-q28085": [
+    "Politician",
+    "German-Austrian SS officer and one of the major organizers of the Holocaust. Held office as Lieutenant Colonel.",
+    "https://www.wikidata.org/wiki/Q28085"
+  ],
+  "person-q81447": [
+    "Author",
+    "British author. Known for “Brave New World” and “Time Must Have a Stop”.",
+    "https://www.wikidata.org/wiki/Q81447"
+  ],
+  "person-q83171": [
+    "Emperor",
+    "The 12th Emperor of Russia. Honours include Knight of the Order of the Holy Spirit.",
+    "https://www.wikidata.org/wiki/Q83171"
+  ],
+  "person-q76323": [
+    "Meteorologist",
+    "German climatologist and geophysicist. Known for “The Origin of continents and oceans”.",
+    "https://www.wikidata.org/wiki/Q76323"
+  ],
+  "person-q82840": [
+    "Architect",
+    "Finnish architect and designer. Known for “Vyborg Library” and “Finlandia Hall”.",
+    "https://www.wikidata.org/wiki/Q82840"
+  ],
+  "person-q81130": [
+    "Astronomer",
+    "This Swedish astronomer proposed a temperature scale with 100 steps between the freezing and boiling points of water.",
+    "https://www.wikidata.org/wiki/Q81130"
+  ],
+  "person-q208591": [
+    "Politician",
+    "This Swedish foreign minister campaigned for Sweden to adopt the euro before her assassination in 2003.",
+    "https://www.wikidata.org/wiki/Q208591"
+  ],
+  "person-q80823": [
+    "Queen",
+    "Her marriage to Henry VIII helped bring about England’s break with Rome. Her daughter became Elizabeth I.",
+    "https://www.wikidata.org/wiki/Q80823"
+  ],
+  "person-q426582": [
+    "Cook",
+    "American chef and television personality. Known for “Kitchen Confidential” and “A Cook's Tour”.",
+    "https://www.wikidata.org/wiki/Q426582"
+  ],
+  "person-q83484": [
+    "Actor",
+    "Mexican and American actor. Studied at Stella Adler Studio of Acting.",
+    "https://www.wikidata.org/wiki/Q83484"
+  ],
+  "person-q25328": [
+    "Architect",
+    "Catalan architect. Known for “Casa Milà” and “Basilica and Expiatory Church of the Holy Family”.",
+    "https://www.wikidata.org/wiki/Q25328"
+  ],
+  "person-q26702": [
+    "Politician",
+    "French clergyman, cardinal, noble and statesman. Held office as Roman Catholic Bishop of Luçon.",
+    "https://www.wikidata.org/wiki/Q26702"
+  ],
+  "person-q7724": [
+    "Writer",
+    "The author of The Red Room also wrote the plays Miss Julie and A Dream Play.",
+    "https://www.wikidata.org/wiki/Q7724"
+  ],
+  "person-q30755": [
+    "Sculptor",
+    "French sculptor. Known for “The Thinker” and “The Age of Bronze”.",
+    "https://www.wikidata.org/wiki/Q30755"
+  ],
+  "person-q213647": [
+    "Singer",
+    "American soul singer. Studied at Jefferson High School (Los Angeles).",
+    "https://www.wikidata.org/wiki/Q213647"
+  ],
+  "person-q71206": [
+    "Actress",
+    "American actress. Studied at Cushing Academy.",
+    "https://www.wikidata.org/wiki/Q71206"
+  ],
+  "person-q104358": [
+    "Singer",
+    "American jazz singer. Known for “God Bless the Child”.",
+    "https://www.wikidata.org/wiki/Q104358"
+  ],
+  "person-q5977": [
+    "Singer",
+    "American rock and roll singer. Studied at Lubbock High School.",
+    "https://www.wikidata.org/wiki/Q5977"
+  ],
+  "person-q103949": [
+    "Actor",
+    "American actor, comedian and filmmaker. Known for “Sherlock, Jr.” and “The General”.",
+    "https://www.wikidata.org/wiki/Q103949"
+  ],
+  "person-q42207": [
+    "Painter",
+    "Italian painter. Known for “Supper at Emmaus” and “Amor Vincit Omnia”.",
+    "https://www.wikidata.org/wiki/Q42207"
+  ],
+  "person-q52934": [
+    "King",
+    "He became king at fifteen and led Swedish armies during the Great Northern War until his death in Norway in 1718.",
+    "https://www.wikidata.org/wiki/Q52934"
+  ],
+  "person-q83410": [
+    "Actor",
+    "British-American actor. Known for “The Philadelphia Story” and “North by Northwest”.",
+    "https://www.wikidata.org/wiki/Q83410"
+  ],
+  "person-q162819": [
+    "Diplomat",
+    "First wife of Henry VIII of England. Held office as Ambassador of the Kingdom of Spain to the Kingdom of England.",
+    "https://www.wikidata.org/wiki/Q162819"
+  ],
+  "person-q1618": [
+    "Aviator",
+    "He flew the Spirit of St. Louis alone from New York to Paris in 1927 without stopping.",
+    "https://www.wikidata.org/wiki/Q1618"
+  ],
+  "person-q127332": [
+    "Novelist",
+    "British novelist and poet. Known for “Jane Eyre” and “Villette”.",
+    "https://www.wikidata.org/wiki/Q127332"
+  ],
+  "person-q19198": [
+    "Singer",
+    "American singer, songwriter and musician. Studied at James Madison High School.",
+    "https://www.wikidata.org/wiki/Q19198"
+  ],
+  "person-q270935": [
+    "Musician",
+    "American musician. Studied at Shorewood High School.",
+    "https://www.wikidata.org/wiki/Q270935"
+  ],
+  "person-q52937": [
+    "Queen",
+    "Queen of Sweden, ruled from 1632 until abdication in 1654.",
+    "https://www.wikidata.org/wiki/Q52937"
+  ],
+  "person-q180338": [
+    "Actor",
+    "English actor and singer. Studied at Wellington College.",
+    "https://www.wikidata.org/wiki/Q180338"
+  ],
+  "person-q190523": [
+    "Actor",
+    "Canadian actor. Studied at McGill University.",
+    "https://www.wikidata.org/wiki/Q190523"
+  ],
+  "person-q5921": [
+    "Musician",
+    "American musician. Known for “Johnny B. Goode” and “Maybellene”.",
+    "https://www.wikidata.org/wiki/Q5921"
+  ],
+  "person-q982319": [
+    "Singer-songwriter",
+    "Dutch-Swedish troubadour. Honours include Evert Taube scholarship.",
+    "https://www.wikidata.org/wiki/Q982319"
+  ],
+  "person-q1267": [
+    "Diplomat",
+    "Swedish diplomat, economist, and author. Held office as United Nations Secretary-General.",
+    "https://www.wikidata.org/wiki/Q1267"
+  ],
+  "person-q48373": [
+    "Explorer",
+    "Scottish missionary and explorer. Studied at University of Glasgow.",
+    "https://www.wikidata.org/wiki/Q48373"
+  ],
+  "person-q541599": [
+    "Musician",
+    "This Irish singer fronted the Cranberries and wrote Zombie in response to a bombing in Warrington.",
+    "https://www.wikidata.org/wiki/Q541599"
+  ],
+  "person-q908933": [
+    "Singer",
+    "American singer. Honours include star on Hollywood Walk of Fame.",
+    "https://www.wikidata.org/wiki/Q908933"
+  ],
+  "person-q104372": [
+    "Actress",
+    "American actress and singer. Known for “Qué Será, Será”.",
+    "https://www.wikidata.org/wiki/Q104372"
+  ],
+  "person-q42": [
+    "Writer",
+    "British science fiction writer and humorist. Known for “The Hitchhiker's Guide to the Galaxy” and “Dirk Gently series”.",
+    "https://www.wikidata.org/wiki/Q42"
+  ],
+  "person-q298685": [
+    "Author",
+    "He used playful rhymes and invented creatures to help children learn to read in books such as The Cat in the Hat.",
+    "https://www.wikidata.org/wiki/Q298685"
+  ],
+  "person-q4030": [
+    "Composer",
+    "American jazz pianist and composer. Known for “Just Squeeze Me (But Please Don't Tease Me)” and “It Don't Mean a Thing”.",
+    "https://www.wikidata.org/wiki/Q4030"
+  ],
+  "person-q36804": [
+    "Rapper",
+    "American rapper. Studied at Truro Learning Academy.",
+    "https://www.wikidata.org/wiki/Q36804"
+  ],
+  "person-q46373": [
+    "Artist",
+    "French Impressionist artist. Known for “Count Lepic and His Daughters” and “After a Bath. Woman Drying the Back of her Neck.”.",
+    "https://www.wikidata.org/wiki/Q46373"
+  ],
+  "person-q590227": [
+    "King",
+    "King of the United Kingdom in 1936. Held office as Monarch of the United Kingdom.",
+    "https://www.wikidata.org/wiki/Q590227"
+  ],
+  "person-q34851": [
+    "Actress",
+    "She played Cleopatra on screen and later became a leading fundraiser for AIDS research.",
+    "https://www.wikidata.org/wiki/Q34851"
+  ],
+  "person-q1768": [
+    "Singer",
+    "American jazz singer. Honours include Presidential Medal of Freedom.",
+    "https://www.wikidata.org/wiki/Q1768"
+  ],
+  "person-q80137": [
+    "Novelist",
+    "English novelist and poet. Known for “Wuthering Heights” and “Poems by Currer, Ellis, and Acton Bell”.",
+    "https://www.wikidata.org/wiki/Q80137"
+  ],
+  "person-q23848": [
+    "Composer",
+    "Italian composer, orchestrator and conductor. Known for “Il buono, il brutto, il cattivo” and “Once Upon a Time in the West”.",
+    "https://www.wikidata.org/wiki/Q23848"
+  ],
+  "person-q957543": [
+    "Explorer",
+    "Anglo-Irish Antarctic explorer. Studied at Dulwich College.",
+    "https://www.wikidata.org/wiki/Q957543"
+  ],
+  "person-q182725": [
+    "Singer",
+    "American singer. Studied at Jefferson High School (Los Angeles).",
+    "https://www.wikidata.org/wiki/Q182725"
+  ],
+  "person-q76433": [
+    "Photographer",
+    "A photographer’s assistant in Munich, she married Adolf Hitler in Berlin shortly before their deaths in 1945.",
+    "https://www.wikidata.org/wiki/Q76433"
+  ],
+  "person-q455625": [
+    "Author",
+    "Swedish author, artist, composer and singer. Known for “Rönnerdahl”.",
+    "https://www.wikidata.org/wiki/Q455625"
+  ],
+  "person-q57249": [
+    "Inventor",
+    "Austrian-born German automotive engineer, inventor. Held office as co-founder.",
+    "https://www.wikidata.org/wiki/Q57249"
+  ],
+  "person-q123280": [
+    "Biologist",
+    "British molecular biologist, biophysicist, neuroscientist; co-discoverer of the structure of DNA. Known for “Life Itself: Its Origin and Nature”.",
+    "https://www.wikidata.org/wiki/Q123280"
+  ],
+  "person-q36517": [
+    "Explorer",
+    "English sailor and privateer (c. 1540 – 1596). Honours include Knight Bachelor.",
+    "https://www.wikidata.org/wiki/Q36517"
+  ],
+  "person-q41309": [
+    "Composer",
+    "Hungarian romantic composer and virtuoso pianist. Known for “Hamlet” and “Dante Symphony”.",
+    "https://www.wikidata.org/wiki/Q41309"
+  ],
+  "person-q100937": [
+    "Dancer",
+    "American dancer, choreographer, actor, and singer. Honours include Golden Globe Award for Best Actor – Motion Picture Musical or Comedy.",
+    "https://www.wikidata.org/wiki/Q100937"
+  ],
+  "person-q33550": [
+    "King",
+    "King of Prussia from 1740 to 1786. Held office as Prince-Elector.",
+    "https://www.wikidata.org/wiki/Q33550"
+  ],
+  "person-q72292": [
+    "Explorer",
+    "Norwegian polar explorer. Held office as United Nations High Commissioner for Refugees.",
+    "https://www.wikidata.org/wiki/Q72292"
+  ],
+  "person-q73089": [
+    "Dancer",
+    "American dancer, actor, singer, director and choreographer. Studied at University of Pittsburgh.",
+    "https://www.wikidata.org/wiki/Q73089"
+  ],
+  "person-q191966": [
+    "Actor",
+    "American actor. Studied at University of Iowa.",
+    "https://www.wikidata.org/wiki/Q191966"
+  ],
+  "person-q131333": [
+    "Novelist",
+    "English novelist, essayist, poet and journalist. Known for “The Mill on the Floss” and “Silas Marner”.",
+    "https://www.wikidata.org/wiki/Q131333"
+  ],
+  "person-q123829": [
+    "Composer",
+    "American composer and pianist. Known for “The Man I Love” and “Rhapsody in Blue”.",
+    "https://www.wikidata.org/wiki/Q123829"
+  ],
+  "person-q7311": [
+    "Composer",
+    "Italian opera composer. Known for “La bohème” and “Tosca”.",
+    "https://www.wikidata.org/wiki/Q7311"
+  ],
+  "person-q95089": [
+    "Actress",
+    "American actress and dancer. Known for “The Gay Divorcee” and “Top Hat”.",
+    "https://www.wikidata.org/wiki/Q95089"
+  ],
+  "person-q103846": [
+    "Comedian",
+    "American comedian. Known for “Duck Soup” and “Animal Crackers”.",
+    "https://www.wikidata.org/wiki/Q103846"
+  ],
+  "person-q52890": [
+    "King",
+    "King of Sweden from 1907 to 1950. Held office as crown prince.",
+    "https://www.wikidata.org/wiki/Q52890"
+  ],
+  "person-q34661": [
+    "Painter",
+    "Austrian symbolist painter. Known for “Portrait of Adele Bloch-Bauer I” and “Beethoven Frieze”.",
+    "https://www.wikidata.org/wiki/Q34661"
+  ],
+  "person-q7304": [
+    "Composer",
+    "Austrian late-Romantic composer. Known for “Symphony No. 1” and “Symphony No. 8”.",
+    "https://www.wikidata.org/wiki/Q7304"
+  ],
+  "person-q13898": [
+    "Military personnel",
+    "English member of the Gunpowder Plot of 1605. Studied at St Peter's School.",
+    "https://www.wikidata.org/wiki/Q13898"
+  ],
+  "person-q182658": [
+    "Novelist",
+    "American novelist. Known for “To Kill a Mockingbird” and “Go Set a Watchman”.",
+    "https://www.wikidata.org/wiki/Q182658"
+  ],
+  "person-q17141": [
+    "Politician",
+    "American politician and gay rights activist. Studied at State University of New York at Albany.",
+    "https://www.wikidata.org/wiki/Q17141"
+  ],
+  "person-q43067": [
+    "Politician",
+    "German Nazi politician; leader of the German SS & main architect of the Holocaust. Held office as Reichsführer-SS.",
+    "https://www.wikidata.org/wiki/Q43067"
+  ],
+  "person-q193346": [
+    "Writer",
+    "Swedish writer, human rights activist and dramatist. Known for “Faceless Killers” and “The Dogs of Riga”.",
+    "https://www.wikidata.org/wiki/Q193346"
+  ],
+  "person-q82445": [
+    "Painter",
+    "French painter and illustrator. Known for “At the Moulin Rouge” and “Le Lit”.",
+    "https://www.wikidata.org/wiki/Q82445"
+  ],
+  "person-q66107": [
+    "Diplomat",
+    "American diplomat and geopolitical advisor, served as U.S. Secretary of State from 1973 to 1977. Held office as United States National Security Advisor.",
+    "https://www.wikidata.org/wiki/Q66107"
+  ],
+  "person-q516276": [
+    "Entrepreneur",
+    "English engineer, car designer, co-founder of Rolls-Royce. Honours include Officer of the Order of the British Empire.",
+    "https://www.wikidata.org/wiki/Q516276"
+  ],
+  "person-q131581": [
+    "King",
+    "King of England from 1413 to 1422. Held office as Lord of Ireland.",
+    "https://www.wikidata.org/wiki/Q131581"
+  ],
+  "person-q189081": [
+    "Film producer",
+    "American aviator, engineer, industrialist, and film producer. Studied at California Institute of Technology.",
+    "https://www.wikidata.org/wiki/Q189081"
+  ],
+  "person-q216932": [
+    "Entrepreneur",
+    "This Swedish entrepreneur founded IKEA at age 17 and built a global business around flat-pack furniture.",
+    "https://www.wikidata.org/wiki/Q216932"
+  ],
+  "person-q7996": [
+    "Politician",
+    "Tsar of all Russia from 1547 to 1584. Held office as Sovereign of all Russia.",
+    "https://www.wikidata.org/wiki/Q7996"
+  ],
+  "person-q165421": [
+    "First lady",
+    "As first lady, she oversaw a restoration of the White House and gave television viewers a tour in 1962.",
+    "https://www.wikidata.org/wiki/Q165421"
+  ],
+  "person-q83233": [
+    "Filmmaker",
+    "French naval officer, oceanographer, filmmaker and author. Held office as museum director.",
+    "https://www.wikidata.org/wiki/Q83233"
+  ],
+  "person-q203960": [
+    "Actor",
+    "His deep voice brought Darth Vader to life in Star Wars and Mufasa in The Lion King.",
+    "https://www.wikidata.org/wiki/Q203960"
+  ],
+  "person-q308722": [
+    "Actor",
+    "American actor. Studied at Rutgers University.",
+    "https://www.wikidata.org/wiki/Q308722"
+  ],
+  "person-q102462": [
+    "Actor",
+    "American actor and military officer. Known for “It's a Wonderful Life” and “Vertigo”.",
+    "https://www.wikidata.org/wiki/Q102462"
+  ],
+  "person-q1514": [
+    "Singer",
+    "American singer. Known for “Me and Bobby McGee” and “Mercedes Benz”.",
+    "https://www.wikidata.org/wiki/Q1514"
+  ],
+  "person-q45682": [
+    "Composer",
+    "Finnish composer. Known for “Finlandia” and “Kullervo”.",
+    "https://www.wikidata.org/wiki/Q45682"
+  ],
+  "person-q464277": [
+    "Singer",
+    "American singer-songwriter. Studied at Villanova University.",
+    "https://www.wikidata.org/wiki/Q464277"
+  ],
+  "person-q191037": [
+    "Television director",
+    "American puppeteer. Known for “The Muppets” and “Fraggle Rock”.",
+    "https://www.wikidata.org/wiki/Q191037"
+  ],
+  "person-q83309": [
+    "Composer",
+    "Austrian composer. Known for “The Gypsy Baron” and “Die Fledermaus”.",
+    "https://www.wikidata.org/wiki/Q83309"
+  ],
+  "person-q41264": [
+    "Painter",
+    "Dutch painter. Known for “Diana and her Nymphs” and “The Geographer”.",
+    "https://www.wikidata.org/wiki/Q41264"
+  ],
+  "person-q218532": [
+    "Actor",
+    "Canadian actor. Studied at McMaster University.",
+    "https://www.wikidata.org/wiki/Q218532"
+  ],
+  "person-q7346": [
+    "Jazz saxophonist",
+    "American jazz saxophonist. Known for “A Love Supreme” and “Giant Steps”.",
+    "https://www.wikidata.org/wiki/Q7346"
+  ],
+  "person-q105460": [
+    "Singer",
+    "American singer. Known for “Take Me Home, Country Roads”.",
+    "https://www.wikidata.org/wiki/Q105460"
+  ],
+  "person-q182642": [
+    "Astronaut",
+    "American astronaut and politician. Held office as United States senator.",
+    "https://www.wikidata.org/wiki/Q182642"
+  ],
+  "person-q82083": [
+    "Poet",
+    "English Romantic poet. Associated with Romanticism.",
+    "https://www.wikidata.org/wiki/Q82083"
+  ],
+  "person-q57109": [
+    "Military Officer",
+    "Nazi SS doctor and Military Officer at Auschwitz. Studied at LMU Munich.",
+    "https://www.wikidata.org/wiki/Q57109"
+  ],
+  "person-q41749": [
+    "Politician",
+    "Nazi politician and Propaganda Minister. Held office as Reich Chancellor.",
+    "https://www.wikidata.org/wiki/Q41749"
+  ],
+  "person-q171480": [
+    "Art collector",
+    "Empress consort of the French from 1804 to 1814. Honours include Order of Queen Maria Luisa.",
+    "https://www.wikidata.org/wiki/Q171480"
+  ],
+  "person-q52151598": [
+    "Rapper",
+    "American rapper and singer. Studied at Homewood-Flossmoor High School.",
+    "https://www.wikidata.org/wiki/Q52151598"
+  ],
+  "person-q214477": [
+    "Writer",
+    "American chef. Known for “The French Chef” and “Mastering the Art of French Cooking”.",
+    "https://www.wikidata.org/wiki/Q214477"
+  ],
+  "person-q1250861": [
+    "Singer",
+    "American singer and drummer. Studied at Downey High School.",
+    "https://www.wikidata.org/wiki/Q1250861"
+  ],
+  "person-q217160": [
+    "Singer",
+    "American country singer. Studied at University of Houston.",
+    "https://www.wikidata.org/wiki/Q217160"
+  ],
+  "person-q40826": [
+    "Novelist",
+    "Norwegian novelist. Known for “Hunger” and “Growth of the Soil”.",
+    "https://www.wikidata.org/wiki/Q40826"
+  ],
+  "person-q207544": [
+    "Author",
+    "American author of children's books. Known for “The Wonderful Wizard of Oz” and “The Marvelous Land of Oz”.",
+    "https://www.wikidata.org/wiki/Q207544"
+  ],
+  "person-q162356": [
+    "Queen",
+    "Queen of England and Ireland in July 1553. Held office as Monarch of England.",
+    "https://www.wikidata.org/wiki/Q162356"
+  ],
+  "person-q104000": [
+    "Actress",
+    "American actress. Studied at American Academy of Dramatic Arts.",
+    "https://www.wikidata.org/wiki/Q104000"
+  ],
+  "person-q4724": [
+    "Architect",
+    "Swiss-French architect, designer, urbanist, and writer. Known for “Notre Dame du Haut” and “Villa Savoye”.",
+    "https://www.wikidata.org/wiki/Q4724"
+  ],
+  "person-q152505": [
+    "Composer",
+    "American conductor and composer. Known for “Symphony No. 1” and “Symphony No. 2”.",
+    "https://www.wikidata.org/wiki/Q152505"
+  ],
+  "person-q189080": [
+    "Musician",
+    "American rock musician. Known for “Walk on the Wild Side” and “Transformer”.",
+    "https://www.wikidata.org/wiki/Q189080"
+  ],
+  "person-q7738": [
+    "King",
+    "King of France and Navarre 1715 to 1774. Honours include Knight of the Order of the Golden Fleece.",
+    "https://www.wikidata.org/wiki/Q7738"
+  ],
+  "person-q324726": [
+    "Rapper",
+    "American rapper. Studied at Taylor Allderdice High School.",
+    "https://www.wikidata.org/wiki/Q324726"
+  ],
+  "person-q174438": [
+    "Diplomat",
+    "United States Secretary of State from 1997 to 2001. Held office as United States Ambassador to the United Nations.",
+    "https://www.wikidata.org/wiki/Q174438"
+  ],
+  "person-q172653": [
+    "Actress",
+    "English actress. Studied at Oxford High School.",
+    "https://www.wikidata.org/wiki/Q172653"
+  ],
+  "person-q128297": [
+    "Opera singer",
+    "American-Greek operatic soprano. Studied at Athens Conservatoire.",
+    "https://www.wikidata.org/wiki/Q128297"
+  ],
+  "person-q184841": [
+    "Singer",
+    "She formed the Swedish duo Roxette with Per Gessle and sang It Must Have Been Love.",
+    "https://www.wikidata.org/wiki/Q184841"
+  ],
+  "person-q189758": [
+    "Singer",
+    "American R&B and soul singer. Studied at William Syphax School.",
+    "https://www.wikidata.org/wiki/Q189758"
+  ],
+  "person-q82674": [
+    "Queen",
+    "Queen of England and Ireland from 1553 to 1558. Held office as Monarch of England.",
+    "https://www.wikidata.org/wiki/Q82674"
+  ],
+  "person-q104859": [
+    "Astronaut",
+    "As command module pilot on Apollo 11, he orbited the Moon alone while his two crewmates walked on its surface.",
+    "https://www.wikidata.org/wiki/Q104859"
+  ],
+  "person-q93341": [
+    "Composer",
+    "American jazz trumpeter, bandleader, and composer. Studied at Juilliard School.",
+    "https://www.wikidata.org/wiki/Q93341"
+  ],
+  "person-q66075": [
+    "Composer",
+    "Italian violinist and composer. Known for “24 Caprices for Solo Violin” and “Violin Concerto No. 1”.",
+    "https://www.wikidata.org/wiki/Q66075"
+  ],
+  "person-q174957": [
+    "Singer",
+    "American singer, songwriter and pianist and civil rights activist. Known for “Feeling Good” and “To Be Young, Gifted and Black”.",
+    "https://www.wikidata.org/wiki/Q174957"
+  ],
+  "person-q44279": [
+    "Military leader",
+    "He commanded Parliamentary troops during the English Civil Wars and later ruled as Lord Protector.",
+    "https://www.wikidata.org/wiki/Q44279"
+  ],
+  "person-q185165": [
+    "Singer",
+    "British and Australian singer. Known for “Xanadu” and “Twist of Fate”.",
+    "https://www.wikidata.org/wiki/Q185165"
+  ],
+  "person-q105349": [
+    "Jazz pianist",
+    "Canadian jazz pianist. Studied at The Royal Conservatory of Music.",
+    "https://www.wikidata.org/wiki/Q105349"
+  ],
+  "person-q217839": [
+    "Singer",
+    "American singer and songwriter. Studied at Ballard-Hudson High School.",
+    "https://www.wikidata.org/wiki/Q217839"
+  ],
+  "person-q49004": [
+    "Actor",
+    "American actor, producer, singer and dancer. Studied at Coastal Carolina University.",
+    "https://www.wikidata.org/wiki/Q49004"
+  ],
+  "person-q35548": [
+    "Painter",
+    "French painter. Known for “The Card Players” and “Mont Sainte-Victoire”.",
+    "https://www.wikidata.org/wiki/Q35548"
+  ],
+  "person-q37693": [
+    "Painter",
+    "French painter and printmaker. Known for “The Yellow Christ” and “Manaò tupapaú”.",
+    "https://www.wikidata.org/wiki/Q37693"
+  ],
+  "person-q93343": [
+    "Poet",
+    "British Romantic poet. Known for “Ozymandias” and “Love's Philosophy”.",
+    "https://www.wikidata.org/wiki/Q93343"
+  ],
+  "person-q177984": [
+    "Actor",
+    "British actor and comedian. Studied at St Aloysius RC College.",
+    "https://www.wikidata.org/wiki/Q177984"
+  ],
+  "person-q180560": [
+    "Actor",
+    "American actor. Studied at New York University Tisch School of the Arts.",
+    "https://www.wikidata.org/wiki/Q180560"
+  ],
+  "person-q39931": [
+    "Painter",
+    "French painter and sculptor. Known for “Bal du moulin de la Galette” and “Luncheon of the Boating Party”.",
+    "https://www.wikidata.org/wiki/Q39931"
+  ],
+  "person-q152245": [
+    "Queen",
+    "Consort of Queen Victoria from 1840 to 1861. Held office as Chancellor of the University of Cambridge.",
+    "https://www.wikidata.org/wiki/Q152245"
+  ],
+  "person-q80976": [
+    "Naval officer and royal consort",
+    "This former naval officer married the future Elizabeth II and founded an award programme for young people in 1956.",
+    "https://www.wikidata.org/wiki/Q80976"
+  ],
+  "person-q60039": [
+    "Architect",
+    "German Nazi SS and Gestapo police official and main architect of the Holocaust Genocide. Held office as President of Interpol.",
+    "https://www.wikidata.org/wiki/Q60039"
+  ],
+  "person-q7836": [
+    "Painter",
+    "Belgian surrealist. Known for “The Treachery of Images” and “The Mysteries of the Horizon”.",
+    "https://www.wikidata.org/wiki/Q7836"
+  ],
+  "person-q51506": [
+    "Actor",
+    "He directed the Oscar-winning film Gandhi and played the creator of a dinosaur theme park in Jurassic Park.",
+    "https://www.wikidata.org/wiki/Q51506"
+  ],
+  "person-q151973": [
+    "Actor",
+    "This Welsh actor starred opposite Elizabeth Taylor in Cleopatra and Who’s Afraid of Virginia Woolf?",
+    "https://www.wikidata.org/wiki/Q151973"
+  ],
+  "person-q42745": [
+    "Actress",
+    "American actress. Known for “Gilda” and “The Lady from Shanghai”.",
+    "https://www.wikidata.org/wiki/Q42745"
+  ],
+  "person-q25310": [
+    "Politician",
+    "American politician and lawyer. Held office as United States Attorney General.",
+    "https://www.wikidata.org/wiki/Q25310"
+  ],
+  "person-q102527": [
+    "Explorer",
+    "Royal Navy officer and explorer. Studied at Stubbington House School.",
+    "https://www.wikidata.org/wiki/Q102527"
+  ],
+  "person-q187312": [
+    "King",
+    "King of Scotland. Held office as Earl of Carrick.",
+    "https://www.wikidata.org/wiki/Q187312"
+  ],
+  "person-q184378": [
+    "Actor",
+    "American actor. Studied at New Trier High School.",
+    "https://www.wikidata.org/wiki/Q184378"
+  ],
+  "person-q7474": [
+    "Chemist",
+    "British chemist, biophysicist, and X-ray crystallographer. Studied at University of Cambridge.",
+    "https://www.wikidata.org/wiki/Q7474"
+  ],
+  "person-q188426": [
+    "Musician",
+    "American musician. Known for “Only the Lonely (Know the Way I Feel)” and “Crying”.",
+    "https://www.wikidata.org/wiki/Q188426"
+  ],
+  "person-q34743": [
+    "Writer",
+    "English writer and poet. Known for “The Jungle Book” and “Kim”.",
+    "https://www.wikidata.org/wiki/Q34743"
+  ],
+  "person-q49285": [
+    "Astronaut",
+    "American astronaut and physicist. Studied at Stanford University.",
+    "https://www.wikidata.org/wiki/Q49285"
+  ],
+  "person-q44519": [
+    "Writer",
+    "The author of The Wonderful Adventures of Nils became the first woman to receive the Nobel Prize in Literature.",
+    "https://www.wikidata.org/wiki/Q44519"
+  ],
+  "person-q182580": [
+    "Actress",
+    "American actress and diplomat. Held office as United States Ambassador to Czechoslovakia.",
+    "https://www.wikidata.org/wiki/Q182580"
+  ],
+  "person-q80889": [
+    "Writer",
+    "Norwegian writer. Known for “Kristin Lavransdatter” and “Jenny”.",
+    "https://www.wikidata.org/wiki/Q80889"
+  ],
+  "person-q193982": [
+    "Singer",
+    "Irish singer-songwriter. Known for “Nothing Compares 2 U”.",
+    "https://www.wikidata.org/wiki/Q193982"
+  ],
+  "person-q173061": [
+    "Musician",
+    "British musician. Studied at Anglia Ruskin University.",
+    "https://www.wikidata.org/wiki/Q173061"
+  ],
+  "person-q133054": [
+    "Poet",
+    "American poet and writer. Known for “The Bell Jar” and “Ariel”.",
+    "https://www.wikidata.org/wiki/Q133054"
+  ],
+  "person-q134549": [
+    "Politician",
+    "United States Senator from Massachusetts from 1962 to 2009. Held office as district attorney.",
+    "https://www.wikidata.org/wiki/Q134549"
+  ],
+  "person-q179157": [
+    "Rapper",
+    "This Brooklyn rapper released Ready to Die in 1994. His second album, Life After Death, appeared shortly after his murder.",
+    "https://www.wikidata.org/wiki/Q179157"
+  ],
+  "person-q294435": [
+    "Politician",
+    "English statesman and politician. Held office as Lord Great Chamberlain.",
+    "https://www.wikidata.org/wiki/Q294435"
+  ],
+  "person-q102071": [
+    "Writer",
+    "This Finnish artist and writer created the Moomins and wrote their adventures in Swedish.",
+    "https://www.wikidata.org/wiki/Q102071"
+  ],
+  "person-q134180": [
+    "Writer",
+    "American writer. Known for “In Cold Blood” and “Breakfast at Tiffany's”.",
+    "https://www.wikidata.org/wiki/Q134180"
+  ],
+  "person-q189144": [
+    "Soldier",
+    "English statesman, soldier and writer. Studied at Oriel College.",
+    "https://www.wikidata.org/wiki/Q189144"
+  ],
+  "person-q57384": [
+    "Architect",
+    "German and later American aerospace engineer and space architect. Studied at ETH Zurich.",
+    "https://www.wikidata.org/wiki/Q57384"
+  ],
+  "person-q40599": [
+    "Painter",
+    "French painter. Known for “Luncheon on the Grass” and “Olympia”.",
+    "https://www.wikidata.org/wiki/Q40599"
+  ],
+  "person-q23357": [
+    "Psychologist",
+    "American psychologist. Known for “A theory of human motivation”.",
+    "https://www.wikidata.org/wiki/Q23357"
+  ],
+  "person-q7259": [
+    "Mathematician",
+    "Her notes on Charles Babbage’s proposed Analytical Engine included an algorithm for calculating Bernoulli numbers.",
+    "https://www.wikidata.org/wiki/Q7259"
+  ],
+  "person-q174979": [
+    "Astronaut",
+    "American astronaut, first American in space, lunar explorer. Held office as Chief of the Astronaut Office.",
+    "https://www.wikidata.org/wiki/Q174979"
+  ],
+  "person-q206685": [
+    "Artist",
+    "French comic book artist. Known for “Asterix” and “Tanguy et Laverdure”.",
+    "https://www.wikidata.org/wiki/Q206685"
+  ],
+  "person-q171834": [
+    "Politician",
+    "Italian politician. Held office as Prime Minister of Italy.",
+    "https://www.wikidata.org/wiki/Q171834"
+  ],
+  "person-q680": [
+    "Physicist",
+    "Italian chemist and physicist. Held office as senator.",
+    "https://www.wikidata.org/wiki/Q680"
+  ],
+  "person-q6694": [
+    "Explorer",
+    "Prussian geographer, naturalist and explorer. Known for “Aspects of nature” and “Cosmos”.",
+    "https://www.wikidata.org/wiki/Q6694"
+  ],
+  "person-q155979": [
+    "Politician",
+    "Russian jurist and opposition leader. Known for “Putin's Palace” and “Don't Call Him Dimon”.",
+    "https://www.wikidata.org/wiki/Q155979"
+  ],
+  "person-q154045": [
+    "Aristocrat",
+    "Last Russian tsesarevich and heir apparent of the Russian Empire (1904–1918); youngest child of Nicholas II and Alexandra Feodorovna (Alix of Hesse). Honours include Knight of the Order of St. Alexander Nevsky.",
+    "https://www.wikidata.org/wiki/Q154045"
+  ],
+  "person-q154269": [
+    "Air force member",
+    "Soviet-Russian pilot and cosmonaut, first human to conduct a spacewalk. Studied at Zhukovsky Air Force Engineering Academy.",
+    "https://www.wikidata.org/wiki/Q154269"
+  ],
+  "person-q171826": [
+    "Army officer",
+    "French artillery officer. Studied at École polytechnique.",
+    "https://www.wikidata.org/wiki/Q171826"
+  ],
+  "person-q455937": [
+    "Inventor",
+    "This German industrialist expanded a family steelworks in Essen into a major producer of railway wheels and artillery.",
+    "https://www.wikidata.org/wiki/Q455937"
+  ],
+  "person-q206820": [
+    "Painter",
+    "Swedish painter and engraver. Known for “Queen Sophie” and “Morgonbad”.",
+    "https://www.wikidata.org/wiki/Q206820"
+  ],
+  "person-q484265": [
+    "Philanthropist",
+    "Scottish-American industrialist and philanthropist. Known for “The Gospel of Wealth”.",
+    "https://www.wikidata.org/wiki/Q484265"
+  ],
+  "person-q47484": [
+    "Author",
+    "French author and Nobel laureate. Known for “The Immoralist” and “Strait is the Gate”.",
+    "https://www.wikidata.org/wiki/Q47484"
+  ],
+  "person-q675": [
+    "Physicist",
+    "French physicist and mathematician. Honours include Knight of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q675"
+  ],
+  "person-q299983": [
+    "Comedian",
+    "American entertainer. Studied at John L. Miller Great Neck North High School.",
+    "https://www.wikidata.org/wiki/Q299983"
+  ],
+  "person-q119702": [
+    "Queen",
+    "Queen of Great Britain and Ireland from 1702 to 1714. Held office as queen regnant.",
+    "https://www.wikidata.org/wiki/Q119702"
+  ],
+  "person-q217619": [
+    "Writer",
+    "English writer and composer. Known for “A Clockwork Orange”.",
+    "https://www.wikidata.org/wiki/Q217619"
+  ],
+  "person-q128995": [
+    "Soldier",
+    "British soldier, diplomat and politician. Held office as Prime Minister of the United Kingdom.",
+    "https://www.wikidata.org/wiki/Q128995"
+  ],
+  "person-q51088": [
+    "Composer",
+    "Italian composer and teacher. Known for “Europa riconosciuta” and “Il Moro”.",
+    "https://www.wikidata.org/wiki/Q51088"
+  ],
+  "person-q7298": [
+    "Composer",
+    "Czech composer. Known for “Symphony No. 9” and “Stabat Mater”.",
+    "https://www.wikidata.org/wiki/Q7298"
+  ],
+  "person-q151394": [
+    "Prime Minister",
+    "Prime Minister of Portugal. Held office as Interim President of the Portuguese Republic.",
+    "https://www.wikidata.org/wiki/Q151394"
+  ],
+  "person-q493": [
+    "Poet",
+    "French poet. Known for “Le Bateau ivre” and “A Season in Hell”.",
+    "https://www.wikidata.org/wiki/Q493"
+  ],
+  "person-q194161": [
+    "Politician",
+    "Burmese revolutionary leader. Held office as defence minister.",
+    "https://www.wikidata.org/wiki/Q194161"
+  ],
+  "person-q213195": [
+    "Psychologist",
+    "American behaviorist. Known for “The Behavior of Organisms” and “Beyond Freedom and Dignity”.",
+    "https://www.wikidata.org/wiki/Q213195"
+  ],
+  "person-q182276": [
+    "President",
+    "President of Mexico from 1858 to 1872. Held office as Governor of Oaxaca.",
+    "https://www.wikidata.org/wiki/Q182276"
+  ],
+  "person-q82006": [
+    "Politician",
+    "British statesman. Known for “Letters: 1852-1856” and “Sybil”.",
+    "https://www.wikidata.org/wiki/Q82006"
+  ],
+  "person-q290560": [
+    "Economist",
+    "American economist and investor. Known for “Security Analysis” and “The Intelligent Investor”.",
+    "https://www.wikidata.org/wiki/Q290560"
+  ],
+  "person-q46755": [
+    "Composer",
+    "American jazz clarinetist and bandleader. Studied at Harrison Technical High School.",
+    "https://www.wikidata.org/wiki/Q46755"
+  ],
+  "person-q319871": [
+    "Author",
+    "African-American educator, author, orator, and advisor. Held office as civil rights advocate.",
+    "https://www.wikidata.org/wiki/Q319871"
+  ],
+  "person-q41223": [
+    "Writer",
+    "Russian writer. Known for “Doctor Zhivago”.",
+    "https://www.wikidata.org/wiki/Q41223"
+  ],
+  "person-q204943": [
+    "Musician",
+    "British musician. Studied at Pate's Grammar School.",
+    "https://www.wikidata.org/wiki/Q204943"
+  ],
+  "person-q730008": [
+    "Artist",
+    "Swedish artist. Known for “A Fox Family” and “Eider Ducks”.",
+    "https://www.wikidata.org/wiki/Q730008"
+  ],
+  "person-q313574": [
+    "Criminal",
+    "He led the Wild Bunch gang in a series of bank and train robberies in the American West.",
+    "https://www.wikidata.org/wiki/Q313574"
+  ],
+  "person-q83326": [
+    "Composer",
+    "Hungarian composer and pianist. Known for “Bluebeard's Castle” and “String Quartet No. 2”.",
+    "https://www.wikidata.org/wiki/Q83326"
+  ],
+  "person-q236795": [
+    "Frontiersman",
+    "This American frontier figure became closely associated with Deadwood and the legend of Wild Bill Hickok.",
+    "https://www.wikidata.org/wiki/Q236795"
+  ],
+  "person-q150445": [
+    "Composer",
+    "French composer, organist, conductor and pianist. Known for “Piano Concerto No. 1” and “Piano Concerto No. 2”.",
+    "https://www.wikidata.org/wiki/Q150445"
+  ],
+  "person-q166092": [
+    "Prime Minister",
+    "First Prime Minister of the Kingdom of Italy from March to June in 1861. Held office as Prime Minister of the Kingdom of Sardinia.",
+    "https://www.wikidata.org/wiki/Q166092"
+  ],
+  "person-q152306": [
+    "Explorer",
+    "Finnish military leader and statesman. Held office as President of Finland.",
+    "https://www.wikidata.org/wiki/Q152306"
+  ],
+  "person-q187310": [
+    "Painter",
+    "Swedish painter. Known for “Brita at the Piano” and “Gustav Vasas intåg i Stockholm 1523”.",
+    "https://www.wikidata.org/wiki/Q187310"
+  ],
+  "person-q154812": [
+    "Composer",
+    "German Romantic composer. Known for “Der Freischütz” and “Oberon”.",
+    "https://www.wikidata.org/wiki/Q154812"
+  ],
+  "person-q312498": [
+    "Poet",
+    "Swedish poet, songwriter and composer. Known for “Fredman's Epistles” and “Fredman's Songs”.",
+    "https://www.wikidata.org/wiki/Q312498"
+  ],
+  "person-q191004": [
+    "Psychologist",
+    "American psychologist. Held office as President of the American Psychological Association.",
+    "https://www.wikidata.org/wiki/Q191004"
+  ],
+  "person-q131552": [
+    "Queen",
+    "Queen-consort and regent of France. Held office as Queen Consort of France.",
+    "https://www.wikidata.org/wiki/Q131552"
+  ],
+  "person-q19825": [
+    "Businessman",
+    "British businessman, mining magnate and politician in South Africa. Held office as Prime Minister of the Cape Colony.",
+    "https://www.wikidata.org/wiki/Q19825"
+  ],
+  "person-q355425": [
+    "Trade unionist",
+    "Mexican-American farm worker, labor leader, and civil rights activist. Honours include Presidential Medal of Freedom.",
+    "https://www.wikidata.org/wiki/Q355425"
+  ],
+  "person-q46633": [
+    "Mathematician",
+    "English mathematician, philosopher, and engineer. Known for “analytical engine” and “On the Economy of Machinery and Manufactures”.",
+    "https://www.wikidata.org/wiki/Q46633"
+  ],
+  "person-q81506": [
+    "King",
+    "King of England, Scotland, and Ireland from 1625 to 1649. Held office as Monarch of Scotland.",
+    "https://www.wikidata.org/wiki/Q81506"
+  ],
+  "person-q122553": [
+    "King",
+    "King of England, Scotland, and Ireland. Held office as Monarch of Scotland.",
+    "https://www.wikidata.org/wiki/Q122553"
+  ],
+  "person-q298920": [
+    "Writer",
+    "American cartoonist, comics writer, comic book artist. Known for “Peanuts”.",
+    "https://www.wikidata.org/wiki/Q298920"
+  ],
+  "person-q485508": [
+    "Criminal",
+    "American criminal and cult leader. Studied at National Training School for Boys.",
+    "https://www.wikidata.org/wiki/Q485508"
+  ],
+  "person-q32500": [
+    "Emperor",
+    "Holy Roman Emperor from 1519 to 1556. Held office as monarch of the Crown of Aragon.",
+    "https://www.wikidata.org/wiki/Q32500"
+  ],
+  "person-q52935": [
+    "King",
+    "King of Sweden from 1660 to 1697. Honours include Order of the Garter.",
+    "https://www.wikidata.org/wiki/Q52935"
+  ],
+  "person-q52927": [
+    "King",
+    "King of Sweden and Norway between 1818–1844. Prince of Ponte Corvo 1806–1810 and French field marshal. Held office as Minister of War.",
+    "https://www.wikidata.org/wiki/Q52927"
+  ],
+  "person-q103767": [
+    "Saxophonist",
+    "American jazz saxophonist. Studied at Lincoln High School.",
+    "https://www.wikidata.org/wiki/Q103767"
+  ],
+  "person-q2274": [
+    "Singer",
+    "American jazz trumpeter and vocalist. Studied at El Camino College.",
+    "https://www.wikidata.org/wiki/Q2274"
+  ],
+  "person-q453666": [
+    "Traditional leader or chief",
+    "In 1877, he helped lead the Nez Perce on a long retreat toward Canada to escape forced relocation.",
+    "https://www.wikidata.org/wiki/Q453666"
+  ],
+  "person-q153586": [
+    "King",
+    "King of Denmark and Norway. Held office as Monarch of Norway.",
+    "https://www.wikidata.org/wiki/Q153586"
+  ],
+  "person-q188039": [
+    "Nurse",
+    "American Civil War nurse. Held office as president.",
+    "https://www.wikidata.org/wiki/Q188039"
+  ],
+  "person-q132232": [
+    "Musician",
+    "German musician and composer. Known for “Piano Concerto No. 1” and “Piano Trio”.",
+    "https://www.wikidata.org/wiki/Q132232"
+  ],
+  "person-q4700": [
+    "Composer",
+    "French classical composer. Known for “Pelléas et Mélisande” and “Préludes”.",
+    "https://www.wikidata.org/wiki/Q4700"
+  ],
+  "person-q92760": [
+    "Mathematician",
+    "American mathematician and information theorist. Known for “A Mathematical Theory of Communication” and “A Symbolic Analysis of Relay and Switching Circuits”.",
+    "https://www.wikidata.org/wiki/Q92760"
+  ],
+  "person-q313721": [
+    "Businessman",
+    "American businessman and tycoon. Honours include Congressional Gold Medal.",
+    "https://www.wikidata.org/wiki/Q313721"
+  ],
+  "person-q107008": [
+    "Musician",
+    "American jazz musician and composer. Honours include Presidential Medal of Freedom.",
+    "https://www.wikidata.org/wiki/Q107008"
+  ],
+  "person-q44555": [
+    "Politician",
+    "Oglala Sioux chief. Held office as war chief.",
+    "https://www.wikidata.org/wiki/Q44555"
+  ],
+  "person-q34970": [
+    "Writer",
+    "English writer and poet. Known for “Sons and Lovers” and “The Rainbow”.",
+    "https://www.wikidata.org/wiki/Q34970"
+  ],
+  "person-q316661": [
+    "Explorer",
+    "He helped open the Wilderness Road through the Cumberland Gap into Kentucky in the eighteenth century.",
+    "https://www.wikidata.org/wiki/Q316661"
+  ],
+  "person-q233950": [
+    "Psychologist",
+    "Israeli-American psychologist and economist. Studied at Hebrew University of Jerusalem.",
+    "https://www.wikidata.org/wiki/Q233950"
+  ],
+  "person-q37610": [
+    "Politician",
+    "Israeli politician, Zionist leader, prime minister of Israel (1948–1953, 1955–1963) - (born1886–1973). Known for “Declaration of the Establishment of the State of Israel”.",
+    "https://www.wikidata.org/wiki/Q37610"
+  ],
+  "person-q311070": [
+    "Politician",
+    "American frontiersman and politician. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q311070"
+  ],
+  "person-q45575": [
+    "Scientist",
+    "American computer scientist, co-inventor of the Unix operating system and the C programming language. Known for “C” and “Unix”.",
+    "https://www.wikidata.org/wiki/Q45575"
+  ],
+  "person-q234224": [
+    "Anthropologist",
+    "American zoologist, gorilla researcher. Studied at Darwin College.",
+    "https://www.wikidata.org/wiki/Q234224"
+  ],
+  "person-q49575": [
+    "Pianist",
+    "American jazz trumpeter. Studied at Laurinburg Institute.",
+    "https://www.wikidata.org/wiki/Q49575"
+  ],
+  "person-q44122": [
+    "Musician",
+    "Romani-Belgian /French jazz musician. Known for “Minor Swing” and “Nuages”.",
+    "https://www.wikidata.org/wiki/Q44122"
+  ],
+  "person-q80135": [
+    "Composer",
+    "This Soviet composer wrote fifteen symphonies. His seventh was performed in Leningrad while the city was under siege.",
+    "https://www.wikidata.org/wiki/Q80135"
+  ],
+  "person-q44987": [
+    "Physician",
+    "Gambler, gunfighter, and dentist in the American West. Studied at University of Pennsylvania.",
+    "https://www.wikidata.org/wiki/Q44987"
+  ],
+  "person-q311197": [
+    "Judge",
+    "Chief Justice of the Supreme Court of the United States from 1953 to 1969. Held office as Chief Justice of the United States.",
+    "https://www.wikidata.org/wiki/Q311197"
+  ],
+  "person-q203401": [
+    "Painter",
+    "American realist painter and printmaker. Known for “House by a Road” and “Nighthawks”.",
+    "https://www.wikidata.org/wiki/Q203401"
+  ],
+  "person-q129247": [
+    "King",
+    "King of England from 1327 to 1377. Held office as Lord of Ireland.",
+    "https://www.wikidata.org/wiki/Q129247"
+  ],
+  "person-q40852": [
+    "Scientist",
+    "English physician, scientist and pioneer of vaccination. Known for “smallpox vaccine” and “vaccination”.",
+    "https://www.wikidata.org/wiki/Q40852"
+  ],
+  "person-q20875": [
+    "King",
+    "King of the United Kingdom from 1901 to 1910. Held office as monarch of the United Kingdom of Great Britain and Ireland.",
+    "https://www.wikidata.org/wiki/Q20875"
+  ],
+  "person-q43027": [
+    "Astronomer",
+    "American astronomer. Studied at University of Chicago.",
+    "https://www.wikidata.org/wiki/Q43027"
+  ],
+  "person-q44032": [
+    "Painter",
+    "Austrian painter. Known for “Seated Woman with Bent Knees”.",
+    "https://www.wikidata.org/wiki/Q44032"
+  ],
+  "person-q301": [
+    "Artist",
+    "Greek artist, painter, sculptor and architect. Known for “The Resurrection” and “View of Toledo”.",
+    "https://www.wikidata.org/wiki/Q301"
+  ],
+  "person-q178525": [
+    "Queen",
+    "Queen consort of France; Queen consort of England; suo jure Duchess of Aquitaine; patroness. Held office as Count of Poitiers.",
+    "https://www.wikidata.org/wiki/Q178525"
+  ],
+  "person-q358505": [
+    "Police officer",
+    "American Prohibition agent. Studied at University of Chicago.",
+    "https://www.wikidata.org/wiki/Q358505"
+  ],
+  "person-q234572": [
+    "Physician",
+    "American physician, abolitionist, women's rights activist. Studied at Bedford College.",
+    "https://www.wikidata.org/wiki/Q234572"
+  ],
+  "person-q41718": [
+    "Partisan",
+    "This leader of the Mexican Revolution called for land to be returned to village communities in the Plan of Ayala.",
+    "https://www.wikidata.org/wiki/Q41718"
+  ],
+  "person-q185832": [
+    "Scientist",
+    "Swedish 18th century scientist and theologian. Known for “Arcana Cœlestia” and “Heaven and Hell”.",
+    "https://www.wikidata.org/wiki/Q185832"
+  ],
+  "person-q150782": [
+    "Queen",
+    "Empress of Austria and Queen of Hungary from 1854 to 1898. Held office as Grand Mistress of the Order the Starry Cross.",
+    "https://www.wikidata.org/wiki/Q150782"
+  ],
+  "person-q187192": [
+    "Composer",
+    "French composer and pianist. Known for “Gymnopédies” and “Gnossiennes”.",
+    "https://www.wikidata.org/wiki/Q187192"
+  ],
+  "person-q58583": [
+    "Politician",
+    "German Nazi politician, military officer and leader of the Sturmabteilung. Honours include Iron Cross.",
+    "https://www.wikidata.org/wiki/Q58583"
+  ],
+  "person-q93157": [
+    "Playwright",
+    "American playwright. Known for “All God's Chillun Got Wings” and “Mourning Becomes Electra”.",
+    "https://www.wikidata.org/wiki/Q93157"
+  ],
+  "person-q107002": [
+    "Writer",
+    "British writer and journalist. Known for “A Handful of Dust” and “Brideshead Revisited”.",
+    "https://www.wikidata.org/wiki/Q107002"
+  ],
+  "person-q41408": [
+    "Poet",
+    "Spanish poet, dramatist and prose writer. Known for “Blood Wedding” and “Yerma”.",
+    "https://www.wikidata.org/wiki/Q41408"
+  ],
+  "person-q46096": [
+    "Composer",
+    "German composer, pianist, organist and conductor of Jewish descent. Known for “A Midsummer Night's Dream” and “Symphony No. 3”.",
+    "https://www.wikidata.org/wiki/Q46096"
+  ],
+  "person-q29179": [
+    "General",
+    "Spanish general and dictator. Held office as head of government of Spain.",
+    "https://www.wikidata.org/wiki/Q29179"
+  ],
+  "person-q2038": [
+    "President",
+    "21st President of the French Republic from 1981 to 1995. Known for “Grand Louvre” and “Louvre Pyramid”.",
+    "https://www.wikidata.org/wiki/Q2038"
+  ],
+  "person-q215562": [
+    "Writer",
+    "African-American social reformer, writer, and abolitionist (c. 1818–1895). Associated with active suffrage.",
+    "https://www.wikidata.org/wiki/Q215562"
+  ],
+  "person-q151312": [
+    "King",
+    "King of Denmark from 1947 to 1972. Studied at University of Copenhagen.",
+    "https://www.wikidata.org/wiki/Q151312"
+  ],
+  "person-q292480": [
+    "Writer",
+    "British travel writer. Studied at SOAS, University of London.",
+    "https://www.wikidata.org/wiki/Q292480"
+  ],
+  "person-q1325": [
+    "Economist",
+    "Austrian and British economist. Known for “The Road to Serfdom” and “Law, Legislation and Liberty”.",
+    "https://www.wikidata.org/wiki/Q1325"
+  ],
+  "person-q5878": [
+    "Writer",
+    "Colombian writer and Nobel laureate. Known for “One Hundred Years of Solitude” and “The Autumn of the Patriarch”.",
+    "https://www.wikidata.org/wiki/Q5878"
+  ],
+  "person-q80492": [
+    "Revolutionary",
+    "Bosnian Serb assassin. Studied at First Belgrade Gymnasium.",
+    "https://www.wikidata.org/wiki/Q80492"
+  ],
+  "person-q1585": [
+    "Physicist",
+    "German physicist and mathematician. Known for “Ohm's law”.",
+    "https://www.wikidata.org/wiki/Q1585"
+  ],
+  "person-q188205": [
+    "Military officer",
+    "United States cavalry commander. Held office as commander-in-chief.",
+    "https://www.wikidata.org/wiki/Q188205"
+  ],
+  "person-q56158": [
+    "Composer",
+    "French composer. Known for “Carmen” and “The Pearl Fishers”.",
+    "https://www.wikidata.org/wiki/Q56158"
+  ],
+  "person-q153793": [
+    "Painter",
+    "French painter and sculptor. Known for “Houses at l'Estaque” and “La Guitare”.",
+    "https://www.wikidata.org/wiki/Q153793"
+  ],
+  "person-q231360": [
+    "Writer",
+    "British traveller, writer, mountaineer, politician, archaeologist and spy. Known for “The East Bank of the Euphrates from Tel Ahmar to Hit” and “The Vaulting System of Ukheidar”.",
+    "https://www.wikidata.org/wiki/Q231360"
+  ],
+  "person-q2791": [
+    "Military leader",
+    "Leader of the Bedonkohe Apache. Held office as war chief.",
+    "https://www.wikidata.org/wiki/Q2791"
+  ],
+  "person-q160538": [
+    "Architect",
+    "Italian sculptor and architect. Known for “Palazzo Barberini” and “Saint Peter's Square”.",
+    "https://www.wikidata.org/wiki/Q160538"
+  ],
+  "person-q9726": [
+    "Composer",
+    "Italian opera composer. Known for “The Barber of Seville” and “La Cenerentola”.",
+    "https://www.wikidata.org/wiki/Q9726"
+  ],
+  "person-q539": [
+    "General",
+    "Italian general, patriot and republican. Known for “Unification of Italy”.",
+    "https://www.wikidata.org/wiki/Q539"
+  ],
+  "person-q103651": [
+    "Composer",
+    "American band leader, arranger, and composer. Studied at University of Colorado Boulder.",
+    "https://www.wikidata.org/wiki/Q103651"
+  ],
+  "person-q243969": [
+    "Businessman",
+    "American businessman, co-founder of Intel Corporation. Known for “Intel”.",
+    "https://www.wikidata.org/wiki/Q243969"
+  ],
+  "person-q11641": [
+    "Scientist",
+    "American computer scientist and United States Navy officer. Known for “FLOW-MATIC”.",
+    "https://www.wikidata.org/wiki/Q11641"
+  ],
+  "person-q128560": [
+    "Writer",
+    "British writer, playwright and literary critic. Known for “A Gun for Sale” and “The Power and the Glory”.",
+    "https://www.wikidata.org/wiki/Q128560"
+  ],
+  "person-q217434": [
+    "Painter",
+    "American painter. Known for “American Gothic” and “Daughters of Revolution”.",
+    "https://www.wikidata.org/wiki/Q217434"
+  ],
+  "person-q110879": [
+    "Astronaut",
+    "American astronaut. Studied at U.S. Air Force Test Pilot School.",
+    "https://www.wikidata.org/wiki/Q110879"
+  ],
+  "person-q52878": [
+    "King",
+    "King of Sweden (1950–1973); anthropologist, art historian, collector and archaeologist. Held office as crown prince.",
+    "https://www.wikidata.org/wiki/Q52878"
+  ],
+  "person-q20882": [
+    "Architect",
+    "French chemical engineer and architect. Known for “Garabit Viaduct” and “Pont métallique sur l'Adour”.",
+    "https://www.wikidata.org/wiki/Q20882"
+  ],
+  "person-q9327": [
+    "Writer",
+    "French writer. Known for “Bel-Ami” and “Boule de Suif”.",
+    "https://www.wikidata.org/wiki/Q9327"
+  ],
+  "person-q312640": [
+    "Artist",
+    "Swiss artist. Studied at Zurich University of the Arts.",
+    "https://www.wikidata.org/wiki/Q312640"
+  ],
+  "person-q154927": [
+    "King",
+    "King of Norway from 1905 to 1957. Held office as Prince of Denmark.",
+    "https://www.wikidata.org/wiki/Q154927"
+  ],
+  "person-q118725": [
+    "President",
+    "President of Syria from 1971 to 2000. Held office as Prime Minister of Syria.",
+    "https://www.wikidata.org/wiki/Q118725"
+  ],
+  "person-q206181": [
+    "Singer",
+    "American singer-songwriter. Studied at Sidney Lanier High School.",
+    "https://www.wikidata.org/wiki/Q206181"
+  ],
+  "person-q60025": [
+    "Philosopher",
+    "German-American political theorist and philosopher. Known for “The Origins of Totalitarianism” and “The Human Condition”.",
+    "https://www.wikidata.org/wiki/Q60025"
+  ],
+  "person-q104340": [
+    "Actor",
+    "American actor and comedian. Studied at San Diego High School.",
+    "https://www.wikidata.org/wiki/Q104340"
+  ],
+  "person-q128985": [
+    "Prime Minister",
+    "Prime Minister of the United Kingdom from 1957 to 1963. Held office as Leader of the Conservative Party.",
+    "https://www.wikidata.org/wiki/Q128985"
+  ],
+  "person-q128956": [
+    "Prime Minister",
+    "Prime Minister of the United Kingdom from 1964-1970 and 1974-1976. Held office as Leader of the Opposition.",
+    "https://www.wikidata.org/wiki/Q128956"
+  ],
+  "person-q41257": [
+    "Physicist",
+    "This German physicist demonstrated the existence of radio waves. The unit of frequency bears his name.",
+    "https://www.wikidata.org/wiki/Q41257"
+  ],
+  "person-q2518": [
+    "Politician",
+    "Chancellor of West Germany and reunified Germany. Held office as Federal Chancellor of Germany.",
+    "https://www.wikidata.org/wiki/Q2518"
+  ],
+  "person-q2516": [
+    "Politician",
+    "Chancellor of West Germany. Held office as Federal Chancellor of Germany.",
+    "https://www.wikidata.org/wiki/Q2516"
+  ],
+  "person-q102140": [
+    "King",
+    "King of England from 1154 to 1189. Held office as Duke of Normandy.",
+    "https://www.wikidata.org/wiki/Q102140"
+  ],
+  "person-q171421": [
+    "Journalist",
+    "British journalist and explorer. Honours include Knight Grand Cross of the Order of the Bath.",
+    "https://www.wikidata.org/wiki/Q171421"
+  ],
+  "person-q675493": [
+    "King",
+    "King of England from 1485 to 1509. Held office as Lord of Ireland.",
+    "https://www.wikidata.org/wiki/Q675493"
+  ],
+  "person-q52985": [
+    "Writer",
+    "Belgian comics writer. Known for “The Adventures of Tintin” and “Quick & Flupke”.",
+    "https://www.wikidata.org/wiki/Q52985"
+  ],
+  "person-q130531": [
+    "Painter",
+    "Painters in art. Known for “The Garden of Earthly Delights” and “Ship of Fools”.",
+    "https://www.wikidata.org/wiki/Q130531"
+  ],
+  "person-q436267": [
+    "Artist",
+    "Swedish artist. Associated with abstract art.",
+    "https://www.wikidata.org/wiki/Q436267"
+  ],
+  "person-q237220": [
+    "Explorer",
+    "American academic, explorer, treasure hunter and politician. Held office as Governor of Connecticut.",
+    "https://www.wikidata.org/wiki/Q237220"
+  ],
+  "person-q146906": [
+    "King",
+    "King of Jordan from 1952 to 1999. Studied at Harrow School.",
+    "https://www.wikidata.org/wiki/Q146906"
+  ],
+  "person-q46868": [
+    "Architect",
+    "Chinese-American architect. Known for “Louvre Pyramid” and “Rock and Roll Hall of Fame”.",
+    "https://www.wikidata.org/wiki/Q46868"
+  ],
+  "person-q296597": [
+    "Politician",
+    "Politician and former church minister. Held office as First Minister of Northern Ireland.",
+    "https://www.wikidata.org/wiki/Q296597"
+  ],
+  "person-q154756": [
+    "Journalist",
+    "Italian journalist and writer. Known for “The Baron in the Trees” and “Invisible Cities”.",
+    "https://www.wikidata.org/wiki/Q154756"
+  ],
+  "person-q42985": [
+    "Chemist",
+    "Russian physiologist. Studied at Saint Petersburg State University.",
+    "https://www.wikidata.org/wiki/Q42985"
+  ],
+  "person-q42831": [
+    "Writer",
+    "Russian writer. Known for “A Sportsman's Sketches” and “Fathers and Sons”.",
+    "https://www.wikidata.org/wiki/Q42831"
+  ],
+  "person-q79904": [
+    "Author",
+    "American author. Known for “The Catcher in the Rye” and “Nine Stories”.",
+    "https://www.wikidata.org/wiki/Q79904"
+  ],
+  "person-q210435": [
+    "Administrator",
+    "American law enforcement administrator. Held office as Director of the Federal Bureau of Investigation.",
+    "https://www.wikidata.org/wiki/Q210435"
+  ],
+  "person-q81796": [
+    "Writer",
+    "Scottish writer and playwright. Known for “The Little White Bird” and “Peter Pan”.",
+    "https://www.wikidata.org/wiki/Q81796"
+  ],
+  "person-q192519": [
+    "Businessperson",
+    "American nightclub operator who killed American presidential assassin Lee Harvey Oswald.",
+    "https://www.wikidata.org/wiki/Q192519"
+  ],
+  "person-q9319": [
+    "Painter",
+    "Renaissance painter (1518/1519–1594). Known for “St. Roch in Glory” and “Crucifixion”.",
+    "https://www.wikidata.org/wiki/Q9319"
+  ],
+  "person-q315231": [
+    "Inventor",
+    "Swiss oceanographer. Known for “bathyscaphe”.",
+    "https://www.wikidata.org/wiki/Q315231"
+  ],
+  "person-q8962": [
+    "Physicist",
+    "English physicist and brewer. Known for “thermodynamics”.",
+    "https://www.wikidata.org/wiki/Q8962"
+  ],
+  "person-q79972": [
+    "King",
+    "King of Scotland from 1567 to 1625, King of England and Ireland from 1603 to 1625. Known for “Daemonologie” and “The True Law of Free Monarchies”.",
+    "https://www.wikidata.org/wiki/Q79972"
+  ],
+  "person-q123190": [
+    "Psychologist",
+    "Swiss psychologist, biologist, logician, philosopher and academic. Studied at University of Neuchâtel.",
+    "https://www.wikidata.org/wiki/Q123190"
+  ],
+  "person-q260": [
+    "Egyptologist",
+    "French classical scholar. Known for “Précis du système hiéroglyphique des anciens Égyptiens” and “Bulletin universel des sciences et de l'industrie”.",
+    "https://www.wikidata.org/wiki/Q260"
+  ],
+  "person-q155407": [
+    "Artist",
+    "American artist. Associated with neo-expressionism.",
+    "https://www.wikidata.org/wiki/Q155407"
+  ],
+  "person-q152384": [
+    "Painter",
+    "Spanish painter, sculptor, and ceramicist. Known for “Portrait of Vincent Nubiola” and “Nord-Sud”.",
+    "https://www.wikidata.org/wiki/Q152384"
+  ],
+  "person-q310052": [
+    "Singer",
+    "British singer, musician and songwriter. Studied at City of London Freemen's School.",
+    "https://www.wikidata.org/wiki/Q310052"
+  ],
+  "person-q23858": [
+    "Actor",
+    "American actor. Studied at Wheaton Warrenville South High School.",
+    "https://www.wikidata.org/wiki/Q23858"
+  ],
+  "person-q485490": [
+    "Rock drummer",
+    "His powerful drumming anchored Led Zeppelin on tracks such as When the Levee Breaks.",
+    "https://www.wikidata.org/wiki/Q485490"
+  ],
+  "person-q243918": [
+    "Bank robber",
+    "This bank robber escaped from jail in Indiana and was shot outside Chicago’s Biograph Theater in 1934.",
+    "https://www.wikidata.org/wiki/Q243918"
+  ],
+  "person-q180914": [
+    "Actor",
+    "American stage actor and assassin. Studied at Bel Air High School.",
+    "https://www.wikidata.org/wiki/Q180914"
+  ],
+  "person-q200101": [
+    "Inventor",
+    "Jewish-American inventor of polio vaccine. Studied at University of Michigan.",
+    "https://www.wikidata.org/wiki/Q200101"
+  ],
+  "person-q82925": [
+    "Writer",
+    "Polish-British writer. Known for “The Lagoon” and “The Nigger of the 'Narcissus'”.",
+    "https://www.wikidata.org/wiki/Q82925"
+  ],
+  "person-q130777": [
+    "Artist",
+    "Russian avant-garde artist of Polish ancestry. Founder of the Suprematist movement. Known for “Black Square (1915)” and “Suprematist Composition”.",
+    "https://www.wikidata.org/wiki/Q130777"
+  ],
+  "person-q485635": [
+    "Artist",
+    "American artist and social activist. Known for “Tuttomondo” and “Crack Is Wack”.",
+    "https://www.wikidata.org/wiki/Q485635"
+  ],
+  "person-q211696": [
+    "Musician",
+    "English rock musician, drummer of The Who. Studied at Alperton Community School.",
+    "https://www.wikidata.org/wiki/Q211696"
+  ],
+  "person-q10665": [
+    "Politician",
+    "Supreme Leader of North Korea from 1994 to 2011. Held office as General Secretary of the Workers' Party of Korea.",
+    "https://www.wikidata.org/wiki/Q10665"
+  ],
+  "person-q217167": [
+    "King",
+    "King of Saudi Arabia from 1964 to 1975. Held office as Minister of Finance.",
+    "https://www.wikidata.org/wiki/Q217167"
+  ],
+  "person-q2492": [
+    "Politician",
+    "German politician, Chancellor of West Germany (1949–1963), Zentrum and CDU. Held office as Federal Chancellor of Germany.",
+    "https://www.wikidata.org/wiki/Q2492"
+  ],
+  "person-q188093": [
+    "Writer",
+    "American writer and social activist. Known for “The Negro Speaks of Rivers”.",
+    "https://www.wikidata.org/wiki/Q188093"
+  ],
+  "person-q55245": [
+    "Actor",
+    "English actor and director. Known for “Marathon Man” and “Wuthering Heights”.",
+    "https://www.wikidata.org/wiki/Q55245"
+  ],
+  "person-q48745": [
+    "Laborer",
+    "American former marine who assassinated John F. Kennedy. Studied at Warren Easton High School.",
+    "https://www.wikidata.org/wiki/Q48745"
+  ],
+  "person-q765165": [
+    "General",
+    "This Soviet leader signed the first SALT agreement with Richard Nixon in 1972 and sent troops into Afghanistan in 1979.",
+    "https://www.wikidata.org/wiki/Q765165"
+  ],
+  "person-q56189": [
+    "Physicist",
+    "Austrian-Swedish physicist. Known for “discovery of nuclear fission” and “discovery”.",
+    "https://www.wikidata.org/wiki/Q56189"
+  ],
+  "person-q7750": [
+    "King",
+    "King of France and Navarre from 1814 to 1815 and from 1815 to 1824. Held office as King of the French.",
+    "https://www.wikidata.org/wiki/Q7750"
+  ],
+  "person-q273034": [
+    "Writer",
+    "Canadian writer. Known for “Anne of Green Gables” and “Anne of Avonlea”.",
+    "https://www.wikidata.org/wiki/Q273034"
+  ],
+  "person-q41508": [
+    "Architect",
+    "German architect. Known for “Toronto-Dominion Centre” and “Westmount Square”.",
+    "https://www.wikidata.org/wiki/Q41508"
+  ],
+  "person-q1589": [
+    "Physicist",
+    "Italian physician, physicist, and philosopher. Studied at University of Bologna.",
+    "https://www.wikidata.org/wiki/Q1589"
+  ],
+  "person-q93284": [
+    "Artist",
+    "Belarusian-French artist. Known for “White Crucifixion” and “I and the Village”.",
+    "https://www.wikidata.org/wiki/Q93284"
+  ],
+  "person-q5912": [
+    "Painter",
+    "French painter, sculptor, and chess player. Known for “Étant donnés” and “L.H.O.O.Q.”.",
+    "https://www.wikidata.org/wiki/Q5912"
+  ],
+  "person-q131706": [
+    "Aristocrat",
+    "Ruler of the Habsburg Dominions. Held office as Prince-Elector.",
+    "https://www.wikidata.org/wiki/Q131706"
+  ],
+  "person-q182021": [
+    "Queen",
+    "Queen of France (1575-1642); second wife of King Henry IV of France. Held office as Governor of the Bastille.",
+    "https://www.wikidata.org/wiki/Q182021"
+  ],
+  "person-q230491": [
+    "Paleontologist",
+    "British fossil collector and palaeontologist. Known for “discovery” and “Gesamtverband der Deutschen Versicherungswirtschaft”.",
+    "https://www.wikidata.org/wiki/Q230491"
+  ],
+  "person-q130812": [
+    "Queen",
+    "Queen of England, Scotland, and Ireland from 1689 to 1694. Held office as queen regnant.",
+    "https://www.wikidata.org/wiki/Q130812"
+  ],
+  "person-q1178": [
+    "Composer",
+    "French composer. Known for “Daphnis et Chloé” and “Boléro”.",
+    "https://www.wikidata.org/wiki/Q1178"
+  ],
+  "person-q58978": [
+    "Physicist",
+    "German-Jewish physicist and mathematician. Known for “probability amplitude”.",
+    "https://www.wikidata.org/wiki/Q58978"
+  ],
+  "person-q84192": [
+    "Emperor",
+    "Emperor of Mexico. Honours include Knight of the Order of the Golden Fleece.",
+    "https://www.wikidata.org/wiki/Q84192"
+  ],
+  "person-q44272": [
+    "Philosopher",
+    "French philosopher. Known for “Discipline and Punish” and “The Order of Things”.",
+    "https://www.wikidata.org/wiki/Q44272"
+  ],
+  "person-q835": [
+    "Author",
+    "Russian author. Known for “The Master and Margarita” and “The Heart of a Dog”.",
+    "https://www.wikidata.org/wiki/Q835"
+  ],
+  "person-q123037": [
+    "Prime Minister",
+    "Former Prime Minister of Iran. Held office as Foreign Affairs Minister of Iran.",
+    "https://www.wikidata.org/wiki/Q123037"
+  ],
+  "person-q220707": [
+    "Musician",
+    "American blues musician. Honours include Grammy Lifetime Achievement Award.",
+    "https://www.wikidata.org/wiki/Q220707"
+  ],
+  "person-q7721": [
+    "President",
+    "President of the Second French Republic, Emperor of the Second French Empire and last monarch of France. Held office as President of the French Republic.",
+    "https://www.wikidata.org/wiki/Q7721"
+  ],
+  "person-q137042": [
+    "Singer",
+    "American singer and jazz pianist. Studied at Wendell Phillips Academy High School.",
+    "https://www.wikidata.org/wiki/Q137042"
+  ],
+  "person-q43718": [
+    "Writer",
+    "Russian writer of Ukrainian origin. Known for “Dead Souls” and “The Government Inspector”.",
+    "https://www.wikidata.org/wiki/Q43718"
+  ],
+  "person-q93227": [
+    "Composer",
+    "Russian composer. Known for “Scheherazade” and “Symphony No. 1”.",
+    "https://www.wikidata.org/wiki/Q93227"
+  ],
+  "person-q310188": [
+    "General",
+    "United States Army general. Studied at University of Southern California.",
+    "https://www.wikidata.org/wiki/Q310188"
+  ],
+  "person-q72911": [
+    "Actor",
+    "American comic actor famous as one half of Laurel and Hardy. Studied at Young Harris College.",
+    "https://www.wikidata.org/wiki/Q72911"
+  ],
+  "person-q24829": [
+    "Actor",
+    "American actor and filmmaker. Studied at Todd Seminary for Boys.",
+    "https://www.wikidata.org/wiki/Q24829"
+  ],
+  "person-q52924": [
+    "King",
+    "King of Sweden from 1872 to 1907 and Norway from 1872 to 1905. Held office as Monarch of Norway.",
+    "https://www.wikidata.org/wiki/Q52924"
+  ],
+  "person-q192278": [
+    "Politician",
+    "Mexican revolutionary. Held office as Governor of Chihuahua.",
+    "https://www.wikidata.org/wiki/Q192278"
+  ],
+  "person-q273080": [
+    "Singer",
+    "American country singer. Studied at John Handley High School.",
+    "https://www.wikidata.org/wiki/Q273080"
+  ],
+  "person-q47480": [
+    "Physicist",
+    "British theoretical physicist. Held office as Lucasian Professor of Mathematics.",
+    "https://www.wikidata.org/wiki/Q47480"
+  ],
+  "person-q57089": [
+    "Scientist",
+    "Jewish-German physician and scientist. Studied at Magdalenaeum Wrocław.",
+    "https://www.wikidata.org/wiki/Q57089"
+  ],
+  "person-q44007": [
+    "Artist",
+    "German-Swiss artist. Known for “Sumpflegende” and “Twittering Machine”.",
+    "https://www.wikidata.org/wiki/Q44007"
+  ],
+  "person-q103876": [
+    "Actor",
+    "British-Irish actor. Studied at Royal Academy of Dramatic Art.",
+    "https://www.wikidata.org/wiki/Q103876"
+  ],
+  "person-q34417": [
+    "King",
+    "King of Spain, Portugal, Naples and Sicily; King consort of England, lived 1527-1598. Held office as Monarch of Castile and Leon.",
+    "https://www.wikidata.org/wiki/Q34417"
+  ],
+  "person-q171091": [
+    "Author",
+    "American science fiction author. Known for “Ubik” and “Do Androids Dream of Electric Sheep?”.",
+    "https://www.wikidata.org/wiki/Q171091"
+  ],
+  "person-q151803": [
+    "Painter",
+    "Dutch painter. Known for “Victory Boogie Woogie” and “Composition in line, second state”.",
+    "https://www.wikidata.org/wiki/Q151803"
+  ],
+  "person-q43270": [
+    "Painter",
+    "Flemish painter. Known for “Two Chained Monkeys” and “Dull Gret”.",
+    "https://www.wikidata.org/wiki/Q43270"
+  ],
+  "person-q150688": [
+    "President",
+    "President of Mexico. Held office as minister.",
+    "https://www.wikidata.org/wiki/Q150688"
+  ],
+  "person-q153670": [
+    "Writer",
+    "Italian chemist, partisan, Holocaust survivor, and writer. Known for “If This Is a Man” and “The Truce”.",
+    "https://www.wikidata.org/wiki/Q153670"
+  ],
+  "person-q100948": [
+    "Marine biologist",
+    "American marine biologist and conservationist. Known for “Silent Spring” and “The Sea Around Us”.",
+    "https://www.wikidata.org/wiki/Q100948"
+  ],
+  "person-q299965": [
+    "Novelist",
+    "American novelist, literary critic, scholar and writer. Known for “Invisible Man” and “Juneteenth”.",
+    "https://www.wikidata.org/wiki/Q299965"
+  ],
+  "person-q103774": [
+    "Composer",
+    "Indian sitar player. Held office as member of Rajya Sabha.",
+    "https://www.wikidata.org/wiki/Q103774"
+  ],
+  "person-q192214": [
+    "Artist",
+    "French comic book artist and author. Known for “Asterix” and “Lucky Luke”.",
+    "https://www.wikidata.org/wiki/Q192214"
+  ],
+  "person-q81000": [
+    "King",
+    "King of England from 1377 to 1399. Held office as Lord of Ireland.",
+    "https://www.wikidata.org/wiki/Q81000"
+  ],
+  "person-q309725": [
+    "Musician",
+    "American musician. Studied at San Fernando High School.",
+    "https://www.wikidata.org/wiki/Q309725"
+  ],
+  "person-q46830": [
+    "Philosopher",
+    "English natural philosopher, architect and polymath. Known for “Micrographia” and “Church of St Mary Magdalene”.",
+    "https://www.wikidata.org/wiki/Q46830"
+  ],
+  "person-q192133": [
+    "Singer",
+    "American blues singer and guitarist. Honours include Grammy Lifetime Achievement Award.",
+    "https://www.wikidata.org/wiki/Q192133"
+  ],
+  "person-q37193": [
+    "Biologist",
+    "German physician, bacteriologist. Studied at University of Göttingen.",
+    "https://www.wikidata.org/wiki/Q37193"
+  ],
+  "person-q1512": [
+    "Novelist",
+    "Scottish novelist and poet. Known for “Treasure Island” and “Kidnapped”.",
+    "https://www.wikidata.org/wiki/Q1512"
+  ],
+  "person-q186585": [
+    "Explorer",
+    "Explorer from the United States. Studied at Bowdoin College.",
+    "https://www.wikidata.org/wiki/Q186585"
+  ],
+  "person-q11116": [
+    "Judge",
+    "American lawyer and jurist. Held office as Associate Justice of the Supreme Court of the United States.",
+    "https://www.wikidata.org/wiki/Q11116"
+  ],
+  "person-q238960": [
+    "Explorer",
+    "Native American woman & companion to Lewis and Clark at age 16. Honours include National Women's Hall of Fame.",
+    "https://www.wikidata.org/wiki/Q238960"
+  ],
+  "person-q295919": [
+    "Singer",
+    "American singer and songwriter. Studied at Wendell Phillips Academy High School.",
+    "https://www.wikidata.org/wiki/Q295919"
+  ],
+  "person-q37327": [
+    "Writer",
+    "Irish writer. Known for “Murphy” and “Molloy”.",
+    "https://www.wikidata.org/wiki/Q37327"
+  ],
+  "person-q191499": [
+    "Composer",
+    "American composer, musician, pianist (1867/68-1917). Known for “Maple Leaf Rag” and “The Entertainer”.",
+    "https://www.wikidata.org/wiki/Q191499"
+  ],
+  "person-q93356": [
+    "Poet",
+    "Irish poet, playwright, translator, lecturer. Known for “Death of a Naturalist” and “District and Circle”.",
+    "https://www.wikidata.org/wiki/Q93356"
+  ],
+  "person-q49481": [
+    "Composer",
+    "Russian and Soviet pianist, composer and conductor. Known for “Symphony No. 1” and “Symphony No. 4”.",
+    "https://www.wikidata.org/wiki/Q49481"
+  ],
+  "person-q164562": [
+    "Filmmaker",
+    "Italian filmmaker. Known for “A Fistful of Dollars” and “For a Few Dollars More”.",
+    "https://www.wikidata.org/wiki/Q164562"
+  ],
+  "person-q57410": [
+    "Politician",
+    "Israeli politician (1923–2016) –Former President of Israel (2007–2014) and Prime Minister of Israel (1977, 1984–1986, 1995–1996). Held office as Minister of Foreign Affairs, Israel.",
+    "https://www.wikidata.org/wiki/Q57410"
+  ],
+  "person-q47878": [
+    "Musician",
+    "English bassist. Studied at Hackney College.",
+    "https://www.wikidata.org/wiki/Q47878"
+  ],
+  "person-q157309": [
+    "Philosopher",
+    "French philosopher, writer, and social activist. Known for “The Need for Roots” and “Gravity and Grace”.",
+    "https://www.wikidata.org/wiki/Q157309"
+  ],
+  "person-q43527": [
+    "Traditional leader or chief",
+    "Hunkpapa Lakota medicine man and holy man. Held office as traditional leader or chief.",
+    "https://www.wikidata.org/wiki/Q43527"
+  ],
+  "person-q105180": [
+    "Abolitionist",
+    "Abolitionist and African-American activist for women's rights. Honours include National Women's Hall of Fame.",
+    "https://www.wikidata.org/wiki/Q105180"
+  ],
+  "person-q72869": [
+    "Actor",
+    "English actor. Studied at Kings Priory School.",
+    "https://www.wikidata.org/wiki/Q72869"
+  ],
+  "person-q460918": [
+    "Criminal",
+    "This American outlaw joined the Wild Bunch and later travelled to South America with Butch Cassidy.",
+    "https://www.wikidata.org/wiki/Q460918"
+  ],
+  "person-q257808": [
+    "Traditional leader or chief",
+    "Shawnee Native American military leader. Honours include Person of National Historic Significance.",
+    "https://www.wikidata.org/wiki/Q257808"
+  ],
+  "person-q134262": [
+    "Playwright",
+    "American playwright. Known for “The Glass Menagerie” and “A Streetcar Named Desire”.",
+    "https://www.wikidata.org/wiki/Q134262"
+  ],
+  "person-q80732": [
+    "Explorer",
+    "Nepalese Indian Sherpa mountaineer. Honours include George Medal.",
+    "https://www.wikidata.org/wiki/Q80732"
+  ],
+  "person-q192236": [
+    "Theologian",
+    "English archbishop and martyr, 1119/1120–1170. Held office as Roman Catholic Archbishop of Canterbury.",
+    "https://www.wikidata.org/wiki/Q192236"
+  ],
+  "person-q133622": [
+    "Explorer",
+    "Norwegian anthropologist and adventurer. Studied at University of Oslo.",
+    "https://www.wikidata.org/wiki/Q133622"
+  ],
+  "person-q312348": [
+    "Judge",
+    "Associate Justice of the Supreme Court of the United States from 1967 to 1991. Held office as Solicitor General of the United States.",
+    "https://www.wikidata.org/wiki/Q312348"
+  ],
+  "person-q47551": [
+    "Painter",
+    "Italian painter (c.1490–1576). Known for “Woman with a Mirror” and “The Crowning with Thorns”.",
+    "https://www.wikidata.org/wiki/Q47551"
+  ],
+  "person-q332412": [
+    "Politician",
+    "British politician. Held office as Secretary of State for Business, Innovation, Science and Trade.",
+    "https://www.wikidata.org/wiki/Q332412"
+  ],
+  "person-q36620": [
+    "Astronomer",
+    "Danish astronomer and alchemist, 1546–1601. Known for “Rudolphine Tables” and “De Nova Stella”.",
+    "https://www.wikidata.org/wiki/Q36620"
+  ],
+  "person-q12807": [
+    "Philosopher",
+    "Italian semiotician, essayist, philosopher, literary critic, and novelist. Known for “The Name of the Rose” and “Misreadings”.",
+    "https://www.wikidata.org/wiki/Q12807"
+  ],
+  "person-q154723": [
+    "Philosopher",
+    "Austrian Holocaust survivor, psychiatrist, philosopher and author. Known for “Man's Search for Meaning” and “The Unconscious God”.",
+    "https://www.wikidata.org/wiki/Q154723"
+  ],
+  "person-q170209": [
+    "Composer",
+    "Italian opera composer. Known for “Norma” and “La sonnambula”.",
+    "https://www.wikidata.org/wiki/Q170209"
+  ],
+  "person-q127641": [
+    "Explorer",
+    "This Danish navigator led Russian expeditions across the North Pacific and reached the coast of Alaska in 1741.",
+    "https://www.wikidata.org/wiki/Q127641"
+  ],
+  "person-q36591": [
+    "Novelist",
+    "Russian-American novelist, lepidopterist, professor. Known for “The Defense” and “The Real Life of Sebastian Knight”.",
+    "https://www.wikidata.org/wiki/Q36591"
+  ],
+  "person-q36233": [
+    "President",
+    "Czech statesman, playwright, and former dissident, the last president of Czechoslovakia and the first president of the Czech Republic. Known for “Antikódy” and “The Garden Party”.",
+    "https://www.wikidata.org/wiki/Q36233"
+  ],
+  "person-q158060": [
+    "Historian",
+    "American sociologist and activist. Known for “The Souls of Black Folk” and “John Brown”.",
+    "https://www.wikidata.org/wiki/Q158060"
+  ],
+  "person-q61071": [
+    "Architect",
+    "German-American architect. Associated with Bauhaus.",
+    "https://www.wikidata.org/wiki/Q61071"
+  ],
+  "person-q61064": [
+    "Painter",
+    "Avant-garde painter of Russian origin. Known for “Composition VII”.",
+    "https://www.wikidata.org/wiki/Q61064"
+  ],
+  "person-q40904": [
+    "Physicist",
+    "German theoretical physicist and nobel prize winner. Known for “uncertainty principle” and “isospin”.",
+    "https://www.wikidata.org/wiki/Q40904"
+  ],
+  "person-q44677": [
+    "Poker player",
+    "American folk hero and lawman. Held office as sheriff.",
+    "https://www.wikidata.org/wiki/Q44677"
+  ],
+  "person-q40213": [
+    "Poet",
+    "Irish poet and playwright. Associated with Symbolism.",
+    "https://www.wikidata.org/wiki/Q40213"
+  ],
+  "person-q160852": [
+    "Prime minister",
+    "British Liberal prime minister. Held office as Leader of the Opposition.",
+    "https://www.wikidata.org/wiki/Q160852"
+  ],
+  "person-q129987": [
+    "King",
+    "King of England, Scotland, and Ireland from 1689 to 1702. Held office as Prince of Orange.",
+    "https://www.wikidata.org/wiki/Q129987"
+  ],
+  "person-q128902": [
+    "Politician",
+    "British statesman. Held office as Prime Minister of the United Kingdom.",
+    "https://www.wikidata.org/wiki/Q128902"
+  ],
+  "person-q78454": [
+    "Politician",
+    "Dutch statesman and revolt leader. Held office as Prince of Orange.",
+    "https://www.wikidata.org/wiki/Q78454"
+  ],
+  "person-q44616": [
+    "Politician",
+    "He joined his brothers and Doc Holliday in the 1881 gunfight near the O.K. Corral in Tombstone, Arizona.",
+    "https://www.wikidata.org/wiki/Q44616"
+  ],
+  "person-q44071": [
+    "General",
+    "He headed the KGB for fifteen years before succeeding Leonid Brezhnev as Soviet leader in 1982.",
+    "https://www.wikidata.org/wiki/Q44071"
+  ],
+  "person-q173347": [
+    "Mathematician",
+    "He took part in the Easter Rising in 1916 and later served as both prime minister and president of Ireland.",
+    "https://www.wikidata.org/wiki/Q173347"
   ]
 };
