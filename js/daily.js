@@ -2,17 +2,31 @@ export function today(now = new Date()) {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(now);
 }
 
-export function challenge(people, date) {
-  const day = Date.parse(date) / 86400000;
-  const deck = [...people];
-  // Fixed Fisher-Yates shuffle. Walk five slots daily before wrapping.
+function shuffled(deck) {
   let seed = 20261217;
   for (let i = deck.length - 1; i > 0; i--) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     const j = seed % (i + 1);
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-  return Array.from({length: 5}, (_, i) => deck[(day * 5 + i) % deck.length]);
+  return deck;
+}
+
+export function challenge(people, date) {
+  const day = Date.parse(date) / 86400000;
+  const decks = [1,2,3,4,5].map(level =>
+    shuffled(people.filter(p => p.difficulty === level)));
+  const pick = (level, index) => {
+    const deck = decks[level - 1];
+    return deck[index % deck.length];
+  };
+  // Each five-day block ends with three medium, one hard and one expert pick.
+  const block = Math.floor(day / 5);
+  const slot = day % 5;
+  const medium = block * 8 + [0,2,3,5,6][slot];
+  const last = [3,4,3,5,3][slot];
+  return [pick(1, day), pick(2, day * 2), pick(2, day * 2 + 1),
+    pick(3, medium), pick(last, last === 3 ? medium + 1 : block)];
 }
 
 function normalize(value) {

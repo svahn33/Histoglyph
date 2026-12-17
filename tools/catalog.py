@@ -15,11 +15,12 @@ for row in rows(sys.argv[2]):
             raise ValueError(row["id"])
     places[row["id"]] = place
 
+difficulty = json.loads(Path("data/difficulty.json").read_text())
 people = {}
 for row in rows(sys.argv[1]):
     if row["published"].lower() != "true":
         continue
-    person = dict(id=row["id"], name=row["name"], answers=row["accepted_answers"].split("|"),
+    person = dict(difficulty=difficulty[row["id"]], id=row["id"], name=row["name"], answers=row["accepted_answers"].split("|"),
                   occupations=list(filter(None, row["occupations"].split("|"))))
     for event in ("birth", "death"):
         person[event+"_year"] = int(row[event+"_year"])

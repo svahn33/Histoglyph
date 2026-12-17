@@ -8,6 +8,14 @@ const roundCount = rounds.length;
 const storageKey = "histoglyph.daily.v1";
 let historyLog = {};
 try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+// Keep earlier days for streaks. Archive today's answers if the lineup changed.
+const previous = historyLog[date];
+if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
+  try {
+    localStorage.setItem(storageKey + ".archive." + date, JSON.stringify(previous));
+  } catch {}
+  delete historyLog[date];
+}
 const results = historyLog[date] ||= [];
 let currentRound = results.length + 1;
 let currentRoundHintUsed = false;
@@ -196,6 +204,7 @@ async function startRound() {
   hintButton.textContent = "Hint";
   currentRoundHintUsed = false;
   roundNumberElement.textContent = currentRound;
+  difficultySettingSummary.textContent = "Difficulty " + rounds[currentRound - 1].difficulty + "/5";
   guessInput.value = "";
   setFeedback("");
   await renderClue(rounds[currentRound - 1]);
@@ -209,7 +218,7 @@ async function finish(correct) {
   roundFinished = true;
   setControls(false);
   const person = rounds[currentRound - 1];
-  results.push({correct, hint: currentRoundHintUsed});
+  results.push({id: person.id, correct, hint: currentRoundHintUsed});
   try {
     localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
   } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
