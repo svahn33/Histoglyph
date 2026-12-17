@@ -93,6 +93,7 @@ function clearResultPortrait() {
   resultPortraitCredit.textContent = "";
   resultPortraitCredit.removeAttribute("href");
   resultPortraitCreditRow.hidden = true;
+  el("license").hidden = true;
   resultOverlay.classList.remove("round-result--has-portrait");
 }
 function hideResult() {
@@ -170,7 +171,12 @@ function showRoundResult(result) {
   const fact=facts[person.id];
   el("bio").textContent=fact ? fact[1] : "";
   el("bio").hidden=!fact;
-  if(fact) showResultOccupations({occupations:[fact[0]]});
+  if(fact) {
+    resultOccupationsElement.textContent=fact[0];
+    resultOccupationsElement.hidden=false;
+  }
+  el("read-more").hidden=!fact?.[2];
+  if(fact?.[2]) el("read-more").href=fact[2];
   if (person.portrait) {
     resultPortraitImage.alt = person.name;
     resultPortraitImage.onerror = clearResultPortrait;
@@ -183,6 +189,10 @@ function showRoundResult(result) {
     const license = person.credit.match(/<(https:\/\/creativecommons\.org\/[^>]+)>/);
     if (person.source) resultPortraitCredit.href = person.source;
     else if (license) resultPortraitCredit.href = license[1];
+    if(person.licenseUrl){
+      el("license").href=person.licenseUrl;
+      el("license").hidden=false;
+    }
     resultPortraitImage.src = "assets/portraits/" + person.portrait;
   }
   const isFinalRound = currentRound >= roundCount;
@@ -194,7 +204,7 @@ function showRoundResult(result) {
 
   resultOverlay.hidden = false;
   nextButton.focus({preventScroll:true});
-  if(nextButton.getBoundingClientRect().bottom>innerHeight) nextButton.scrollIntoView({block:"nearest"});
+  if(resultOverlay.getBoundingClientRect().top>innerHeight*0.55) resultOverlay.scrollIntoView({block:"start"});
 }
 function endMessage(accuracy) {
   if (accuracy >= 100) return "Perfect run — you did not miss a single person.";
@@ -219,8 +229,10 @@ function renderHints(){
   const p=rounds[currentRound-1];
   const fact=facts[p.id];
   const role=fact?.[0] || p.occupations.filter(o=>o!=="historical-figure").map(formatOccupationTag).slice(0,2).join(" · ");
+  const surname=p.name.split(/\s+/).at(-1);
+  const revealsName=surname.length>3 && fact?.[1].toLowerCase().includes(surname.toLowerCase());
   const clues=[role || "Born in "+(p.birth_place.country || p.birth_place.name),
-    fact?.[1] || "From "+p.birth_place.name+" to "+p.death_place.name,
+    (!revealsName && fact?.[1]) || "From "+p.birth_place.name+" to "+p.death_place.name,
     p.name.replace(/(\p{L})(\p{L}+)/gu,(_,first,rest)=>first+"·".repeat(rest.length))];
   hintPanel.hidden=!hints;
   hintText.textContent=clues.slice(0,hints).join("\n");
@@ -235,7 +247,10 @@ async function startRound() {
   const saved=read(hintKey);
   hints=saved.id===rounds[currentRound-1].id?saved.count:0;
   renderHints();
-  collectionDescription.textContent="Who was born at the green dot and died at the red one?";
+  collectionDescription.textContent="Use the two locations and dates to identify this person.";
+  el("turn").textContent="Person "+currentRound+" of 5";
+  el("born").textContent=formatYear(rounds[currentRound-1].birth_year);
+  el("died").textContent=formatYear(rounds[currentRound-1].death_year);
   guessInput.value = "";
   setFeedback("");
   await renderClue(rounds[currentRound - 1]);
@@ -310,7 +325,7 @@ nextButton.onclick = () => {
   startRound().catch(handleError);
 };
 document.addEventListener("keydown", event => {
-  if (!el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
+  if (!el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
     nextButton.click();
   }
@@ -318,6 +333,7 @@ document.addEventListener("keydown", event => {
 function handleError(error) {
   setFeedback(error.message, "incorrect");
 }
+el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 collectionBreadcrumb.textContent=(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
 setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date);

@@ -193,7 +193,7 @@ export class DetailedWorldMap {
     this.container.classList.add('offline-map');
     this.container.innerHTML = `
       <div class="offline-map-scene">
-        <img class="offline-map-image" alt="Detailed vector world map with white land and grey ocean" draggable="false" decoding="sync">
+        <img class="offline-map-image" alt="Detailed vector world map with ivory land and teal ocean" draggable="false" decoding="sync">
         <div class="offline-map-marker-layer"></div>
       </div>
       <div class="offline-map-label-layer" aria-hidden="true"></div>

@@ -618,5 +618,5240 @@ export default {
   "person-yuri-gagarin-q7327": [
     "Cosmonaut",
     "Became the first human in space aboard Vostok 1."
+  ],
+  "person-abay-kunanbaiuly-q304890": [
+    "Poet",
+    "This Kazakh poet and composer explored education and moral responsibility in a prose collection known as the Book of Words.",
+    "https://www.wikidata.org/wiki/Q304890"
+  ],
+  "person-abbas-the-great-q171349": [
+    "Monarch",
+    "This Safavid shah made Isfahan his capital. His building projects transformed the city’s central square.",
+    "https://www.wikidata.org/wiki/Q171349"
+  ],
+  "person-abd-al-aziz-boutafliqa-q57308": [
+    "President",
+    "President of Algeria from 1999 to 2019. Held office as chairperson of the Organisation of African Unity.",
+    "https://www.wikidata.org/wiki/Q57308"
+  ],
+  "person-abd-al-mu-min-q307312": [
+    "Caliph",
+    "After taking Marrakesh in 1147, he established Almohad rule across much of North Africa.",
+    "https://www.wikidata.org/wiki/Q307312"
+  ],
+  "person-abdallah-al-ghalib-q307619": [
+    "Politician",
+    "Moroccan Saadi Dynasty ruler from 1557 to 1574. Held office as sultan of Morocco.",
+    "https://www.wikidata.org/wiki/Q307619"
+  ],
+  "person-abdallah-of-morocco-q2746037": [
+    "Sultan",
+    "Sultan of Morocco six times from 1729 to 1757.",
+    "https://www.wikidata.org/wiki/Q2746037"
+  ],
+  "person-abdelkader-el-djezairi-q179825": [
+    "Soldier",
+    "He led resistance to French conquest in Algeria and later sheltered Christians during violence in Damascus.",
+    "https://www.wikidata.org/wiki/Q179825"
+  ],
+  "person-abdul-hamid-i-q170707": [
+    "Sultan",
+    "27th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q170707"
+  ],
+  "person-abdul-hamid-ii-q134817": [
+    "Sultan",
+    "34th Sultan of the Ottoman Empire. Honours include Knight of the Order of the Golden Fleece.",
+    "https://www.wikidata.org/wiki/Q134817"
+  ],
+  "person-abdulaziz-q151500": [
+    "Sultan",
+    "32nd Sultan of the Ottoman Empire. Honours include Knight of the Order of the Golden Fleece.",
+    "https://www.wikidata.org/wiki/Q151500"
+  ],
+  "person-abdullah-of-saudi-arabia-q57298": [
+    "King",
+    "King of Saudi Arabia from 2005 to 2015. Held office as Minister of National Guard.",
+    "https://www.wikidata.org/wiki/Q57298"
+  ],
+  "person-abdulmecid-i-q174772": [
+    "Sultan",
+    "31st Sultan of the Ottoman Empire. Honours include Grand Cross of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q174772"
+  ],
+  "person-abram-petrovich-gannibal-q326449": [
+    "General",
+    "African-born Russian general and military engineer. Honours include Knight of the Order of St. Alexander Nevsky.",
+    "https://www.wikidata.org/wiki/Q326449"
+  ],
+  "person-abu-abdullah-muhammad-al-idrisi-al-qurtubi-al-hasani-a-q173441": [
+    "Cartographer",
+    "Andalusian geographer. Known for “Tabula Rogeriana”.",
+    "https://www.wikidata.org/wiki/Q173441"
+  ],
+  "person-abu-bakr-al-razi-q169234": [
+    "Philosopher",
+    "Persian polymath, physician, chemist and philosopher. Known for “Ṭibb al-rūḥānī” and “The comprehensive book on medicine”.",
+    "https://www.wikidata.org/wiki/Q169234"
+  ],
+  "person-abu-bakr-q334923": [
+    "Caliph",
+    "After the death of the prophet Muhammad, he became the first caliph of the Muslim community.",
+    "https://www.wikidata.org/wiki/Q334923"
+  ],
+  "person-abu-hanifa-q190896": [
+    "Theologian",
+    "8th-century Sunni theologian and jurist. Known for “Musnad Abu Hanifa” and “Al-Fiqh al-Akbar”.",
+    "https://www.wikidata.org/wiki/Q190896"
+  ],
+  "person-abu-nuwas-q5670": [
+    "Poet",
+    "A poet at the Abbasid court in Baghdad, he became famous for witty Arabic poems about wine.",
+    "https://www.wikidata.org/wiki/Q5670"
+  ],
+  "person-adam-smith": [
+    "Philosopher",
+    "Scottish moral philosopher and political economist. Known for “The Theory of Moral Sentiments” and “The Wealth of Nations”.",
+    "https://www.wikidata.org/wiki/Q9381"
+  ],
+  "person-adi-shankara-q180967": [
+    "Philosopher",
+    "Indian philosopher and theologian who consolidated the doctrine of Advaita Vedanta and revitalized Sanskrit scholasticism. Associated with Bhakti movement.",
+    "https://www.wikidata.org/wiki/Q180967"
+  ],
+  "person-aeschylus-q40939": [
+    "Playwright",
+    "Ancient Athenian playwright. Known for “Agamemnon” and “The Libation Bearers”.",
+    "https://www.wikidata.org/wiki/Q40939"
+  ],
+  "person-aesop-q43423": [
+    "Fabulist",
+    "Tradition credits this ancient Greek storyteller with animal fables such as The Tortoise and the Hare.",
+    "https://www.wikidata.org/wiki/Q43423"
+  ],
+  "person-afonso-i-of-kongo-q383455": [
+    "Monarch",
+    "Ruler of the Kingdom of Kongo from 1509 to 1542/43.",
+    "https://www.wikidata.org/wiki/Q383455"
+  ],
+  "person-afonso-pena-q311185": [
+    "President",
+    "6th president of Brazil. Held office as Minas Gerais senator.",
+    "https://www.wikidata.org/wiki/Q311185"
+  ],
+  "person-agha-mohammad-khan-qajar-q324974": [
+    "Military leader",
+    "Founder of the Qajar Dynasty.",
+    "https://www.wikidata.org/wiki/Q324974"
+  ],
+  "person-ahmad-al-mansur-q400911": [
+    "Sultan",
+    "Moroccan Sultan of the Saadi dynasty (1549-1603) (r.1578-1603). Held office as sultan of Morocco.",
+    "https://www.wikidata.org/wiki/Q400911"
+  ],
+  "person-ahmad-baba-al-timbukti-q2827500": [
+    "Qadi",
+    "Malian Muslim scholar. Known for “Nayl al-Ibtihadj bi Tatriz al-Dibadj”.",
+    "https://www.wikidata.org/wiki/Q2827500"
+  ],
+  "person-ahmad-ibn-billah-q179908": [
+    "President",
+    "President of Algeria from 1963 to 1965. Held office as Minister of Foreign Affairs of Algeria.",
+    "https://www.wikidata.org/wiki/Q179908"
+  ],
+  "person-ahmad-ibn-ibrahim-al-ghazi-q335728": [
+    "General",
+    "16th century Somali Imam and General of the Adal Sultanate. Held office as Sultan of Harar.",
+    "https://www.wikidata.org/wiki/Q335728"
+  ],
+  "person-ahmed-al-tijani-q365797": [
+    "Theologian",
+    "This North African Sufi teacher founded a religious order that spread widely across West Africa.",
+    "https://www.wikidata.org/wiki/Q365797"
+  ],
+  "person-ahmed-i-q114749": [
+    "Sultan",
+    "He commissioned the Blue Mosque in Istanbul, opposite Hagia Sophia.",
+    "https://www.wikidata.org/wiki/Q114749"
+  ],
+  "person-ahmed-ii-q199660": [
+    "Sultan",
+    "21st Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199660"
+  ],
+  "person-ahmed-mohammed-al-maqqari-q293551": [
+    "Historian",
+    "Maghrebi scholar from Tlemcen, biographer and historian. Studied at University of al-Qarawiyyin.",
+    "https://www.wikidata.org/wiki/Q293551"
+  ],
+  "person-ahmed-shahe-durrani-q46798": [
+    "Monarch",
+    "Founder of the Afghan Durrani Empire (r. 1747–1772). Held office as Head of State of Afghanistan.",
+    "https://www.wikidata.org/wiki/Q46798"
+  ],
+  "person-ahmed-shawqi-q401491": [
+    "Poet",
+    "Egyptian poet. Known for “Aswāq al-dhahab”.",
+    "https://www.wikidata.org/wiki/Q401491"
+  ],
+  "person-ahmed-urabi-q365919": [
+    "Soldier",
+    "Egyptian army officer and revolutionary. Held office as Defense Minister.",
+    "https://www.wikidata.org/wiki/Q365919"
+  ],
+  "person-ahmed-zewail-q106624": [
+    "Chemist",
+    "Egyptian chemist. Awards include the Nobel Prize in Chemistry.",
+    "https://www.wikidata.org/wiki/Q106624"
+  ],
+  "person-ahuitzotl-q351758": [
+    "Sovereign",
+    "8th tlatoani of Tenochtitlan and ruler of the Aztec Triple Alliance.",
+    "https://www.wikidata.org/wiki/Q351758"
+  ],
+  "person-aisha-q4730963": [
+    "Poet",
+    "Muhammad's third wife (c. 613/614 – 678).",
+    "https://www.wikidata.org/wiki/Q4730963"
+  ],
+  "person-akbar-q8597": [
+    "Emperor",
+    "This Mughal emperor expanded his realm across northern India and welcomed religious debates at his court.",
+    "https://www.wikidata.org/wiki/Q8597"
+  ],
+  "person-akhenaten-q81794": [
+    "Pharaoh",
+    "This pharaoh established a new capital at Amarna and promoted the worship of the sun disk Aten.",
+    "https://www.wikidata.org/wiki/Q81794"
+  ],
+  "person-akira-kurosawa-q8006": [
+    "Film director",
+    "Japanese filmmaker. Known for “The Hidden Fortress” and “Rashomon”.",
+    "https://www.wikidata.org/wiki/Q8006"
+  ],
+  "person-al-biruni-q11826": [
+    "Philosopher",
+    "11th-century Khwarazmian scholar and polymath. Known for “The Remaining Signs of Past Centuries” and “Al-Tafhim”.",
+    "https://www.wikidata.org/wiki/Q11826"
+  ],
+  "person-al-ghazali-q9546": [
+    "Philosopher",
+    "Persian Sunni Muslim scholar and mystic. Known for “The Alchemy of Happiness” and “The Incoherence of the Philosophers”.",
+    "https://www.wikidata.org/wiki/Q9546"
+  ],
+  "person-al-hakim-bi-amr-allah-q342137": [
+    "Caliph",
+    "6th Fatimid caliph (r. 996–1021) and 16th Ismaili Imam.",
+    "https://www.wikidata.org/wiki/Q342137"
+  ],
+  "person-al-husayn-i-ibn-ali-q1324998": [
+    "Governor",
+    "Bey of Tunis.",
+    "https://www.wikidata.org/wiki/Q1324998"
+  ],
+  "person-al-kamil-q293464": [
+    "Sultan",
+    "Ayyubid Sultan of Egypt from 1218 to 1238. Held office as Sultan of Damascus.",
+    "https://www.wikidata.org/wiki/Q293464"
+  ],
+  "person-al-kindi-q179759": [
+    "Philosopher",
+    "Muslim Arab philosopher, mathematician and physician. Known for “De gradibus” and “On the Definitions and Descriptions of Things”.",
+    "https://www.wikidata.org/wiki/Q179759"
+  ],
+  "person-al-maqrizi-q293604": [
+    "Historian",
+    "Egyptian historian. Known for “al-Suluk li-Maʻrifat Duwal al-Muluk” and “Itti'az al-hunafa bi-akhbar al-a'imma al-Fatimiyyin al-khulafa”.",
+    "https://www.wikidata.org/wiki/Q293604"
+  ],
+  "person-al-mu-izz-li-din-allah-q335443": [
+    "Caliph",
+    "4th Caliph of the Fatimid dynasty (r. 953–975). Held office as Fatimid Caliph.",
+    "https://www.wikidata.org/wiki/Q335443"
+  ],
+  "person-al-mustansir-q284619": [
+    "Caliph",
+    "Egyptian caliph from 1036 to 1094/95. Held office as Fatimid Caliph.",
+    "https://www.wikidata.org/wiki/Q284619"
+  ],
+  "person-al-mutawakkil-iii-q210489": [
+    "Caliph",
+    "17th Abbasid caliph in Cairo from 1508 to 1517.",
+    "https://www.wikidata.org/wiki/Q210489"
+  ],
+  "person-al-rashid-of-morocco-q303729": [
+    "Sultan",
+    "Sultan of Morocco. Held office as Sultan of Tafilalt.",
+    "https://www.wikidata.org/wiki/Q303729"
+  ],
+  "person-alan-brooke": [
+    "Generalfeldmarschall",
+    "British Field Marshal. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q335889"
+  ],
+  "person-alan-garcia-q167211": [
+    "President",
+    "President of Peru (1985–1990 and 2006–2011). Held office as Member of the Chamber of Deputies of Peru.",
+    "https://www.wikidata.org/wiki/Q167211"
+  ],
+  "person-alan-macdiarmid-q110942": [
+    "Chemist",
+    "New Zealand chemist. Awards include the Nobel Prize in Chemistry.",
+    "https://www.wikidata.org/wiki/Q110942"
+  ],
+  "person-albert-ball": [
+    "Aircraft pilot",
+    "British aviator killed in WWI. Studied at Nottingham High School.",
+    "https://www.wikidata.org/wiki/Q577169"
+  ],
+  "person-albert-camus-q34670": [
+    "Philosopher",
+    "French philosopher, author, and journalist. Known for “L'homme révolté” and “A Happy Death”.",
+    "https://www.wikidata.org/wiki/Q34670"
+  ],
+  "person-albert-i-of-belgium": [
+    "King",
+    "King of the Belgians from 1909 to 1934. Took part in the Battle of the Lys.",
+    "https://www.wikidata.org/wiki/Q55008046"
+  ],
+  "person-albert-kesselring": [
+    "Aircraft pilot",
+    "German Luftwaffe Generalfeldmarschall during World War II. Honours include Knight's Cross of the Iron Cross with Oak Leaves, Swords and Diamonds.",
+    "https://www.wikidata.org/wiki/Q57134"
+  ],
+  "person-alberto-fujimori-q133040": [
+    "President",
+    "President of Peru from 1990 to 2000. Studied at University of Wisconsin–Milwaukee.",
+    "https://www.wikidata.org/wiki/Q133040"
+  ],
+  "person-alberto-santos-dumont-q313211": [
+    "Aircraft pilot",
+    "French-Brazilian aviation pioneer. Studied at Colégio Culto à Ciência.",
+    "https://www.wikidata.org/wiki/Q313211"
+  ],
+  "person-albertus-magnus-q60059": [
+    "Chemist",
+    "German-Dominican friar and saint. Known for “De homine” and “De vegetabilis et plantis libri septem”.",
+    "https://www.wikidata.org/wiki/Q60059"
+  ],
+  "person-albrecht-durer-q5580": [
+    "Painter",
+    "German painter, printmaker, mathematician, and theorist. Known for “Melencolia I” and “Adoration of the Magi”.",
+    "https://www.wikidata.org/wiki/Q5580"
+  ],
+  "person-aleijadinho-q379714": [
+    "Sculptor",
+    "Colonial Brazil-born sculptor and architect. Associated with Baroque.",
+    "https://www.wikidata.org/wiki/Q379714"
+  ],
+  "person-aleksandr-solzhenitsyn-q34474": [
+    "Writer",
+    "Russian writer, publicist, poet and politician. Known for “One Day in the Life of Ivan Denisovich” and “The First Circle”.",
+    "https://www.wikidata.org/wiki/Q34474"
+  ],
+  "person-aleksandr-vasilevsky": [
+    "Military officer",
+    "Marshal of the Soviet Union. Held office as Minister of the Armed Forces of the Soviet Union.",
+    "https://www.wikidata.org/wiki/Q150894"
+  ],
+  "person-aleksey-brusilov-q207738": [
+    "Military commander",
+    "Russian and Soviet military commander. Studied at Page Corps.",
+    "https://www.wikidata.org/wiki/Q207738"
+  ],
+  "person-alexander-fleming": [
+    "Bacteriologist",
+    "Scottish biologist, pharmacologist, botanist, and Nobel laureate. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q37064"
+  ],
+  "person-alexander-hamilton": [
+    "Economist",
+    "American Founding Father and statesman (1755/1757–1804). Known for “Federalist Papers” and “First Report on the Public Credit”.",
+    "https://www.wikidata.org/wiki/Q178903"
+  ],
+  "person-alexander-kerensky": [
+    "Politician",
+    "Russian politician, prime minister in 1917. Held office as Prime Minister of Russia.",
+    "https://www.wikidata.org/wiki/Q48211"
+  ],
+  "person-alexander-prokhorov-q83552": [
+    "Physicist",
+    "Soviet and Russian physicist. Held office as editor-in-chief.",
+    "https://www.wikidata.org/wiki/Q83552"
+  ],
+  "person-alexander-pushkin-q7200": [
+    "Poet",
+    "Russian poet, playwright, and novelist. Known for “Eugene Onegin” and “The Captain's Daughter”.",
+    "https://www.wikidata.org/wiki/Q7200"
+  ],
+  "person-alexander-vi-q108316": [
+    "Catholic priest",
+    "Pope of the Catholic Church 1492–1503 from the Borgia family (1430/32-1503). Held office as Dean of the College of Cardinals.",
+    "https://www.wikidata.org/wiki/Q108316"
+  ],
+  "person-alfred-deakin-q313805": [
+    "Politician",
+    "Australian politician. Held office as Prime Minister of Australia.",
+    "https://www.wikidata.org/wiki/Q313805"
+  ],
+  "person-alfred-jodl": [
+    "General",
+    "German general and convicted war criminal. Honours include Knight's Cross of the Iron Cross.",
+    "https://www.wikidata.org/wiki/Q57123"
+  ],
+  "person-alfred-the-great-q83476": [
+    "King",
+    "King of Wessex (r. 872–901). Known for “The pastoral care” and “The soliloquies”.",
+    "https://www.wikidata.org/wiki/Q83476"
+  ],
+  "person-alfredo-di-stefano-q164546": [
+    "Football player",
+    "Argentine-Spanish association football player. Honours include Ballon d'Or.",
+    "https://www.wikidata.org/wiki/Q164546"
+  ],
+  "person-alfredo-stroessner-q152534": [
+    "Military officer",
+    "Military dictator of Paraguay from 1954 to 1989. Held office as President of Paraguay.",
+    "https://www.wikidata.org/wiki/Q152534"
+  ],
+  "person-ali-ibn-abi-talib-q39619": [
+    "Caliph",
+    "4th Rashidun Caliph (r. 656–661) and first Shia Imam. Known for “Mushaf Ali”.",
+    "https://www.wikidata.org/wiki/Q39619"
+  ],
+  "person-ali-khamenei-q57336": [
+    "Islamic jurist",
+    "Supreme Leader of Iran from 1989 to 2026. Known for “An Outline of Islamic Thought in the Quran” and “Four main books of Biographical-Evaluation”.",
+    "https://www.wikidata.org/wiki/Q57336"
+  ],
+  "person-alice-munro-q234819": [
+    "Writer",
+    "Canadian writer. Known for “Too Much Happiness” and “Dear Life”.",
+    "https://www.wikidata.org/wiki/Q234819"
+  ],
+  "person-alvaro-vi-of-kongo-q2720222": [
+    "King",
+    "King of Kongou.",
+    "https://www.wikidata.org/wiki/Q2720222"
+  ],
+  "person-alvin-york": [
+    "Diarist",
+    "United States Army Medal of Honor recipient. Honours include Medal of Honor.",
+    "https://www.wikidata.org/wiki/Q449068"
+  ],
+  "person-amelia-earhart-q3355": [
+    "Author",
+    "American aviation pioneer and author. Associated with first-wave feminism.",
+    "https://www.wikidata.org/wiki/Q3355"
+  ],
+  "person-amerigo-vespucci": [
+    "Explorer",
+    "Accounts of this Florentine navigator’s voyages inspired European mapmakers to name a continent after him.",
+    "https://www.wikidata.org/wiki/Q47674"
+  ],
+  "person-anacreon-q213484": [
+    "Poet",
+    "This Greek lyric poet was celebrated for songs about love and wine.",
+    "https://www.wikidata.org/wiki/Q213484"
+  ],
+  "person-anaxagoras-q83041": [
+    "Philosopher",
+    "5th-century BC Greek philosopher. Associated with Pluralist school.",
+    "https://www.wikidata.org/wiki/Q83041"
+  ],
+  "person-anaximander-q42458": [
+    "Philosopher",
+    "Pre-Socratic Greek philosopher. Known for “apeiron”.",
+    "https://www.wikidata.org/wiki/Q42458"
+  ],
+  "person-anaximenes-of-miletus-q80612": [
+    "Philosopher",
+    "Greek Ionian Pre-Socratic philosopher (c.586–c.526 BC). Associated with Pre-Socratic philosophy.",
+    "https://www.wikidata.org/wiki/Q80612"
+  ],
+  "person-andre-chenier-q295548": [
+    "Poet",
+    "French poet. Associated with Neoclassicism.",
+    "https://www.wikidata.org/wiki/Q295548"
+  ],
+  "person-andres-bello-q439195": [
+    "Diplomat",
+    "Venezuelan humanist, diplomat, poet, legislator, philosopher, educator and philologist. Held office as senator of Chile.",
+    "https://www.wikidata.org/wiki/Q439195"
+  ],
+  "person-andrew-cunningham": [
+    "Naval officer",
+    "Royal Navy officer. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q39940"
+  ],
+  "person-andrew-jackson": [
+    "President",
+    "President of the United States from 1829 to 1837. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q11817"
+  ],
+  "person-andrew-johnson": [
+    "President",
+    "President of the United States from 1865 to 1869. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q8612"
+  ],
+  "person-angelo-soliman-q536650": [
+    "Kammerdiener",
+    "African slaved person.",
+    "https://www.wikidata.org/wiki/Q536650"
+  ],
+  "person-anicetus-q546590": [
+    "Catholic priest",
+    "Bishop of Rome from c. 157 to 168.",
+    "https://www.wikidata.org/wiki/Q546590"
+  ],
+  "person-anna-coleman-ladd": [
+    "Sculptor",
+    "American sculptor. Honours include Knight of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q4766928"
+  ],
+  "person-anselm-of-canterbury-q43939": [
+    "Archbishop",
+    "11th‑century Benedictine monk, Archbishop of Canterbury, philosopher and theologian. Known for “Cur Deus homo” and “Monologion”.",
+    "https://www.wikidata.org/wiki/Q43939"
+  ],
+  "person-ante-pavelic": [
+    "General",
+    "Croatian fascist general and military dictator. Held office as Poglavnik.",
+    "https://www.wikidata.org/wiki/Q36965"
+  ],
+  "person-anthony-the-great-q170547": [
+    "Christian monk",
+    "Egyptian Christian monk, hermit, and saint (died 356).",
+    "https://www.wikidata.org/wiki/Q170547"
+  ],
+  "person-anthony-wilding-q505788": [
+    "Tennis player",
+    "New Zealand tennis player. Took part in the 1912 Summer Olympics.",
+    "https://www.wikidata.org/wiki/Q505788"
+  ],
+  "person-antoine-de-saint-exupery-q2908": [
+    "Writer",
+    "French writer and aviator. Known for “Night Flight” and “The Little Prince”.",
+    "https://www.wikidata.org/wiki/Q2908"
+  ],
+  "person-antoine-lavoisier-q39607": [
+    "Chemist",
+    "French nobleman and chemist. Known for “Traité Élémentaire de Chimie” and “Méthode de nomenclature chimique”.",
+    "https://www.wikidata.org/wiki/Q39607"
+  ],
+  "person-anton-chekhov-q5685": [
+    "Author",
+    "Russian dramatist and author. Known for “The Cherry Orchard” and “Uncle Vanya”.",
+    "https://www.wikidata.org/wiki/Q5685"
+  ],
+  "person-antonio-carlos-jobim-q200131": [
+    "Composer",
+    "This Brazilian composer helped shape bossa nova and wrote the music for The Girl from Ipanema.",
+    "https://www.wikidata.org/wiki/Q200131"
+  ],
+  "person-antonio-jose-de-sucre-q189779": [
+    "Politician",
+    "Venezuelan military and politician. Held office as president of Bolivia.",
+    "https://www.wikidata.org/wiki/Q189779"
+  ],
+  "person-anwar-sadat-q42013": [
+    "President",
+    "President of Egypt from 1970 to 1981. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q42013"
+  ],
+  "person-arabanoo-q623669": [
+    "Prisoner",
+    "British colonists kidnapped this Aboriginal man at Manly Cove in 1788 in an attempt to establish contact with local communities.",
+    "https://www.wikidata.org/wiki/Q623669"
+  ],
+  "person-archduke-franz-ferdinand": [
+    "Politician",
+    "Heir presumptive to the throne of Austria-Hungary. Held office as Member of the House of Lords (Austria).",
+    "https://www.wikidata.org/wiki/Q43063"
+  ],
+  "person-aretha-franklin-q125121": [
+    "Singer",
+    "American singer, songwriter, and pianist. Studied at Northern High School.",
+    "https://www.wikidata.org/wiki/Q125121"
+  ],
+  "person-ariel-sharon-q60206": [
+    "Prime Minister",
+    "Prime Minister of Israel from 2001 to 2006. Held office as Minister of Agriculture and Rural Development.",
+    "https://www.wikidata.org/wiki/Q60206"
+  ],
+  "person-aristippus-q189506": [
+    "Philosopher",
+    "Greek philosopher, founder of Cyrenaicism (c.435–c.356 BCE). Associated with Cyrenaics.",
+    "https://www.wikidata.org/wiki/Q189506"
+  ],
+  "person-aristophanes-q43353": [
+    "Playwright",
+    "Classical Athenian comic playwright (c. 446 – c. 386 BC). Known for “The Acharnians” and “The Birds”.",
+    "https://www.wikidata.org/wiki/Q43353"
+  ],
+  "person-arius-q106026": [
+    "Ascetic",
+    "Cyrenaic presbyter and founder of Arianism (died 336).",
+    "https://www.wikidata.org/wiki/Q106026"
+  ],
+  "person-armando-diaz": [
+    "General",
+    "Italian general. Held office as minister of War of the Kingdom of Italy.",
+    "https://www.wikidata.org/wiki/Q333778"
+  ],
+  "person-arthur-currie": [
+    "General",
+    "Canadian WWI general. Took part in the Battle of the Lys.",
+    "https://www.wikidata.org/wiki/Q517904"
+  ],
+  "person-arthur-fadden-q23369": [
+    "Politician",
+    "Australian politician, 13th Prime Minister of Australia. Held office as Member of the Queensland Legislative Assembly.",
+    "https://www.wikidata.org/wiki/Q23369"
+  ],
+  "person-arthur-harris": [
+    "Writer",
+    "Royal Air Force air marshal and writer. Studied at Allhallows College.",
+    "https://www.wikidata.org/wiki/Q372052"
+  ],
+  "person-arthur-schopenhauer-q38193": [
+    "Philosopher",
+    "This German philosopher explored human desire and suffering in The World as Will and Representation.",
+    "https://www.wikidata.org/wiki/Q38193"
+  ],
+  "person-arthur-zimmermann": [
+    "Diplomat",
+    "German diplomat. Held office as Federal Minister for Foreign Affairs.",
+    "https://www.wikidata.org/wiki/Q57910"
+  ],
+  "person-aryabhata-q11359": [
+    "Astronomer",
+    "Pioneer astronomer who formulated zero, quadratic rules, and earth's rotation. Known for “Āryabhaṭīya” and “Arya Siddhanta”.",
+    "https://www.wikidata.org/wiki/Q11359"
+  ],
+  "person-ashoka-q8589": [
+    "Emperor",
+    "After the conquest of Kalinga, this Mauryan emperor promoted Buddhist ideas through inscriptions on rocks and pillars.",
+    "https://www.wikidata.org/wiki/Q8589"
+  ],
+  "person-astor-piazzolla-q172505": [
+    "Composer",
+    "Argentine tango composer, bandoneon player and arranger. Known for “Adiós Nonino” and “Libertango”.",
+    "https://www.wikidata.org/wiki/Q172505"
+  ],
+  "person-atahualpa-q179577": [
+    "Emperor",
+    "Last Incan emperor. Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q179577"
+  ],
+  "person-athanasius-of-alexandria-q44024": [
+    "Catholic priest",
+    "Pope of Alexandria from 328 to 373. Held office as Eastern Orthodox bishop.",
+    "https://www.wikidata.org/wiki/Q44024"
+  ],
+  "person-august-von-mackensen": [
+    "Military officer",
+    "This German field marshal led Central Powers forces in the invasion of Serbia in 1915.",
+    "https://www.wikidata.org/wiki/Q76909"
+  ],
+  "person-augustine-of-hippo-q8018": [
+    "Theologian",
+    "Christian theologian, philosopher, and saint. Known for “Confessions” and “The City of God”.",
+    "https://www.wikidata.org/wiki/Q8018"
+  ],
+  "person-augusto-pinochet-q368": [
+    "Politician",
+    "Chilean military officer and politician. Held office as President of Chile.",
+    "https://www.wikidata.org/wiki/Q368"
+  ],
+  "person-augustus-de-morgan-q208448": [
+    "Mathematician",
+    "British mathematician and logician. Known for “A Budget of Paradoxes” and “Formal Logic; or, the Calculus of Inference, Necessary and Probable”.",
+    "https://www.wikidata.org/wiki/Q208448"
+  ],
+  "person-aurangzeb-q485547": [
+    "Emperor",
+    "The sixth Mughal Emperor from 1658 to 1707.",
+    "https://www.wikidata.org/wiki/Q485547"
+  ],
+  "person-averroes-q39837": [
+    "Writer",
+    "Arab Andalusian Muslim writer and philosopher. Known for “The Incoherence of the Incoherence” and “On the Harmony of Religions and Philosophy”.",
+    "https://www.wikidata.org/wiki/Q39837"
+  ],
+  "person-avicenna-q8011": [
+    "Philosopher",
+    "Persian polymath, physician and philosopher. Known for “Canon of Medicine” and “The Book of Healing”.",
+    "https://www.wikidata.org/wiki/Q8011"
+  ],
+  "person-axayacatl-q351751": [
+    "Poet",
+    "6th tlatoani of Tenochtitlan and ruler of the Aztec Triple Alliance.",
+    "https://www.wikidata.org/wiki/Q351751"
+  ],
+  "person-ayman-al-zawahiri-q186316": [
+    "Theologian",
+    "Former al-Qaeda leader (1951–2022), Sunni Muslim jurist and theologian, and surgeon. Associated with Salafi jihadism.",
+    "https://www.wikidata.org/wiki/Q186316"
+  ],
+  "person-b-r-ambedkar-q231690": [
+    "Economist",
+    "Indian jurist, economist, and social reformer. Known for “Annihilation of Caste” and “Castes in India: Their Mechanism, Genesis and Development”.",
+    "https://www.wikidata.org/wiki/Q231690"
+  ],
+  "person-bab-q104273": [
+    "Religious leader",
+    "In 1844 this merchant from Shiraz announced a religious mission that inspired a new movement in Persia.",
+    "https://www.wikidata.org/wiki/Q104273"
+  ],
+  "person-babur-q797848": [
+    "Poet",
+    "Founder of the Mughal Empire. Held office as Mughal emperor.",
+    "https://www.wikidata.org/wiki/Q797848"
+  ],
+  "person-baha-u-llah-q101054": [
+    "Poet",
+    "Founder of the Bahá'í Faith.",
+    "https://www.wikidata.org/wiki/Q101054"
+  ],
+  "person-bahadur-shah-zafar-q127369": [
+    "Emperor",
+    "18th and last Mughal Emperor from 1837 to 1857.",
+    "https://www.wikidata.org/wiki/Q127369"
+  ],
+  "person-bal-gangadhar-tilak-q312555": [
+    "Writer",
+    "Indian nationalist leader, writer and journalist. Studied at Government Law College, Mumbai, India.",
+    "https://www.wikidata.org/wiki/Q312555"
+  ],
+  "person-bankim-chandra-chatterjee-q377881": [
+    "Writer",
+    "Bengali writer, poet and journalist. Known for “Anandamath” and “Kapalkundala”.",
+    "https://www.wikidata.org/wiki/Q377881"
+  ],
+  "person-bartolome-mitre-q314362": [
+    "President",
+    "President of Argentina (1821-1906), writer, politician. Held office as member of the Argentine Chamber of Senators.",
+    "https://www.wikidata.org/wiki/Q314362"
+  ],
+  "person-baruj-benacerraf-q234701": [
+    "Physiologist",
+    "Venezuelan-American immunologist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q234701"
+  ],
+  "person-basil-of-caesarea-q44258": [
+    "Theologian",
+    "4th-century Christian bishop, theologian, and saint. Known for “Hexaemeron” and “On the Holy Spirit”.",
+    "https://www.wikidata.org/wiki/Q44258"
+  ],
+  "person-bayezid-i-q128358": [
+    "Sultan",
+    "Fourth Sultan of the Ottoman Empire. Held office as Beylerbey of the Anatolia Eyalet.",
+    "https://www.wikidata.org/wiki/Q128358"
+  ],
+  "person-ben-chifley-q23379": [
+    "Politician",
+    "Australian politician, 16th Prime Minister of Australia (1945 to 1949). Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q23379"
+  ],
+  "person-benazir-bhutto-q34413": [
+    "Prime minister",
+    "11th and 13th prime minister of Pakistan. Held office as Leader of the Opposition.",
+    "https://www.wikidata.org/wiki/Q34413"
+  ],
+  "person-benedict-arnold-q298237": [
+    "Apothecary",
+    "Army officer who betrayed America to the British during the Revolutionary War. Took part in the Battles of Saratoga.",
+    "https://www.wikidata.org/wiki/Q298237"
+  ],
+  "person-benedict-of-nursia-q44265": [
+    "Theologian",
+    "Founder of Christian monasticism, founder of the Benedictine order. Held office as abbot of Monte Cassino.",
+    "https://www.wikidata.org/wiki/Q44265"
+  ],
+  "person-benedict-xvi-q2494": [
+    "Latin Catholic priest",
+    "265 th pope of the Catholic Church. Held office as prefect of the Congregation for the Doctrine of the Faith.",
+    "https://www.wikidata.org/wiki/Q2494"
+  ],
+  "person-benedictus-de-spinoza-q35802": [
+    "Philosopher",
+    "Dutch philosopher. Known for “Ethics” and “conatus”.",
+    "https://www.wikidata.org/wiki/Q35802"
+  ],
+  "person-benjamin-banneker-q557600": [
+    "Scientist",
+    "This self-taught astronomer published almanacs and helped survey the boundaries of the future US capital.",
+    "https://www.wikidata.org/wiki/Q557600"
+  ],
+  "person-benjamin-harrison": [
+    "President",
+    "President of the United States from 1889–1893. Held office as United States senator.",
+    "https://www.wikidata.org/wiki/Q35678"
+  ],
+  "person-bernard-montgomery": [
+    "Generalfeldmarschall",
+    "British Army officer. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q152025"
+  ],
+  "person-bernard-of-clairvaux-q188411": [
+    "Theologian",
+    "Burgundian saint, abbot and theologian. Known for “Sermons on the Canticle of Canticles” and “De diligendo Deo”.",
+    "https://www.wikidata.org/wiki/Q188411"
+  ],
+  "person-bernardino-rivadavia-q188891": [
+    "President",
+    "First President of Argentina (born 1780-1845). Studied at National School of Buenos Aires.",
+    "https://www.wikidata.org/wiki/Q188891"
+  ],
+  "person-bernardo-houssay-q237160": [
+    "Physician",
+    "Argentine physician. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q237160"
+  ],
+  "person-bernardo-o-higgins-q28930": [
+    "Military officer",
+    "Chilean independence leader. Held office as deputy of Chile.",
+    "https://www.wikidata.org/wiki/Q28930"
+  ],
+  "person-bertolt-brecht-q38757": [
+    "Poet",
+    "German poet, playwright, and theatre director. Known for “The Threepenny Opera” and “Life of Galileo”.",
+    "https://www.wikidata.org/wiki/Q38757"
+  ],
+  "person-bertrand-russell-q33760": [
+    "Philosopher",
+    "British philosopher and logician. Known for “Proposed Roads to Freedom” and “My Philosophical Development”.",
+    "https://www.wikidata.org/wiki/Q33760"
+  ],
+  "person-bhumibol-adulyadej-q855252": [
+    "King",
+    "Former King of Thailand. Known for “H.M. Blues” and “Love at Sundown”.",
+    "https://www.wikidata.org/wiki/Q855252"
+  ],
+  "person-billy-bishop": [
+    "Author",
+    "Canadian aviator and author. Studied at Royal Military College of Canada.",
+    "https://www.wikidata.org/wiki/Q2035406"
+  ],
+  "person-billy-hughes": [
+    "Politician",
+    "Australian politician (1862–1952), 7th Prime Minister of Australia from 1915 to 1923. Held office as Attorney-General for Australia.",
+    "https://www.wikidata.org/wiki/Q152666"
+  ],
+  "person-bing-crosby-q72984": [
+    "Singer",
+    "American singer and actor. Known for “White Christmas”.",
+    "https://www.wikidata.org/wiki/Q72984"
+  ],
+  "person-blaise-pascal-q1290": [
+    "Mathematician",
+    "French mathematician, physicist, inventor, writer, and Christian philosopher. Known for “Pensées” and “Lettres provinciales”.",
+    "https://www.wikidata.org/wiki/Q1290"
+  ],
+  "person-bob-hawke-q269372": [
+    "Politician",
+    "Australian politician, 23rd Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q269372"
+  ],
+  "person-boethius-q102851": [
+    "Philosopher",
+    "Roman senator and philosopher of the early 6th century. Known for “The Consolation of Philosophy” and “Opuscula sacra”.",
+    "https://www.wikidata.org/wiki/Q102851"
+  ],
+  "person-boris-yeltsin-q34453": [
+    "Politician",
+    "Soviet and Russian politician, 1st President of Russia. Held office as Sverdlovsk regional committee of CPSU.",
+    "https://www.wikidata.org/wiki/Q34453"
+  ],
+  "person-boutros-boutros-ghali-q1257": [
+    "General",
+    "Secretary-General of the United Nations from 1992 to 1996. Known for “An Agenda for Peace”.",
+    "https://www.wikidata.org/wiki/Q1257"
+  ],
+  "person-brahmagupta-q202943": [
+    "Mathematician",
+    "In a seventh-century treatise, this Indian mathematician described rules for calculating with zero and negative numbers.",
+    "https://www.wikidata.org/wiki/Q202943"
+  ],
+  "person-brigitte-bardot-q36268": [
+    "Singer",
+    "French actress, singer, animal rights activist. Known for “And God Created Woman” and “In Case of Adversity”.",
+    "https://www.wikidata.org/wiki/Q36268"
+  ],
+  "person-bruce-mclaren-q173081": [
+    "Motorcycle racer",
+    "New Zealand racecar driver, designer and team owner. Studied at Auckland University of Technology.",
+    "https://www.wikidata.org/wiki/Q173081"
+  ],
+  "person-caligula-q1409": [
+    "Emperor",
+    "Third Roman emperor. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q1409"
+  ],
+  "person-calvin-coolidge": [
+    "President",
+    "President of the United States from 1923 to 1929. Held office as member of the Massachusetts House of Representatives.",
+    "https://www.wikidata.org/wiki/Q36023"
+  ],
+  "person-carl-friedrich-gauss-q6722": [
+    "Mathematician",
+    "German mathematician and physicist. Studied at University of Helmstedt.",
+    "https://www.wikidata.org/wiki/Q6722"
+  ],
+  "person-carl-jung": [
+    "Psychotherapist",
+    "Swiss psychiatrist and psychotherapist. Known for “Symbols of Transformation” and “Psychological Types”.",
+    "https://www.wikidata.org/wiki/Q41532"
+  ],
+  "person-carl-sagan-q410": [
+    "Author",
+    "American astrophysicist, cosmologist and author. Known for “The Demon-Haunted World” and “Pale Blue Dot”.",
+    "https://www.wikidata.org/wiki/Q410"
+  ],
+  "person-carlos-alberto-torres-q295262": [
+    "Football player",
+    "Brazilian association football player and manager. Took part in the 1970 FIFA World Cup.",
+    "https://www.wikidata.org/wiki/Q295262"
+  ],
+  "person-carlos-antonio-lopez-q235648": [
+    "President",
+    "President of Paraguay. Honours include Order of Saints Maurice and Lazarus.",
+    "https://www.wikidata.org/wiki/Q235648"
+  ],
+  "person-carlos-castaneda-q158878": [
+    "Author",
+    "Peruvian-American author. Studied at University of California, Los Angeles.",
+    "https://www.wikidata.org/wiki/Q158878"
+  ],
+  "person-carlos-menem-q185107": [
+    "President",
+    "Argentinean president between 1989 and 1999. Held office as President of Argentina.",
+    "https://www.wikidata.org/wiki/Q185107"
+  ],
+  "person-carlos-saavedra-lamas-q193672": [
+    "Politician",
+    "Argentine politician. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q193672"
+  ],
+  "person-catherine-ii-of-russia-q36450": [
+    "Emperor",
+    "This empress acquired the art collection that became the foundation of the Hermitage Museum.",
+    "https://www.wikidata.org/wiki/Q36450"
+  ],
+  "person-catherine-of-alexandria-q179718": [
+    "Historical figure",
+    "Egyptian missionary, saint depicted with a wheel.",
+    "https://www.wikidata.org/wiki/Q179718"
+  ],
+  "person-cato-the-elder-q180081": [
+    "Politician",
+    "Roman politician, soldier and writer. Known for “De Agri Cultura” and “Origines”.",
+    "https://www.wikidata.org/wiki/Q180081"
+  ],
+  "person-catullus-q163079": [
+    "Poet",
+    "This Roman poet addressed a series of love poems to a woman he called Lesbia.",
+    "https://www.wikidata.org/wiki/Q163079"
+  ],
+  "person-cesar-milstein-q155525": [
+    "Molecular biologist",
+    "Argentine biochemist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q155525"
+  ],
+  "person-cesar-vallejo-q222744": [
+    "Writer",
+    "Peruvian writer. Known for “Los heraldos negros” and “El tungsteno”.",
+    "https://www.wikidata.org/wiki/Q222744"
+  ],
+  "person-cesaria-evora-q103759": [
+    "Singer",
+    "Cape Verdean singer-songwriter. Honours include Knight of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q103759"
+  ],
+  "person-chaim-weizmann": [
+    "Chemist",
+    "Israeli statesman and British chemist. Held office as President of Israel.",
+    "https://www.wikidata.org/wiki/Q172183"
+  ],
+  "person-chaitanya-mahaprabhu-q870262": [
+    "Sannyasi",
+    "15th century Indian Vaishnavite saint.",
+    "https://www.wikidata.org/wiki/Q870262"
+  ],
+  "person-chanakya-q9045": [
+    "Philosopher",
+    "Ancient Indian teacher and strategist who authored the foundational manual on political economy. Known for “Arthashastra”.",
+    "https://www.wikidata.org/wiki/Q9045"
+  ],
+  "person-chandragupta-maurya-q188541": [
+    "Sovereign",
+    "He founded an empire in northern India and negotiated a treaty with Seleucus I.",
+    "https://www.wikidata.org/wiki/Q188541"
+  ],
+  "person-chandrasekhara-venkata-raman-q60429": [
+    "Physicist",
+    "Indian physicist. Known for “A New Type of Secondary Radiation”.",
+    "https://www.wikidata.org/wiki/Q60429"
+  ],
+  "person-charles-baudelaire-q501": [
+    "Poet",
+    "French poet and critic. Known for “Les Fleurs du mal” and “Les Paradis artificiels”.",
+    "https://www.wikidata.org/wiki/Q501"
+  ],
+  "person-charles-i-of-austria": [
+    "Monarch",
+    "Last monarch of Austria-Hungary (r. 1916–1918). Held office as Apostolic King of Hungary.",
+    "https://www.wikidata.org/wiki/Q51068"
+  ],
+  "person-chester-a-arthur": [
+    "President",
+    "President of the United States from 1881 to 1885. Held office as Vice President of the United States.",
+    "https://www.wikidata.org/wiki/Q35498"
+  ],
+  "person-chester-w-nimitz": [
+    "Naval officer",
+    "American naval officer. Held office as High Commissioner of the Trust Territory of the Pacific Islands.",
+    "https://www.wikidata.org/wiki/Q217645"
+  ],
+  "person-chhatrapati-shivaji-maharaj-q239505": [
+    "King",
+    "Indian Maratha king and founder of the Maratha Swaraj (Empire). Held office as Chatrapati.",
+    "https://www.wikidata.org/wiki/Q239505"
+  ],
+  "person-chiang-kai-shek": [
+    "Politician",
+    "Chinese politician, military leader, and President of the ROC. Held office as President of the Republic of China.",
+    "https://www.wikidata.org/wiki/Q16574"
+  ],
+  "person-chimalpopoca-q257811": [
+    "Emperor",
+    "Aztec Emperor, King of Tenochtitlan. Held office as tlatoani.",
+    "https://www.wikidata.org/wiki/Q257811"
+  ],
+  "person-chinghiz-aitmatov-q484292": [
+    "Author",
+    "Soviet and Kyrgyz author. Known for “The Day Lasts More Than a Hundred Years” and “The White Ship”.",
+    "https://www.wikidata.org/wiki/Q484292"
+  ],
+  "person-chinua-achebe-q155845": [
+    "Novelist",
+    "Nigerian novelist, poet, professor, and critic. Known for “Things Fall Apart” and “No Longer at Ease”.",
+    "https://www.wikidata.org/wiki/Q155845"
+  ],
+  "person-chiune-sugihara": [
+    "Diplomat",
+    "Japanese diplomat, Righteous Among the Nations. Studied at Waseda University.",
+    "https://www.wikidata.org/wiki/Q161381"
+  ],
+  "person-christiaan-hendrik-persoon-q346451": [
+    "Botanist",
+    "German mycologist. Studied at Martin Luther University Halle-Wittenberg.",
+    "https://www.wikidata.org/wiki/Q346451"
+  ],
+  "person-chuichi-nagumo": [
+    "Naval officer",
+    "Japanese admiral. Studied at Naval War College.",
+    "https://www.wikidata.org/wiki/Q295839"
+  ],
+  "person-chulalongkorn-q158861": [
+    "King",
+    "King of Siam. Known for “Far From Home” and “Ngo Pa”.",
+    "https://www.wikidata.org/wiki/Q158861"
+  ],
+  "person-cicero-q1541": [
+    "Philosopher",
+    "Roman statesman, lawyer, orator, and philosopher. Known for “De Oratore” and “De re publica”.",
+    "https://www.wikidata.org/wiki/Q1541"
+  ],
+  "person-claude-simon-q131549": [
+    "Writer",
+    "French writer. Known for “Hommage à Piero della Francesca”.",
+    "https://www.wikidata.org/wiki/Q131549"
+  ],
+  "person-claudia-cardinale-q107006": [
+    "Film actor",
+    "Italian actress. Held office as UNESCO Goodwill Ambassador.",
+    "https://www.wikidata.org/wiki/Q107006"
+  ],
+  "person-claudius-q1411": [
+    "Emperor",
+    "Fourth Roman emperor. Known for “De vita sua”.",
+    "https://www.wikidata.org/wiki/Q1411"
+  ],
+  "person-claus-von-stauffenberg": [
+    "Military officer",
+    "German aristocrat, army officer and resistance fighter. Held office as Erster Generalstabsoffizier.",
+    "https://www.wikidata.org/wiki/Q21209"
+  ],
+  "person-clement-attlee": [
+    "Prime Minister",
+    "Prime Minister of the United Kingdom from 1945 to 1951. Held office as Deputy Prime Minister of the United Kingdom.",
+    "https://www.wikidata.org/wiki/Q129006"
+  ],
+  "person-colin-maclaurin-q8755": [
+    "Mathematician",
+    "Scottish mathematician. Known for “integral test for convergence”.",
+    "https://www.wikidata.org/wiki/Q8755"
+  ],
+  "person-colleen-mccullough-q228801": [
+    "Author",
+    "Australian author. Known for “The Thorn Birds”.",
+    "https://www.wikidata.org/wiki/Q228801"
+  ],
+  "person-colmar-von-der-goltz": [
+    "Writer",
+    "Field marshal and military writer. Held office as member of the Prussian House of Lords.",
+    "https://www.wikidata.org/wiki/Q57760"
+  ],
+  "person-comte-de-lautreamont-q294181": [
+    "Poet",
+    "Uruguayan born French poet, Isidore Ducasse. Known for “Les Chants de Maldoror” and “Poems I”.",
+    "https://www.wikidata.org/wiki/Q294181"
+  ],
+  "person-constantine-the-african-q468641": [
+    "Physician",
+    "11th-century monk and translator of medical works. Known for “Liber pantegni” and “Liber graduum”.",
+    "https://www.wikidata.org/wiki/Q468641"
+  ],
+  "person-constantine-the-great": [
+    "Emperor",
+    "Roman emperor from 306 to 337 and first to convert to Christianity. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q8413"
+  ],
+  "person-cotton-mather-q380719": [
+    "Writer",
+    "American religious minister and scientific writer. Studied at University of Glasgow.",
+    "https://www.wikidata.org/wiki/Q380719"
+  ],
+  "person-cristovao-da-costa-q384460": [
+    "Historian",
+    "This Portuguese physician wrote an illustrated account of medicinal plants he encountered in Asia.",
+    "https://www.wikidata.org/wiki/Q384460"
+  ],
+  "person-cyril-of-alexandria-q44079": [
+    "Pope of the Coptic Orthodox Church",
+    "Patriarchate of Alexandria from 412 to 444. Held office as Pope of the Coptic Orthodox Church.",
+    "https://www.wikidata.org/wiki/Q44079"
+  ],
+  "person-cyrus-the-great-q8423": [
+    "Sovereign",
+    "Founder of the Achaemenid Empire. Held office as King of Kings.",
+    "https://www.wikidata.org/wiki/Q8423"
+  ],
+  "person-dalida-q539171": [
+    "Singer",
+    "Born in Cairo, this singer recorded in several languages and had a major French hit with Bambino.",
+    "https://www.wikidata.org/wiki/Q539171"
+  ],
+  "person-daniel-defoe-q40946": [
+    "Writer",
+    "English trader, writer, and journalist. Known for “Robinson Crusoe” and “Moll Flanders”.",
+    "https://www.wikidata.org/wiki/Q40946"
+  ],
+  "person-dante-alighieri": [
+    "Poet",
+    "Florentine poet, writer, and philosopher. Known for “The Divine Comedy” and “Convivio”.",
+    "https://www.wikidata.org/wiki/Q1067"
+  ],
+  "person-david-bruce-q544284": [
+    "Physician",
+    "Australian-British physician, pathologist and microbiologist. Studied at University of Edinburgh.",
+    "https://www.wikidata.org/wiki/Q544284"
+  ],
+  "person-david-hilbert-q41585": [
+    "Mathematician",
+    "German mathematician. Known for “Geometry and the Imagination”.",
+    "https://www.wikidata.org/wiki/Q41585"
+  ],
+  "person-david-hume-q37160": [
+    "Philosopher",
+    "Scottish philosopher, economist, and historian. Known for “Philosophical Essays Concerning Human Understanding” and “An Enquiry Concerning the Principles of Morals”.",
+    "https://www.wikidata.org/wiki/Q37160"
+  ],
+  "person-david-lloyd-george": [
+    "Prime Minister",
+    "Prime Minister of the United Kingdom from 1916 to 1922. Held office as leader of the Liberal Party.",
+    "https://www.wikidata.org/wiki/Q134982"
+  ],
+  "person-delfim-moreira-q382830": [
+    "President",
+    "10th president of Brazil. Held office as Minas Gerais senator.",
+    "https://www.wikidata.org/wiki/Q382830"
+  ],
+  "person-delmira-agustini-q239458": [
+    "Poet",
+    "Uruguayan poet. Known for “The Empty Chalices” and “The White Book (Fragile)”.",
+    "https://www.wikidata.org/wiki/Q239458"
+  ],
+  "person-democritus-q41980": [
+    "Philosopher",
+    "Greek philosopher (c. 460–c. 370 BC). Known for “quadratrix of Hippias”.",
+    "https://www.wikidata.org/wiki/Q41980"
+  ],
+  "person-demosthenes-q117253": [
+    "Diplomat",
+    "Classical Athenian statesman and orator. Held office as ambassador.",
+    "https://www.wikidata.org/wiki/Q117253"
+  ],
+  "person-deng-xiaoping-q16977": [
+    "Politician",
+    "Chinese politician and paramount leader from 1978 to 1989. Associated with Chinese economic reform.",
+    "https://www.wikidata.org/wiki/Q16977"
+  ],
+  "person-denis-diderot-q448": [
+    "Philosopher",
+    "French Enlightenment philosopher writer and encyclopædist. Known for “Jacques the Fatalist” and “Encyclopédie”.",
+    "https://www.wikidata.org/wiki/Q448"
+  ],
+  "person-denny-hulme-q3166": [
+    "Racing driver",
+    "New Zealand racing driver. Honours include Officer of the Order of the British Empire.",
+    "https://www.wikidata.org/wiki/Q3166"
+  ],
+  "person-deodoro-da-fonseca-q200812": [
+    "President",
+    "President of Brazil. Held office as governor of Rio Grande do Sul.",
+    "https://www.wikidata.org/wiki/Q200812"
+  ],
+  "person-desi-bouterse-q57667": [
+    "Commander-in-chief",
+    "Leader of Suriname (1980–1987, 2010–2020). Held office as President of Suriname.",
+    "https://www.wikidata.org/wiki/Q57667"
+  ],
+  "person-dhu-l-nun-al-misri-q981803": [
+    "Theologian",
+    "Sufi saint.",
+    "https://www.wikidata.org/wiki/Q981803"
+  ],
+  "person-diego-velazquez-q297": [
+    "Painter",
+    "Spanish painter. Known for “The Triumph of Bacchus” and “Las Meninas”.",
+    "https://www.wikidata.org/wiki/Q297"
+  ],
+  "person-dietrich-bonhoeffer": [
+    "Theologian",
+    "German Lutheran pastor, theologian, anti-Nazi dissident. Studied at Union Theological Seminary.",
+    "https://www.wikidata.org/wiki/Q76326"
+  ],
+  "person-dihya-q284295": [
+    "Queen",
+    "Auresian Zenati Amazigh queen.",
+    "https://www.wikidata.org/wiki/Q284295"
+  ],
+  "person-diogenes-of-sinope-q59180": [
+    "Philosopher",
+    "4th-century BC Greek Cynic philosopher. Associated with Cynicism.",
+    "https://www.wikidata.org/wiki/Q59180"
+  ],
+  "person-diophantus-of-alexandria-q178217": [
+    "Mathematician",
+    "3rd century Alexandrian Greek mathematician. Known for “Arithmetica”.",
+    "https://www.wikidata.org/wiki/Q178217"
+  ],
+  "person-dioscorus-q312869": [
+    "Catholic priest",
+    "Deacon of the Alexandrian and the Roman church, antipope in 530.",
+    "https://www.wikidata.org/wiki/Q312869"
+  ],
+  "person-djemal-pasha": [
+    "General",
+    "Turkish general and politician. Held office as Beylerbey of Damascus.",
+    "https://www.wikidata.org/wiki/Q317011"
+  ],
+  "person-dmitri-mendeleev": [
+    "Chemist",
+    "Russian chemist. Known for “periodic table”.",
+    "https://www.wikidata.org/wiki/Q9106"
+  ],
+  "person-domingo-faustino-sarmiento-q254041": [
+    "Politician",
+    "Argentinian politician and writer. Known for “Facundo” and “Recuerdos de Provincia”.",
+    "https://www.wikidata.org/wiki/Q254041"
+  ],
+  "person-donatello-q37562": [
+    "Sculptor",
+    "Early Renaissance Italian sculptor. Known for “Tomb of Giovanni Pecci” and “Candelabra Angels”.",
+    "https://www.wikidata.org/wiki/Q37562"
+  ],
+  "person-doris-lessing-q40874": [
+    "Novelist",
+    "British novelist, poet, playwright, librettist, biographer, and short story writer. Known for “The Grass Is Singing” and “The Golden Notebook”.",
+    "https://www.wikidata.org/wiki/Q40874"
+  ],
+  "person-dorothy-hodgkin-q7487": [
+    "Chemist",
+    "British chemist. Awards include the Nobel Prize in Chemistry.",
+    "https://www.wikidata.org/wiki/Q7487"
+  ],
+  "person-douglas-haig": [
+    "Army officer",
+    "British senior officer during the First World War. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q312564"
+  ],
+  "person-douglas-macarthur": [
+    "General",
+    "United States Army general in WWI, WWII and Korea. Took part in World War I.",
+    "https://www.wikidata.org/wiki/Q127417"
+  ],
+  "person-du-fu-q33772": [
+    "Poet",
+    "This Tang dynasty poet wrote about displacement and hunger during the An Lushan Rebellion.",
+    "https://www.wikidata.org/wiki/Q33772"
+  ],
+  "person-duke-of-wellington": [
+    "Prime Minister",
+    "British Field Marshal, Prime Minister of the United Kingdom, 1828–1830, 1834. Held office as Home Secretary.",
+    "https://www.wikidata.org/wiki/Q131691"
+  ],
+  "person-dwight-d-eisenhower": [
+    "President",
+    "President of the United States from 1953 to 1961. Held office as Chief of Staff of the United States Army.",
+    "https://www.wikidata.org/wiki/Q9916"
+  ],
+  "person-earle-page-q370926": [
+    "Politician",
+    "Australian politician, 11th Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q370926"
+  ],
+  "person-ebrahim-raisi-q5947347": [
+    "President",
+    "President of Iran from 2021 to 2024. Associated with Guardianship of the Islamic Jurists.",
+    "https://www.wikidata.org/wiki/Q5947347"
+  ],
+  "person-eddie-rickenbacker": [
+    "Fighter pilot",
+    "United States Army Medal of Honor recipient. Honours include Croix de guerre 1914–1918.",
+    "https://www.wikidata.org/wiki/Q550707"
+  ],
+  "person-edith-cavell": [
+    "Nurse",
+    "British nurse. Studied at Norwich High School for Girls.",
+    "https://www.wikidata.org/wiki/Q237564"
+  ],
+  "person-edmund-allenby": [
+    "General",
+    "British Army general. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q334846"
+  ],
+  "person-edmund-barton-q23342": [
+    "Politician",
+    "Australian politician, first Prime Minister of Australia and founding justice of the High Court of Australia. Held office as Minister for Foreign Affairs (Australia).",
+    "https://www.wikidata.org/wiki/Q23342"
+  ],
+  "person-edmund-hillary-q33817": [
+    "Explorer",
+    "New Zealand mountaineer and philanthropist. Took part in the 1951 British Mount Everest reconnaissance expedition.",
+    "https://www.wikidata.org/wiki/Q33817"
+  ],
+  "person-edouard-henri-avril-q122427": [
+    "Painter",
+    "French painter. Known for “De figuris Veneris” and “Gamiani”.",
+    "https://www.wikidata.org/wiki/Q122427"
+  ],
+  "person-eduard-shevardnadze-q151929": [
+    "Politician",
+    "Soviet and Georgian politician and diplomat, Soviet foreign minister and second President of Georgia. Held office as Minister of Foreign Affairs of USSR.",
+    "https://www.wikidata.org/wiki/Q151929"
+  ],
+  "person-eduardo-galeano-q44575": [
+    "Writer",
+    "Uruguayan writer and journalist. Known for “Open Veins of Latin America” and “Days and Nights of Love and War”.",
+    "https://www.wikidata.org/wiki/Q44575"
+  ],
+  "person-edvard-benes": [
+    "Politician",
+    "Czechoslovak politician. Held office as President of Czechoslovakia.",
+    "https://www.wikidata.org/wiki/Q152274"
+  ],
+  "person-edward-i-of-england-q57798": [
+    "King",
+    "King of England from 1272 to 1307. Held office as Lord of Ireland.",
+    "https://www.wikidata.org/wiki/Q57798"
+  ],
+  "person-eleanor-roosevelt-q83396": [
+    "Diplomat",
+    "American diplomat and activist, First Lady of the United States from 1933 to 1945. Held office as United Nations General Assembly.",
+    "https://www.wikidata.org/wiki/Q83396"
+  ],
+  "person-eleftherios-venizelos": [
+    "Politician",
+    "Greek politician, former Prime Minister of Greece. Held office as Prime Minister of the Cretan State.",
+    "https://www.wikidata.org/wiki/Q205545"
+  ],
+  "person-elsie-inglis": [
+    "Physician",
+    "Scottish doctor. Studied at University of Edinburgh.",
+    "https://www.wikidata.org/wiki/Q5367589"
+  ],
+  "person-emile-zola-q504": [
+    "Novelist",
+    "French novelist, journalist, playwright, and poet. Known for “Les Rougon-Macquart” and “Thérèse Raquin”.",
+    "https://www.wikidata.org/wiki/Q504"
+  ],
+  "person-emily-dickinson-q4441": [
+    "Poet",
+    "American poet. Studied at Mount Holyoke College.",
+    "https://www.wikidata.org/wiki/Q4441"
+  ],
+  "person-emmeline-pankhurst": [
+    "Suffragette",
+    "English suffragist. Known for “My Own Story”.",
+    "https://www.wikidata.org/wiki/Q211519"
+  ],
+  "person-emperor-taisho-q157052": [
+    "Born in Japan",
+    "Emperor of Japan from 1912 until 1926. Held office as Crown Prince of Japan.",
+    "https://www.wikidata.org/wiki/Q157052"
+  ],
+  "person-enrico-fermi": [
+    "Physicist",
+    "Italian-American physicist. Awards include the Nobel Prize in Physics.",
+    "https://www.wikidata.org/wiki/Q8753"
+  ],
+  "person-enver-pasha": [
+    "Politician",
+    "Ottoman politician and general. Held office as defence minister.",
+    "https://www.wikidata.org/wiki/Q153899"
+  ],
+  "person-epictetus-q183144": [
+    "Philosopher",
+    "Greek Stoic philosopher (c. 50–c. 138). Associated with stoicism.",
+    "https://www.wikidata.org/wiki/Q183144"
+  ],
+  "person-epicurus-q43216": [
+    "Philosopher",
+    "Ancient Greek philosopher. Associated with Epicureanism.",
+    "https://www.wikidata.org/wiki/Q43216"
+  ],
+  "person-erasmus-q43499": [
+    "Theologian",
+    "Dutch Renaissance humanist, Catholic priest, and theologian. Known for “In Praise of Folly” and “A handbook on manners for children”.",
+    "https://www.wikidata.org/wiki/Q43499"
+  ],
+  "person-eratosthenes-q43182": [
+    "Mathematician",
+    "Greek mathematician, geographer, poet, astronomer, librarian and music theorist. Known for “Catasterismi”.",
+    "https://www.wikidata.org/wiki/Q43182"
+  ],
+  "person-eric-hobsbawm-q34933": [
+    "Historian",
+    "British academic historian and Marxist historiographer. Known for “The Age of Revolution: Europe 1789–1848” and “Bandits”.",
+    "https://www.wikidata.org/wiki/Q34933"
+  ],
+  "person-erich-ludendorff": [
+    "General",
+    "German general and politician. Held office as member of the Reichstag of the Weimar Republic.",
+    "https://www.wikidata.org/wiki/Q58579"
+  ],
+  "person-erich-von-falkenhayn": [
+    "General",
+    "As head of the German General Staff, he directed the offensive against Verdun in 1916.",
+    "https://www.wikidata.org/wiki/Q57153"
+  ],
+  "person-erich-von-manstein": [
+    "Military leader",
+    "German field marshal. Honours include Knights 1st class of the Friedrich Order.",
+    "https://www.wikidata.org/wiki/Q57135"
+  ],
+  "person-ernest-rutherford-q9123": [
+    "Physicist",
+    "New Zealand physicist. Awards include the Nobel Prize in Chemistry.",
+    "https://www.wikidata.org/wiki/Q9123"
+  ],
+  "person-ernesto-sabato-q186630": [
+    "Writer",
+    "Argentine writer, painter and physicist. Known for “El Túnel” and “On Heroes and Tombs”.",
+    "https://www.wikidata.org/wiki/Q186630"
+  ],
+  "person-errol-flynn-q93188": [
+    "Actor",
+    "Australian actor. Studied at SHORE – Sydney Church of England Grammar School.",
+    "https://www.wikidata.org/wiki/Q93188"
+  ],
+  "person-erwin-rommel": [
+    "Military officer",
+    "This German field marshal commanded the Afrika Korps in North Africa during World War II.",
+    "https://www.wikidata.org/wiki/Q14060"
+  ],
+  "person-erwin-schrodinger-q9130": [
+    "Physicist",
+    "Austrian physicist. Awards include the Nobel Prize in Physics.",
+    "https://www.wikidata.org/wiki/Q9130"
+  ],
+  "person-estevanico-q1370004": [
+    "Explorer",
+    "African-Castillian explorer. Took part in Narváez expedition.",
+    "https://www.wikidata.org/wiki/Q1370004"
+  ],
+  "person-euripides-q48305": [
+    "Playwright",
+    "Classical Athenian playwright. Known for “Alcestis” and “Andromache”.",
+    "https://www.wikidata.org/wiki/Q48305"
+  ],
+  "person-eusebio-q162043": [
+    "Footballer",
+    "Portuguese footballer. Took part in the 1966 FIFA World Cup.",
+    "https://www.wikidata.org/wiki/Q162043"
+  ],
+  "person-eusebius-of-caesarea-q142999": [
+    "Theologian",
+    "Greek Christian scholar, c. 260–c. 339. Known for “Church History” and “Life of Pamphilus”.",
+    "https://www.wikidata.org/wiki/Q142999"
+  ],
+  "person-eva-peron-q40933": [
+    "Politician",
+    "Argentine actress and politician. Associated with women's rights.",
+    "https://www.wikidata.org/wiki/Q40933"
+  ],
+  "person-evaristus-q47746": [
+    "Catholic priest",
+    "5th Pope of the Catholic Church from c. 99 to c. 107.",
+    "https://www.wikidata.org/wiki/Q47746"
+  ],
+  "person-evliya-celebi-q202308": [
+    "Writer",
+    "Turkish traveler and writer.",
+    "https://www.wikidata.org/wiki/Q202308"
+  ],
+  "person-f-scott-fitzgerald-q93354": [
+    "Writer",
+    "American writer. Known for “The Great Gatsby” and “Tender Is the Night”.",
+    "https://www.wikidata.org/wiki/Q93354"
+  ],
+  "person-f-w-de-klerk-q151813": [
+    "President",
+    "7th state president of South Africa from 1989 to 1994. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q151813"
+  ],
+  "person-farabi-q160460": [
+    "Philosopher",
+    "10th century Persian philosopher and jurist. Known for “Ara Ahl al Madina al Fadila” and “message in the mind”.",
+    "https://www.wikidata.org/wiki/Q160460"
+  ],
+  "person-fath-ali-shah-qajar-q175299": [
+    "Monarch",
+    "Second Qajar shah of Iran (1797–1834). Held office as Tayghun Khanum.",
+    "https://www.wikidata.org/wiki/Q175299"
+  ],
+  "person-fatima-al-fihriya-q182363": [
+    "Patron of the arts",
+    "Legendary founder of the al-Qarawiyyin mosque. Known for “University of al-Qarawiyyin”.",
+    "https://www.wikidata.org/wiki/Q182363"
+  ],
+  "person-fatima-q180123": [
+    "Poet",
+    "Daughter of Muhammad.",
+    "https://www.wikidata.org/wiki/Q180123"
+  ],
+  "person-federico-fellini-q7371": [
+    "Film director",
+    "Italian filmmaker. Known for “La Strada” and “8½”.",
+    "https://www.wikidata.org/wiki/Q7371"
+  ],
+  "person-fedor-von-bock": [
+    "Military officer",
+    "He commanded Army Group Centre during the German advance toward Moscow in 1941.",
+    "https://www.wikidata.org/wiki/Q70534"
+  ],
+  "person-ferdinand-foch": [
+    "Army officer",
+    "French marchal and military theorist. Held office as vice president.",
+    "https://www.wikidata.org/wiki/Q192615"
+  ],
+  "person-ferdinand-i-of-bulgaria": [
+    "Monarch",
+    "He proclaimed Bulgaria’s independence from the Ottoman Empire in 1908 and took the title of tsar.",
+    "https://www.wikidata.org/wiki/Q151667"
+  ],
+  "person-ferdinand-marcos-q1463": [
+    "President",
+    "President of the Philippines from 1965 to 1986. Held office as Prime Minister of the Philippines.",
+    "https://www.wikidata.org/wiki/Q1463"
+  ],
+  "person-ferdowsi-q43459": [
+    "Poet",
+    "Persian poet, author of Shahnameh. Known for “Shahnameh”.",
+    "https://www.wikidata.org/wiki/Q43459"
+  ],
+  "person-fernando-botero-q272877": [
+    "Painter",
+    "Colombian painter and sculptor. Known for “The Bullfight” and “The death of Luis Chalmeta”.",
+    "https://www.wikidata.org/wiki/Q272877"
+  ],
+  "person-fibonacci-q8763": [
+    "Mathematician",
+    "Italian mathematician (c. 1170–c. 1240/50). Known for “Liber Abaci” and “The Book of Squares”.",
+    "https://www.wikidata.org/wiki/Q8763"
+  ],
+  "person-flora-sandes": [
+    "Soldier",
+    "A British volunteer in Serbia during World War I, she went from nursing to serving as a soldier in the Serbian army.",
+    "https://www.wikidata.org/wiki/Q12760643"
+  ],
+  "person-floriano-peixoto-q238688": [
+    "Politician",
+    "Brazilian politician. Held office as Alagoas senator.",
+    "https://www.wikidata.org/wiki/Q238688"
+  ],
+  "person-francis-bacon-q37388": [
+    "Philosopher",
+    "English philosopher and statesman. Known for “New Atlantis” and “inductive reasoning”.",
+    "https://www.wikidata.org/wiki/Q37388"
+  ],
+  "person-francis-of-assisi-q676555": [
+    "Poet",
+    "This Italian preacher renounced his family’s wealth and founded a religious brotherhood devoted to poverty.",
+    "https://www.wikidata.org/wiki/Q676555"
+  ],
+  "person-francisco-de-miranda-q311447": [
+    "Translator",
+    "Venezuelan military leader. Held office as President of Venezuela.",
+    "https://www.wikidata.org/wiki/Q311447"
+  ],
+  "person-francisco-de-paula-rodrigues-alves-q314698": [
+    "Politician",
+    "Brazilian politician. Held office as São Paulo senator.",
+    "https://www.wikidata.org/wiki/Q314698"
+  ],
+  "person-francisco-de-paula-santander-q452017": [
+    "Politician",
+    "Colombian military and political leader. Held office as President of Colombia.",
+    "https://www.wikidata.org/wiki/Q452017"
+  ],
+  "person-francisco-goya-q5432": [
+    "Painter",
+    "Spanish painter and printmaker. Known for “La maja desnuda” and “San Bernardino of Siena preaching before Alfonso V of Aragon”.",
+    "https://www.wikidata.org/wiki/Q5432"
+  ],
+  "person-francisco-pizarro": [
+    "Conquistador",
+    "Spanish conquistador who conquered the Inca Empire. Took part in the 1502 Ovando Expedition to America.",
+    "https://www.wikidata.org/wiki/Q44741"
+  ],
+  "person-francisco-solano-lopez-q37677": [
+    "President",
+    "2nd president of Paraguay. Held office as Vice President of Paraguay.",
+    "https://www.wikidata.org/wiki/Q37677"
+  ],
+  "person-francois-rabelais-q131018": [
+    "Writer",
+    "16th-century French writer and humanist. Known for “Abbaye de Thélème” and “Gargantua and Pantagruel”.",
+    "https://www.wikidata.org/wiki/Q131018"
+  ],
+  "person-francois-villon-q849": [
+    "Poet",
+    "French poet and criminal. Known for “Ballade des pendus” and “Le Testament”.",
+    "https://www.wikidata.org/wiki/Q849"
+  ],
+  "person-frank-lloyd-wright-q5604": [
+    "Architect",
+    "American architect. Known for “Emil Bach House” and “Pettit Memorial Chapel”.",
+    "https://www.wikidata.org/wiki/Q5604"
+  ],
+  "person-frank-macfarlane-burnet-q193550": [
+    "Immunologist",
+    "Australian virologist. Studied at University of Melbourne.",
+    "https://www.wikidata.org/wiki/Q193550"
+  ],
+  "person-franklin-pierce": [
+    "President",
+    "President of the United States from 1853 to 1857. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q12312"
+  ],
+  "person-franz-conrad-von-hotzendorf": [
+    "Aristocrat",
+    "Field Marshal of the Austro-Hungarian Empire. Held office as Member of the House of Lords (Austria).",
+    "https://www.wikidata.org/wiki/Q78521"
+  ],
+  "person-franz-joseph-i": [
+    "Emperor",
+    "Emperor of Austria and King of Hungary. Held office as Apostolic King of Hungary.",
+    "https://www.wikidata.org/wiki/Q51056"
+  ],
+  "person-franz-schubert-q7312": [
+    "Composer",
+    "Austrian composer. Known for “Symphony No. 8” and “Symphony No. 9”.",
+    "https://www.wikidata.org/wiki/Q7312"
+  ],
+  "person-frederick-barbarossa-q79789": [
+    "Emperor",
+    "Holy Roman Emperor from 1155 to 1190. Known for “Königsmitteltor”.",
+    "https://www.wikidata.org/wiki/Q79789"
+  ],
+  "person-frederick-ii-holy-roman-emperor-q130221": [
+    "King",
+    "King of Sicily, Holy Roman Emperor (1194–1250, 1220–1250). Held office as King of Jerusalem.",
+    "https://www.wikidata.org/wiki/Q130221"
+  ],
+  "person-friedrich-engels-q34787": [
+    "Philosopher",
+    "German philosopher, sociologist and economist. Known for “The Communist Manifesto” and “The German Ideology”.",
+    "https://www.wikidata.org/wiki/Q34787"
+  ],
+  "person-friedrich-paulus": [
+    "General",
+    "German general. Studied at University of Marburg.",
+    "https://www.wikidata.org/wiki/Q57160"
+  ],
+  "person-friedrich-schiller-q22670": [
+    "Playwright",
+    "German playwright, poet, philosopher and historian. Known for “The Robbers” and “Don Carlos”.",
+    "https://www.wikidata.org/wiki/Q22670"
+  ],
+  "person-fritz-haber": [
+    "Chemist",
+    "German chemist and receiver of the Nobel prize. Known for “chemical weapon”.",
+    "https://www.wikidata.org/wiki/Q57075"
+  ],
+  "person-fuad-i-of-egypt-q311839": [
+    "King",
+    "Egyptian former King and former Sultan. Honours include Knight Grand Cross of the Order of the Bath.",
+    "https://www.wikidata.org/wiki/Q311839"
+  ],
+  "person-gabriela-mistral-q80871": [
+    "Poet",
+    "Chilean poet, diplomat and educator. Awards include the Nobel Prize in Literature.",
+    "https://www.wikidata.org/wiki/Q80871"
+  ],
+  "person-gabrielle-petit": [
+    "Spy",
+    "Belgian spy.",
+    "https://www.wikidata.org/wiki/Q468263"
+  ],
+  "person-galal-al-din-el-suyuti-q468432": [
+    "Historian",
+    "Egyptian polymath, historian, sufi and jurist. Known for “Tafsir al-Jalalayn” and “Al-Khasais-ul-Kubra”.",
+    "https://www.wikidata.org/wiki/Q468432"
+  ],
+  "person-gamal-abdel-nasser-q39524": [
+    "President",
+    "President of Egypt from 1956 to 1970. Associated with Arab nationalism.",
+    "https://www.wikidata.org/wiki/Q39524"
+  ],
+  "person-garrincha-q180642": [
+    "Football player",
+    "Brazilian association football player. Took part in the 1966 FIFA World Cup.",
+    "https://www.wikidata.org/wiki/Q180642"
+  ],
+  "person-geoffrey-chaucer-q5683": [
+    "Poet",
+    "14th century English poet and author. Known for “The Canterbury Tales” and “The Book of the Duchess”.",
+    "https://www.wikidata.org/wiki/Q5683"
+  ],
+  "person-georg-wilhelm-friedrich-hegel-q9235": [
+    "Philosopher",
+    "German philosopher and theologian. Known for “Lectures on the Philosophy of History” and “Encyclopedia of the Philosophical Sciences”.",
+    "https://www.wikidata.org/wiki/Q9235"
+  ],
+  "person-george-bernard-shaw-q19185": [
+    "Playwright",
+    "Irish playwright, critic, and polemicist. Known for “Pygmalion” and “Saint Joan”.",
+    "https://www.wikidata.org/wiki/Q19185"
+  ],
+  "person-george-c-marshall": [
+    "Diplomat",
+    "American army officer and statesman. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q151414"
+  ],
+  "person-george-clinton-q201646": [
+    "President",
+    "Vice president of the United States of America from 1805 to 1812. Held office as Governor of New York.",
+    "https://www.wikidata.org/wiki/Q201646"
+  ],
+  "person-george-frideric-handel-q7302": [
+    "Composer",
+    "German-British Baroque composer. Known for “Messiah” and “Water Music”.",
+    "https://www.wikidata.org/wiki/Q7302"
+  ],
+  "person-george-mason-q532329": [
+    "Lawyer",
+    "American delegate from Virginia to the U.S. Constitutional Convention. Held office as member of the Virginia House of Delegates.",
+    "https://www.wikidata.org/wiki/Q532329"
+  ],
+  "person-george-pell-q434118": [
+    "Catholic priest",
+    "Australian Catholic cardinal. Held office as Delegate to the Australian Constitutional Convention, 1998.",
+    "https://www.wikidata.org/wiki/Q434118"
+  ],
+  "person-george-s-patton": [
+    "General",
+    "United States Army general. Took part in the 1912 Summer Olympics.",
+    "https://www.wikidata.org/wiki/Q186492"
+  ],
+  "person-george-tupou-i-q379840": [
+    "Monarch",
+    "Monarch of Tonga.",
+    "https://www.wikidata.org/wiki/Q379840"
+  ],
+  "person-george-tupou-ii-q379844": [
+    "King",
+    "King of Tonga. Held office as Monarch of Tonga.",
+    "https://www.wikidata.org/wiki/Q379844"
+  ],
+  "person-george-tupou-v-of-tonga-q227716": [
+    "King",
+    "King of Tonga. Studied at University of Oxford.",
+    "https://www.wikidata.org/wiki/Q227716"
+  ],
+  "person-george-v": [
+    "King",
+    "King of the United Kingdom from 1910 to 1936. Known for “The Cruise of Her Majesty's Ship “Bacchante””.",
+    "https://www.wikidata.org/wiki/Q269412"
+  ],
+  "person-george-vi": [
+    "King",
+    "King of the United Kingdom from 1936 to 1952. Held office as monarch of Australia.",
+    "https://www.wikidata.org/wiki/Q280856"
+  ],
+  "person-georges-clemenceau": [
+    "Prime Minister",
+    "Prime Minister of France, 1906–1909 and 1917–1920. Held office as arrondissement mayor.",
+    "https://www.wikidata.org/wiki/Q171730"
+  ],
+  "person-georges-guynemer": [
+    "Aircraft pilot",
+    "French flying ace. Studied at Collège Stanislas de Paris.",
+    "https://www.wikidata.org/wiki/Q446435"
+  ],
+  "person-georgia-okeeffe": [
+    "Artist",
+    "American modernist artist. Known for “Horse's Skull on Blue”.",
+    "https://www.wikidata.org/wiki/Q46408"
+  ],
+  "person-georgy-zhukov": [
+    "Military officer",
+    "This Soviet marshal commanded the First Belorussian Front during the 1945 battle for Berlin.",
+    "https://www.wikidata.org/wiki/Q124617"
+  ],
+  "person-gerald-ford": [
+    "President",
+    "President of the United States from 1974 to 1977. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q9582"
+  ],
+  "person-gerd-von-rundstedt": [
+    "Military officer",
+    "German Field Marshal during World War II. Studied at Prussian Military Academy.",
+    "https://www.wikidata.org/wiki/Q70527"
+  ],
+  "person-getulio-vargas-q156844": [
+    "President",
+    "President of Brazil from 1930 to 1945 and from 1951 to 1954. Held office as federal deputy of Rio Grande do Sul.",
+    "https://www.wikidata.org/wiki/Q156844"
+  ],
+  "person-giordano-bruno-q36330": [
+    "Philosopher",
+    "Italian Dominican friar, philosopher and mathematician. Associated with renaissance humanism.",
+    "https://www.wikidata.org/wiki/Q36330"
+  ],
+  "person-giotto-q7814": [
+    "Painter",
+    "Italian painter and architect. Known for “Scrovegni Chapel” and “Saint Stephen”.",
+    "https://www.wikidata.org/wiki/Q7814"
+  ],
+  "person-giovanni-boccaccio-q1402": [
+    "Author",
+    "Italian author and poet. Known for “The Decameron” and “Elegia di Madonna Fiammetta”.",
+    "https://www.wikidata.org/wiki/Q1402"
+  ],
+  "person-giuseppe-verdi-q7317": [
+    "Composer",
+    "Italian opera composer. Known for “Rigoletto” and “Aida”.",
+    "https://www.wikidata.org/wiki/Q7317"
+  ],
+  "person-golda-meir": [
+    "Prime Minister",
+    "Prime Minister of Israel from 1969 to 1974. Held office as Minister of Foreign Affairs, Israel.",
+    "https://www.wikidata.org/wiki/Q42992"
+  ],
+  "person-gottfried-wilhelm-leibniz-q9047": [
+    "Mathematician",
+    "German mathematician and philosopher. Known for “Discourse on Metaphysics” and “Théodicée”.",
+    "https://www.wikidata.org/wiki/Q9047"
+  ],
+  "person-gough-whitlam-q23333": [
+    "Politician",
+    "Australian politician, 21st Prime Minister of Australia. Held office as Attorney-General for Australia.",
+    "https://www.wikidata.org/wiki/Q23333"
+  ],
+  "person-grace-kelly": [
+    "Film actor",
+    "American actress and Princess consort of Monaco. Studied at American Academy of Dramatic Arts.",
+    "https://www.wikidata.org/wiki/Q3925"
+  ],
+  "person-grafton-elliot-smith-q733942": [
+    "Anthropologist",
+    "Australian anatomist. Studied at Sydney Medical School.",
+    "https://www.wikidata.org/wiki/Q733942"
+  ],
+  "person-grand-duke-nicholas-nikolaevich": [
+    "General",
+    "He commanded the Russian armies at the beginning of World War I before becoming viceroy of the Caucasus.",
+    "https://www.wikidata.org/wiki/Q160869"
+  ],
+  "person-gregor-mendel": [
+    "Scientist",
+    "Moravian scientist and Augustinian friar. Studied at Palacký University Olomouc.",
+    "https://www.wikidata.org/wiki/Q37970"
+  ],
+  "person-gregory-i-q42827": [
+    "Theologian",
+    "6th-century Roman Pope, theologian and Church Father, Catholic and Orthodox saint, 64th Bishop of Rome and Doctor of the Church. Known for “Registrum Gregorii” and “Pastoral Care”.",
+    "https://www.wikidata.org/wiki/Q42827"
+  ],
+  "person-gregory-of-nazianzus-q44011": [
+    "Theologian",
+    "Christian saint and theologian. Known for “The Spirit and the Resurrection”.",
+    "https://www.wikidata.org/wiki/Q44011"
+  ],
+  "person-gregory-vii-q133063": [
+    "Diplomat",
+    "Pope of the Catholic Church from 1073 to 1085. Held office as cardinal.",
+    "https://www.wikidata.org/wiki/Q133063"
+  ],
+  "person-grover-cleveland": [
+    "President",
+    "22nd & 24th President of the United States (1885–1889; 1893–1897). Held office as Governor of New York.",
+    "https://www.wikidata.org/wiki/Q35171"
+  ],
+  "person-guangxu-emperor-q299710": [
+    "Born in China",
+    "Chinese emperor. Honours include Order of St. Andrew.",
+    "https://www.wikidata.org/wiki/Q299710"
+  ],
+  "person-guru-gobind-singh-q312967": [
+    "Born in India",
+    "Tenth Sikh guru. Known for “Zafarnamah”.",
+    "https://www.wikidata.org/wiki/Q312967"
+  ],
+  "person-guru-nanak-q83322": [
+    "Born in Pakistan",
+    "His teachings on devotion and equality laid the foundations of Sikhism in Punjab.",
+    "https://www.wikidata.org/wiki/Q83322"
+  ],
+  "person-gustave-flaubert-q43444": [
+    "Novelist",
+    "French novelist. Known for “Madame Bovary” and “Salammbô”.",
+    "https://www.wikidata.org/wiki/Q43444"
+  ],
+  "person-h-g-wells-q42511": [
+    "Writer",
+    "English writer. Known for “The Outline of History” and “The Time Machine”.",
+    "https://www.wikidata.org/wiki/Q42511"
+  ],
+  "person-h-h-asquith": [
+    "Politician",
+    "British politician; Prime Minister of the United Kingdom from 1908 to 1916. Held office as Leader of the Opposition.",
+    "https://www.wikidata.org/wiki/Q166714"
+  ],
+  "person-h-p-lovecraft-q169566": [
+    "Writer",
+    "American writer and editor. Known for “The Call of Cthulhu” and “The Shadow Out of Time”.",
+    "https://www.wikidata.org/wiki/Q169566"
+  ],
+  "person-habib-bourguiba-q643348": [
+    "Politician",
+    "Tunisian politician. Held office as Speaker of the Assembly of the Representatives of the People.",
+    "https://www.wikidata.org/wiki/Q643348"
+  ],
+  "person-hadrian-q1427": [
+    "Emperor",
+    "14th Roman Emperor. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q1427"
+  ],
+  "person-hafez-q6240": [
+    "Poet",
+    "Persian poet and mystic. Associated with lyric poetry.",
+    "https://www.wikidata.org/wiki/Q6240"
+  ],
+  "person-haile-selassie-i-q41178": [
+    "Emperor",
+    "Emperor of Ethiopia from 1930 to 1974. Held office as chairperson of the Organisation of African Unity.",
+    "https://www.wikidata.org/wiki/Q41178"
+  ],
+  "person-hajime-sugiyama": [
+    "Military personnel",
+    "Imperial Japanese field marshal. Studied at Imperial Japanese Army Academy.",
+    "https://www.wikidata.org/wiki/Q982206"
+  ],
+  "person-hammurabi-q36359": [
+    "King",
+    "This Babylonian king is remembered for a collection of laws carved into a tall stone monument.",
+    "https://www.wikidata.org/wiki/Q36359"
+  ],
+  "person-hans-scholl": [
+    "Resistance fighter",
+    "German pacifist, executed by Nazi Germany. Studied at LMU Munich.",
+    "https://www.wikidata.org/wiki/Q57820"
+  ],
+  "person-harold-alexander": [
+    "Military commander",
+    "British military commander and field marshal; Governor General of Canada. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q39168"
+  ],
+  "person-harold-holt-q312722": [
+    "Politician",
+    "Australian politician, 17th Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q312722"
+  ],
+  "person-harriet-beecher-stowe-q102513": [
+    "Author",
+    "American abolitionist and author. Known for “Uncle Tom's Cabin” and “A Key to Uncle Tom's Cabin”.",
+    "https://www.wikidata.org/wiki/Q102513"
+  ],
+  "person-harriet-tubman": [
+    "Abolitionist",
+    "After escaping slavery in Maryland, she repeatedly returned to guide others to freedom via the Underground Railroad.",
+    "https://www.wikidata.org/wiki/Q102870"
+  ],
+  "person-harry-s-truman": [
+    "Politician",
+    "Politician and president of the United States from 1945 to 1953; (born 1884–1972). Held office as Vice President of the United States.",
+    "https://www.wikidata.org/wiki/Q11613"
+  ],
+  "person-harun-al-rashid-q131002": [
+    "Caliph",
+    "This Abbasid caliph ruled from Baghdad and became a recurring figure in the tales of the Arabian Nights.",
+    "https://www.wikidata.org/wiki/Q131002"
+  ],
+  "person-hassan-ii-q69103": [
+    "King",
+    "King of Morocco from 1961 to 1999. Known for “The Memory of a King”.",
+    "https://www.wikidata.org/wiki/Q69103"
+  ],
+  "person-hastings-banda-q184945": [
+    "President",
+    "First president of Malawi. Held office as Prime Minister of Malawi.",
+    "https://www.wikidata.org/wiki/Q184945"
+  ],
+  "person-hebe-camargo-q6105": [
+    "Artist",
+    "Brazilian recording artist, television host, actress and singer. Honours include Order of the Southern Cross.",
+    "https://www.wikidata.org/wiki/Q6105"
+  ],
+  "person-heinrich-heine-q44403": [
+    "Poet",
+    "German poet, writer and literary critic. Known for “Germany. A Winter's Tale” and “Atta Troll”.",
+    "https://www.wikidata.org/wiki/Q44403"
+  ],
+  "person-heinz-guderian": [
+    "General",
+    "German general. Honours include Knight's Cross of the Iron Cross with Oak Leaves.",
+    "https://www.wikidata.org/wiki/Q70560"
+  ],
+  "person-heitor-villa-lobos-q203514": [
+    "Composer",
+    "Brazilian composer. Known for “String Quartet No. 14” and “Chôros No. 1”.",
+    "https://www.wikidata.org/wiki/Q203514"
+  ],
+  "person-helen-keller": [
+    "Author",
+    "American deafblind author, political activist, lecturer, scholar. Known for “The Story of My Life” and “The Frost King”.",
+    "https://www.wikidata.org/wiki/Q38203"
+  ],
+  "person-helmuth-von-moltke-the-younger": [
+    "General",
+    "Chief of the German General Staff. Associated with naturism.",
+    "https://www.wikidata.org/wiki/Q57130"
+  ],
+  "person-henri-matisse-q5589": [
+    "Artist",
+    "French artist. Known for “Blue Nude” and “Le bonheur de vivre”.",
+    "https://www.wikidata.org/wiki/Q5589"
+  ],
+  "person-henry-david-thoreau-q131149": [
+    "Poet",
+    "American essayist, poet, and philosopher. Known for “Walden” and “Civil Disobedience”.",
+    "https://www.wikidata.org/wiki/Q131149"
+  ],
+  "person-henry-johnson": [
+    "Soldier",
+    "Medal of Honor recipient. Honours include Purple Heart.",
+    "https://www.wikidata.org/wiki/Q5724935"
+  ],
+  "person-henry-lawson-q453577": [
+    "Writer",
+    "Australian writer and poet. Known for “The Man from Snowy River”.",
+    "https://www.wikidata.org/wiki/Q453577"
+  ],
+  "person-heraclitus-q41155": [
+    "Philosopher",
+    "Greek philosopher (late 6th/early 5th-century BC). Associated with Pre-Socratic philosophy.",
+    "https://www.wikidata.org/wiki/Q41155"
+  ],
+  "person-heraclius-q41852": [
+    "Emperor",
+    "Byzantine emperor from 610 to 641.",
+    "https://www.wikidata.org/wiki/Q41852"
+  ],
+  "person-herbert-hoover": [
+    "President",
+    "President of the United States from 1929 to 1933. Held office as United States Secretary of Commerce.",
+    "https://www.wikidata.org/wiki/Q35236"
+  ],
+  "person-herbert-kitchener": [
+    "Diplomat",
+    "Irish officer and colonial administrator in the British Army. Known for “A trigonometrical survey of the island of Cyprus”.",
+    "https://www.wikidata.org/wiki/Q216129"
+  ],
+  "person-herman-melville-q4985": [
+    "Writer",
+    "American writer and poet. Known for “Moby-Dick”.",
+    "https://www.wikidata.org/wiki/Q4985"
+  ],
+  "person-hermann-goring": [
+    "Politician",
+    "German Nazi politician, military leader, and convicted war criminal. Known for “Gestapo”.",
+    "https://www.wikidata.org/wiki/Q47906"
+  ],
+  "person-hermann-hesse-q25973": [
+    "Poet",
+    "Nobel Prize winning German-Swiss poet, novelist and painter. Known for “The Glass Bead Game” and “Demian”.",
+    "https://www.wikidata.org/wiki/Q25973"
+  ],
+  "person-hermes-da-fonseca-q312874": [
+    "President",
+    "President of Brazil. Held office as member of the Senate of Brazil.",
+    "https://www.wikidata.org/wiki/Q312874"
+  ],
+  "person-hernan-cortes": [
+    "Explorer",
+    "Spanish conquistador. Held office as Viceroy of New Spain.",
+    "https://www.wikidata.org/wiki/Q7326"
+  ],
+  "person-hero-of-alexandria-q161853": [
+    "Mathematician",
+    "Ancient Greek mathematician and engineer. Known for “aeolipile”.",
+    "https://www.wikidata.org/wiki/Q161853"
+  ],
+  "person-herodotus-q26825": [
+    "Historian",
+    "Greek historian and geographer (c. 484–c. 425 BC). Known for “Histories”.",
+    "https://www.wikidata.org/wiki/Q26825"
+  ],
+  "person-hideki-tojo": [
+    "General",
+    "Japanese general and politician. Known for “Following the issuance of the Imperial edict of declaration of war”.",
+    "https://www.wikidata.org/wiki/Q160847"
+  ],
+  "person-hildegard-of-bingen-q70991": [
+    "Naturalist",
+    "German Benedictine abbess, polymath, mystic and Doctor of Church. Known for “Scivias” and “Ordo Virtutum”.",
+    "https://www.wikidata.org/wiki/Q70991"
+  ],
+  "person-hipolito-yrigoyen-q297134": [
+    "President",
+    "President of Argentina. Studied at University of Buenos Aires.",
+    "https://www.wikidata.org/wiki/Q297134"
+  ],
+  "person-hipparchus-q159905": [
+    "Astronomer",
+    "2nd century Greek astronomer, geographer and mathematician. Known for “Ton Aratou kai Eudoxou Phainomenon exegeseos biblia tria” and “Against the Geography of Eratosthenes”.",
+    "https://www.wikidata.org/wiki/Q159905"
+  ],
+  "person-hippocrates-q5264": [
+    "Physician",
+    "This physician from Kos gave his name to an oath associated with the ethical duties of doctors.",
+    "https://www.wikidata.org/wiki/Q5264"
+  ],
+  "person-hisaichi-terauchi": [
+    "General",
+    "This Japanese field marshal commanded the Southern Expeditionary Army Group during the Pacific War.",
+    "https://www.wikidata.org/wiki/Q168339"
+  ],
+  "person-honore-de-balzac-q9711": [
+    "Novelist",
+    "French novelist and playwright. Known for “Père Goriot” and “The Human Comedy”.",
+    "https://www.wikidata.org/wiki/Q9711"
+  ],
+  "person-horace-q6197": [
+    "Poet",
+    "Roman lyric poet. Known for “Ars Poetica” and “Satires”.",
+    "https://www.wikidata.org/wiki/Q6197"
+  ],
+  "person-horatio-nelson": [
+    "Naval officer",
+    "British admiral. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q83235"
+  ],
+  "person-hosni-mubarak-q34105": [
+    "President",
+    "President of Egypt from 1981 to 2011. Held office as Prime Minister of Egypt.",
+    "https://www.wikidata.org/wiki/Q34105"
+  ],
+  "person-howard-florey-q137106": [
+    "Pharmacist",
+    "Australian pathologist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q137106"
+  ],
+  "person-huang-xianfan-q5208": [
+    "Historian",
+    "Chinese historian, ethnologist and educator. Associated with Wunu school.",
+    "https://www.wikidata.org/wiki/Q5208"
+  ],
+  "person-huascar-q213749": [
+    "Emperor",
+    "14th Inca Emperor. Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q213749"
+  ],
+  "person-huayna-capac-q311433": [
+    "Emperor",
+    "13th Inca Emperor. Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q311433"
+  ],
+  "person-hugh-dowding": [
+    "Air force officer",
+    "British officer in the Royal Air Force. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q263128"
+  ],
+  "person-hugo-chavez-q8440": [
+    "President",
+    "30th and 33rd President of Venezuela. Held office as party leader.",
+    "https://www.wikidata.org/wiki/Q8440"
+  ],
+  "person-huitzilihuitl-q379984": [
+    "Emperor",
+    "This early ruler of Tenochtitlan strengthened ties with Azcapotzalco through a marriage alliance.",
+    "https://www.wikidata.org/wiki/Q379984"
+  ],
+  "person-humayun-q486188": [
+    "Emperor",
+    "Second Mughal emperor from 1530 to 1540 and 1555 to 1556.",
+    "https://www.wikidata.org/wiki/Q486188"
+  ],
+  "person-humphrey-bogart-q16390": [
+    "Actor",
+    "American actor. Awards include the Academy Award for Best Actor.",
+    "https://www.wikidata.org/wiki/Q16390"
+  ],
+  "person-husayn-ibn-ali-q112128": [
+    "Military leader",
+    "Grandson of Muhammad and the 3rd Shia Imam. Held office as Imam of Twelver Shiism.",
+    "https://www.wikidata.org/wiki/Q112128"
+  ],
+  "person-hussein-kamel-of-egypt-q365930": [
+    "Sultan",
+    "Sultan of Egypt. Honours include Grand Cross of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q365930"
+  ],
+  "person-hypatia-q11903": [
+    "Philosopher",
+    "Greek Neoplatonist philosopher. Associated with Neoplatonism.",
+    "https://www.wikidata.org/wiki/Q11903"
+  ],
+  "person-ibn-al-haytham-q11104": [
+    "Physicist",
+    "Arab physicist, mathematician and astronomer (c. 965 – c. 1040). Known for “Book of Optics” and “Doubts Concerning Ptolemy”.",
+    "https://www.wikidata.org/wiki/Q11104"
+  ],
+  "person-ibn-arabi-q46420": [
+    "Philosopher",
+    "Sufi scholar and Sunni philosopher. Known for “The Meccan Revelations” and “The Ringstones of Wisdom”.",
+    "https://www.wikidata.org/wiki/Q46420"
+  ],
+  "person-ibn-battuta-q7331": [
+    "Explorer",
+    "14th century Muslim Maghrebi scholar and explorer. Known for “The Rihla”.",
+    "https://www.wikidata.org/wiki/Q7331"
+  ],
+  "person-ibn-hajar-al-asqalani-q471116": [
+    "Ulema",
+    "Egyptian Islamic scholar. Known for “Fath al-Bari” and “Bulūgh al-marām min adillat al-aḥkām”.",
+    "https://www.wikidata.org/wiki/Q471116"
+  ],
+  "person-ibn-khaldun-q9294": [
+    "Historian",
+    "Historiographer and historian. Known for “Muqaddimah” and “Kitab al-Ibar”.",
+    "https://www.wikidata.org/wiki/Q9294"
+  ],
+  "person-ibn-yunus-q459921": [
+    "Mathematician",
+    "Egyptian mathematician. Known for “Al-Zij Al-Hakimi”.",
+    "https://www.wikidata.org/wiki/Q459921"
+  ],
+  "person-ibrahim-i-q168776": [
+    "Sultan",
+    "18th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q168776"
+  ],
+  "person-idi-amin-q48231": [
+    "President",
+    "President of Uganda. Held office as chairperson of the Organisation of African Unity.",
+    "https://www.wikidata.org/wiki/Q48231"
+  ],
+  "person-idriss-deby-q57350": [
+    "President",
+    "Chadian former president. Held office as Chairperson of the African Union.",
+    "https://www.wikidata.org/wiki/Q57350"
+  ],
+  "person-ignacy-jan-paderewski": [
+    "Composer",
+    "Polish pianist, composer, supporter of Poland's independence movements, politician, Prime Minister of reborn Poland. Held office as Prime Minister of Poland.",
+    "https://www.wikidata.org/wiki/Q191957"
+  ],
+  "person-igor-stravinsky-q7314": [
+    "Composer",
+    "Russian, French, and American composer. Known for “The Rite of Spring” and “Movements for Piano and Orchestra”.",
+    "https://www.wikidata.org/wiki/Q7314"
+  ],
+  "person-ilia-chavchavadze-q333411": [
+    "Writer",
+    "Georgian public figure and writer; a saint of Georgian Orthodox Church. Associated with literary realism.",
+    "https://www.wikidata.org/wiki/Q333411"
+  ],
+  "person-imhotep-q131171": [
+    "Architect",
+    "Tradition credits this ancient Egyptian official with designing the Step Pyramid of Djoser at Saqqara.",
+    "https://www.wikidata.org/wiki/Q131171"
+  ],
+  "person-immanuel-kant-q9312": [
+    "Philosopher",
+    "German philosopher. Known for “Critique of Pure Reason” and “Critique of Practical Reason”.",
+    "https://www.wikidata.org/wiki/Q9312"
+  ],
+  "person-inca-garcilaso-de-la-vega-q334711": [
+    "Historian",
+    "Spanish chronicler.",
+    "https://www.wikidata.org/wiki/Q334711"
+  ],
+  "person-inca-roca-q377942": [
+    "Emperor",
+    "7th Inca Emperor.",
+    "https://www.wikidata.org/wiki/Q377942"
+  ],
+  "person-ingrid-bergman": [
+    "Autobiographer",
+    "Swedish actress. Awards include the Academy Award for Best Supporting Actress.",
+    "https://www.wikidata.org/wiki/Q43247"
+  ],
+  "person-innocent-iii-q128076": [
+    "Catholic priest",
+    "Head of the Catholic Church from 1198 to 1216. Known for “De miseria condicionis humane” and “De sacro altaris mysterio”.",
+    "https://www.wikidata.org/wiki/Q128076"
+  ],
+  "person-ion-antonescu": [
+    "Prime minister",
+    "Prime minister of Romania during World War II; self-proclaimed \"Leader\" of the Romanian state between 1940–1944, executed for war crimes. Held office as Chief of the Romanian General Staff.",
+    "https://www.wikidata.org/wiki/Q152030"
+  ],
+  "person-irena-sendler": [
+    "Social worker",
+    "Polish resistance fighter and Holocaust rescuer. Studied at University of Warsaw.",
+    "https://www.wikidata.org/wiki/Q151932"
+  ],
+  "person-irenaeus-q182123": [
+    "Christian theologian",
+    "2nd-century Greek bishop and Doctor of the Church. Known for “Against Heresies”.",
+    "https://www.wikidata.org/wiki/Q182123"
+  ],
+  "person-isaac-asimov-q34981": [
+    "Writer",
+    "American writer and biochemist. Known for “Foundation series” and “Robot series”.",
+    "https://www.wikidata.org/wiki/Q34981"
+  ],
+  "person-isabel-princess-imperial-of-brazil-q464449": [
+    "Aristocrat",
+    "Princess Imperial of the Empire of Brazil. Honours include Golden Rose.",
+    "https://www.wikidata.org/wiki/Q464449"
+  ],
+  "person-isabella-i-of-castile-q45859": [
+    "Queen",
+    "Queen of the Crown of Castile, from 1474 to 1504; first queen of a dynastically-united Spain, from 1479 to 1504. Held office as royal Consort of Aragon.",
+    "https://www.wikidata.org/wiki/Q45859"
+  ],
+  "person-isadora-duncan-q483512": [
+    "Dancer",
+    "American dancer and choreographer.",
+    "https://www.wikidata.org/wiki/Q483512"
+  ],
+  "person-isma-il-pasha-q159378": [
+    "Statesperson",
+    "Khedive of Egypt from 1863 to 1879. Held office as Beylerbey of Egypt.",
+    "https://www.wikidata.org/wiki/Q159378"
+  ],
+  "person-ismail-i-q214559": [
+    "Governor",
+    "Founder and first shah of Safavid Iran. Known for “Dehname”.",
+    "https://www.wikidata.org/wiki/Q214559"
+  ],
+  "person-ismail-ibn-sharif-q276938": [
+    "Sultan",
+    "Sultan of Morocco from 1672 to 1727.",
+    "https://www.wikidata.org/wiki/Q276938"
+  ],
+  "person-isoroku-yamamoto": [
+    "Military officer",
+    "Japanese Marshal Admiral. Studied at Harvard University.",
+    "https://www.wikidata.org/wiki/Q152325"
+  ],
+  "person-ito-hirobumi-q174971": [
+    "Prime Minister",
+    "1st, 5th, 7th and 10th Prime Minister of Japan. Known for “Kokuze Kōmoku”.",
+    "https://www.wikidata.org/wiki/Q174971"
+  ],
+  "person-itzcoatl-q318072": [
+    "Emperor",
+    "4th Aztec emperor. Held office as Tlatoani of Tenochtitlán.",
+    "https://www.wikidata.org/wiki/Q318072"
+  ],
+  "person-ivan-bagramyan": [
+    "Military officer",
+    "Marshal of the Soviet Union. Held office as deputy of the Supreme Soviet of the Soviet Union.",
+    "https://www.wikidata.org/wiki/Q48112"
+  ],
+  "person-ivan-konev": [
+    "Military commander",
+    "This Soviet marshal led the First Ukrainian Front in the final campaigns against Nazi Germany.",
+    "https://www.wikidata.org/wiki/Q185024"
+  ],
+  "person-jabir-ibn-hayyan-q167852": [
+    "Author",
+    "8th-century Islamic alchemist and author. Known for “Book of the Composition of Alchemy”.",
+    "https://www.wikidata.org/wiki/Q167852"
+  ],
+  "person-jack-brabham-q2125": [
+    "Racing driver",
+    "Australian racing driver. Studied at Georges River College.",
+    "https://www.wikidata.org/wiki/Q2125"
+  ],
+  "person-jack-london-q45765": [
+    "Author",
+    "American author, journalist and social activist. Known for “The Call of the Wild” and “The People of the Abyss”.",
+    "https://www.wikidata.org/wiki/Q45765"
+  ],
+  "person-jackson-pollock-q37571": [
+    "Painter",
+    "American painter. Known for “No. 5, 1948” and “Autumn Rhythm (Number 30)”.",
+    "https://www.wikidata.org/wiki/Q37571"
+  ],
+  "person-jacques-cartier-q7321": [
+    "Explorer",
+    "Breton maritime explorer of North America. Held office as Governor of New France.",
+    "https://www.wikidata.org/wiki/Q7321"
+  ],
+  "person-jacques-derrida-q130631": [
+    "Philosopher",
+    "French philosopher. Associated with Post-structuralism.",
+    "https://www.wikidata.org/wiki/Q130631"
+  ],
+  "person-jagadish-chandra-bose-q314267": [
+    "Physicist",
+    "Bengali polymath, physicist, and biologist. Known for “Abyakta”.",
+    "https://www.wikidata.org/wiki/Q314267"
+  ],
+  "person-jahangir-i-q83653": [
+    "Emperor",
+    "The fourth Mughal Emperor from 1605 to 1627.",
+    "https://www.wikidata.org/wiki/Q83653"
+  ],
+  "person-jamal-al-din-al-afghani-q298434": [
+    "Theologian",
+    "Political activist and Islamic ideologist.",
+    "https://www.wikidata.org/wiki/Q298434"
+  ],
+  "person-james-a-garfield": [
+    "President",
+    "President of the United States in 1881. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q34597"
+  ],
+  "person-james-buchanan": [
+    "President",
+    "President of the United States from 1857 to 1861. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q12325"
+  ],
+  "person-james-clavell-q316802": [
+    "Novelist",
+    "American novelist. Known for “King Rat” and “Shōgun”.",
+    "https://www.wikidata.org/wiki/Q316802"
+  ],
+  "person-james-clerk-maxwell-q9095": [
+    "Physicist",
+    "Scottish physicist. Known for “A Dynamical Theory of the Electromagnetic Field”.",
+    "https://www.wikidata.org/wiki/Q9095"
+  ],
+  "person-james-joyce-q6882": [
+    "Novelist",
+    "Irish novelist and poet. Known for “Dubliners” and “A Portrait of the Artist as a Young Man”.",
+    "https://www.wikidata.org/wiki/Q6882"
+  ],
+  "person-james-k-polk": [
+    "President",
+    "President of the United States from 1845 to 1849. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q11891"
+  ],
+  "person-james-madison": [
+    "President",
+    "President of the United States from 1809 to 1817. Known for “Federalist Papers”.",
+    "https://www.wikidata.org/wiki/Q11813"
+  ],
+  "person-james-monroe": [
+    "President",
+    "President of the United States from 1817 to 1825. Held office as United States Secretary of War.",
+    "https://www.wikidata.org/wiki/Q11815"
+  ],
+  "person-james-watt-q9041": [
+    "Engineer",
+    "British engineer. Studied at University of Glasgow.",
+    "https://www.wikidata.org/wiki/Q9041"
+  ],
+  "person-jami-q312458": [
+    "Poet",
+    "Persian poet.",
+    "https://www.wikidata.org/wiki/Q312458"
+  ],
+  "person-jamsetji-tata-q320109": [
+    "Entrepreneur",
+    "Indian industrialist, founder of the Tata Group (born 1839). Studied at University of Mumbai.",
+    "https://www.wikidata.org/wiki/Q320109"
+  ],
+  "person-jan-hus-q43977": [
+    "Theologian",
+    "Czech theologian, philosopher and preacher. Held office as professor.",
+    "https://www.wikidata.org/wiki/Q43977"
+  ],
+  "person-jan-karski": [
+    "Diplomat",
+    "Polish World War II officer, resistance fighter and diplomat. Known for “Story of a Secret State”.",
+    "https://www.wikidata.org/wiki/Q212523"
+  ],
+  "person-jan-smuts": [
+    "Botanist",
+    "South African statesman and military leader. Held office as Prime Minister of South Africa.",
+    "https://www.wikidata.org/wiki/Q214321"
+  ],
+  "person-javier-perez-de-cuellar-q1259": [
+    "General",
+    "5th Secretary-General of the United Nations. Held office as United Nations Secretary-General.",
+    "https://www.wikidata.org/wiki/Q1259"
+  ],
+  "person-jawaharlal-nehru-q1047": [
+    "Prime Minister",
+    "Prime Minister of India from 1947 to 1964. Known for “Glimpses of World History” and “The Discovery of India”.",
+    "https://www.wikidata.org/wiki/Q1047"
+  ],
+  "person-jean-bedel-bokassa-q162708": [
+    "President",
+    "2nd president (1966–76) and emperor (r. 1976–79) of the Central African Republic. Held office as President of the Central African Republic.",
+    "https://www.wikidata.org/wiki/Q162708"
+  ],
+  "person-jean-de-la-fontaine-q49496": [
+    "Poet",
+    "French poet, fabulist and writer. Held office as Member of the Académie française.",
+    "https://www.wikidata.org/wiki/Q49496"
+  ],
+  "person-jean-de-lattre": [
+    "General",
+    "French army general, Marshal of France. Held office as Chief of Staff of the French Army.",
+    "https://www.wikidata.org/wiki/Q81114"
+  ],
+  "person-jean-jacques-rousseau-q6527": [
+    "Philosopher",
+    "Genevan philosopher, writer, and composer. Known for “Emile, or On Education” and “The Social Contract”.",
+    "https://www.wikidata.org/wiki/Q6527"
+  ],
+  "person-jean-moulin": [
+    "Official",
+    "French resistance fighter and civil servant. Held office as Prefect of Aveyron.",
+    "https://www.wikidata.org/wiki/Q632"
+  ],
+  "person-jean-paul-sartre-q9364": [
+    "Philosopher",
+    "French existentialist philosopher. Awards include the Nobel Prize in Literature.",
+    "https://www.wikidata.org/wiki/Q9364"
+  ],
+  "person-jean-richepin-q551744": [
+    "Poet",
+    "French poet, novelist and dramatist. Held office as Mayor of Montchauvet.",
+    "https://www.wikidata.org/wiki/Q551744"
+  ],
+  "person-jerome-q44248": [
+    "Cleric",
+    "4th and 5th-century Catholic and Eastern Orthodox saint and Doctor of the Church. Known for “Vulgate” and “De viris illustribus”.",
+    "https://www.wikidata.org/wiki/Q44248"
+  ],
+  "person-jiang-zemin-q16597": [
+    "General",
+    "Former General Secretary of the Chinese Communist Party. Known for “Science in China” and “Energy Development Trends and Major Energy Conservation Measures”.",
+    "https://www.wikidata.org/wiki/Q16597"
+  ],
+  "person-jiddu-krishnamurti-q179266": [
+    "Philosopher",
+    "Indian spiritual philosopher, mystic, speaker and writer. Known for “Freedom from the Known” and “The First and Last Freedom”.",
+    "https://www.wikidata.org/wiki/Q179266"
+  ],
+  "person-jim-morrison-q44301": [
+    "Singer",
+    "American singer and poet; lead vocalist of The Doors. Associated with psychedelia.",
+    "https://www.wikidata.org/wiki/Q44301"
+  ],
+  "person-jimmy-carter": [
+    "President",
+    "President of the United States from 1977 to 1981. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q23685"
+  ],
+  "person-joan-sutherland-q207269": [
+    "Opera singer",
+    "Australian soprano. Studied at Royal College of Music.",
+    "https://www.wikidata.org/wiki/Q207269"
+  ],
+  "person-joao-gilberto-q192359": [
+    "Musician",
+    "Brazilian musician, pioneer of bossa nova. Known for “Chega de Saudade”.",
+    "https://www.wikidata.org/wiki/Q192359"
+  ],
+  "person-joao-goulart-q34982": [
+    "President",
+    "President of Brazil from 1961 to 1964. Held office as Vice President of the Federative Republic of Brazil.",
+    "https://www.wikidata.org/wiki/Q34982"
+  ],
+  "person-joao-havelange-q207358": [
+    "Swimmer",
+    "Brazilian businessman and athlete. Took part in the 1952 Summer Olympics.",
+    "https://www.wikidata.org/wiki/Q207358"
+  ],
+  "person-johann-wolfgang-von-goethe-q5879": [
+    "Writer",
+    "German writer, artist, natural scientist and politician. Known for “Faust” and “The Sorrows of Young Werther”.",
+    "https://www.wikidata.org/wiki/Q5879"
+  ],
+  "person-johannes-brahms-q7294": [
+    "Composer",
+    "German composer. Known for “Symphony No. 4” and “Symphony No. 1”.",
+    "https://www.wikidata.org/wiki/Q7294"
+  ],
+  "person-johannes-kepler": [
+    "Mathematician",
+    "German mathematician and astronomer. Known for “Astronomia nova” and “Harmonices Mundi”.",
+    "https://www.wikidata.org/wiki/Q8963"
+  ],
+  "person-john-adams": [
+    "President",
+    "Founding Father, U.S. president from 1797 to 1801. Held office as United States Ambassador to the Netherlands.",
+    "https://www.wikidata.org/wiki/Q11806"
+  ],
+  "person-john-calvin-q37577": [
+    "Pastor",
+    "French Protestant reformer. Known for “Institutes of the Christian Religion”.",
+    "https://www.wikidata.org/wiki/Q37577"
+  ],
+  "person-john-carew-eccles-q273223": [
+    "Philosopher",
+    "Australian neurophysiologist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q273223"
+  ],
+  "person-john-chrysostom-q43706": [
+    "Archbishop",
+    "Church father, Archbishop of Constantinople and Christian saint. Known for “Letter to Acacius bishop of Melitene” and “Against the Opponents of the Monastic Life”.",
+    "https://www.wikidata.org/wiki/Q43706"
+  ],
+  "person-john-cornforth-q135154": [
+    "Chemist",
+    "Australian-British chemist. Studied at University of Sydney.",
+    "https://www.wikidata.org/wiki/Q135154"
+  ],
+  "person-john-curtin-q23375": [
+    "Politician",
+    "Australian politician, 14th Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q23375"
+  ],
+  "person-john-dickinson-q878687": [
+    "Politician",
+    "American politician. Held office as Delegate to the Continental Congress.",
+    "https://www.wikidata.org/wiki/Q878687"
+  ],
+  "person-john-evans-atta-mills-q51008": [
+    "President",
+    "Sixth President of the Republic of Ghana. Held office as President of Ghana.",
+    "https://www.wikidata.org/wiki/Q51008"
+  ],
+  "person-john-french": [
+    "Military officer",
+    "Anglo-Irish officer in the British Army. Held office as Member of the Privy Council of Ireland.",
+    "https://www.wikidata.org/wiki/Q335059"
+  ],
+  "person-john-gorton-q356411": [
+    "Politician",
+    "Australian politician, 19th Prime Minister of Australia. Held office as member of the Australian Senate.",
+    "https://www.wikidata.org/wiki/Q356411"
+  ],
+  "person-john-hancock-q272774": [
+    "Merchant",
+    "American Patriot and statesman during the American Revolution. Held office as President of the Continental Congress.",
+    "https://www.wikidata.org/wiki/Q272774"
+  ],
+  "person-john-j-pershing": [
+    "General",
+    "United States Army general in World War I. Awards include the Pulitzer Prize for History.",
+    "https://www.wikidata.org/wiki/Q272383"
+  ],
+  "person-john-king-of-england-q129308": [
+    "Born in United Kingdom",
+    "Under pressure from rebellious barons, this English king sealed Magna Carta at Runnymede in 1215.",
+    "https://www.wikidata.org/wiki/Q129308"
+  ],
+  "person-john-locke-q9353": [
+    "Philosopher",
+    "His account of natural rights and government by consent influenced later writers on political liberty.",
+    "https://www.wikidata.org/wiki/Q9353"
+  ],
+  "person-john-maynard-keynes-q9317": [
+    "Economist",
+    "This British economist argued that public spending could sustain demand during a slump.",
+    "https://www.wikidata.org/wiki/Q9317"
+  ],
+  "person-john-mccain-q10390": [
+    "Politician",
+    "American politician. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q10390"
+  ],
+  "person-john-mccrae": [
+    "Poet",
+    "Canadian poet, physician, author, artist and soldier during World War I. Known for “In Flanders Fields”.",
+    "https://www.wikidata.org/wiki/Q470812"
+  ],
+  "person-john-milton-q79759": [
+    "Poet",
+    "English poet and civil servant. Known for “Paradise Lost” and “Areopagitica”.",
+    "https://www.wikidata.org/wiki/Q79759"
+  ],
+  "person-john-monash": [
+    "General",
+    "Australian general. Studied at Melbourne Law School.",
+    "https://www.wikidata.org/wiki/Q2731333"
+  ],
+  "person-john-philoponus-q317632": [
+    "Philosopher",
+    "Byzantine philologist and philosopher (c. 490–c. 570).",
+    "https://www.wikidata.org/wiki/Q317632"
+  ],
+  "person-john-pilger-q471546": [
+    "Journalist",
+    "Australian journalist. Studied at Sydney Boys High School.",
+    "https://www.wikidata.org/wiki/Q471546"
+  ],
+  "person-john-quincy-adams": [
+    "President",
+    "President of the United States from 1825 to 1829. Held office as United States Secretary of State.",
+    "https://www.wikidata.org/wiki/Q11816"
+  ],
+  "person-john-singleton-copley-q316016": [
+    "Painter",
+    "American painter. Known for “Watson and the Shark” and “The Death of Major Peirson, 6 January 1781”.",
+    "https://www.wikidata.org/wiki/Q316016"
+  ],
+  "person-john-steinbeck-q39212": [
+    "Writer",
+    "American writer. Known for “Of Mice and Men” and “The Grapes of Wrath”.",
+    "https://www.wikidata.org/wiki/Q39212"
+  ],
+  "person-john-tyler": [
+    "President",
+    "President of the United States from 1841 to 1845. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q11881"
+  ],
+  "person-jomo-kenyatta-q173563": [
+    "Prime Minister",
+    "First Prime Minister (1963 to 1964) and President (1964 to 1978) of self-governing Kenya. Held office as President of Kenya.",
+    "https://www.wikidata.org/wiki/Q173563"
+  ],
+  "person-jonah-lomu-q363717": [
+    "Rugby union player",
+    "New Zealand rugby union player. Studied at Wesley College.",
+    "https://www.wikidata.org/wiki/Q363717"
+  ],
+  "person-jonathan-edwards-q313073": [
+    "Philosopher",
+    "Christian preacher, philosopher, and theologian. Known for “Sinners in the Hands of an Angry God” and “Religious Affections”.",
+    "https://www.wikidata.org/wiki/Q313073"
+  ],
+  "person-jonathan-swift-q41166": [
+    "Poet",
+    "Anglo-Irish satirist and essayist. Known for “Gulliver's Travels” and “A Modest Proposal”.",
+    "https://www.wikidata.org/wiki/Q41166"
+  ],
+  "person-jorge-amado-q184440": [
+    "Writer",
+    "Brazilian writer. Known for “Gabriela, Clove and Cinnamon” and “Dona Flor and Her Two Husbands”.",
+    "https://www.wikidata.org/wiki/Q184440"
+  ],
+  "person-jorge-luis-borges-q909": [
+    "Writer",
+    "Argentine writer, essayist, poet and translator. Known for “The Library of Babel”.",
+    "https://www.wikidata.org/wiki/Q909"
+  ],
+  "person-jorge-rafael-videla-q75853": [
+    "President",
+    "Argentina de facto president. Held office as President of Argentina.",
+    "https://www.wikidata.org/wiki/Q75853"
+  ],
+  "person-jose-de-alencar-q455703": [
+    "Writer",
+    "Brazilian writer. Known for “The Guarani” and “Iracema”.",
+    "https://www.wikidata.org/wiki/Q455703"
+  ],
+  "person-jose-de-san-martin-q134160": [
+    "General",
+    "Argentine general and independence leader. Held office as President of Peru.",
+    "https://www.wikidata.org/wiki/Q134160"
+  ],
+  "person-jose-eduardo-dos-santos-q57313": [
+    "President",
+    "President of Angola from 1979 to 2017. Held office as Minister of External Relations.",
+    "https://www.wikidata.org/wiki/Q57313"
+  ],
+  "person-jose-gaspar-rodriguez-de-francia-q34063": [
+    "Politician",
+    "Paraguayan lawyer, politician and dictator. Associated with revolutionary.",
+    "https://www.wikidata.org/wiki/Q34063"
+  ],
+  "person-jose-gervasio-artigas-q252847": [
+    "Military officer",
+    "Uruguayan military leader during the War for Independence.",
+    "https://www.wikidata.org/wiki/Q252847"
+  ],
+  "person-jose-hernandez-q377623": [
+    "Writer",
+    "Argentine writer. Known for “La vuelta de Martín Fierro”.",
+    "https://www.wikidata.org/wiki/Q377623"
+  ],
+  "person-jose-manuel-balmaceda-q1322": [
+    "Politician",
+    "Chilean politician and President. Held office as deputy of Chile.",
+    "https://www.wikidata.org/wiki/Q1322"
+  ],
+  "person-jose-mujica-q9094": [
+    "Politician",
+    "Uruguayan guerrilla fighter and politician. Held office as President of Uruguay.",
+    "https://www.wikidata.org/wiki/Q9094"
+  ],
+  "person-jose-rizal-q1500": [
+    "Writer",
+    "Filipino nationalist, writer and polymath. Known for “El filibusterismo” and “Mi último adiós”.",
+    "https://www.wikidata.org/wiki/Q1500"
+  ],
+  "person-joseph-haydn-q7349": [
+    "Composer",
+    "Austrian composer. Known for “Symphony No. 100” and “Symphony No. 101”.",
+    "https://www.wikidata.org/wiki/Q7349"
+  ],
+  "person-joseph-joffre": [
+    "General",
+    "French general. Held office as vice president.",
+    "https://www.wikidata.org/wiki/Q207958"
+  ],
+  "person-joseph-lyons-q370966": [
+    "Politician",
+    "Australian politician, 10th Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q370966"
+  ],
+  "person-joseph-smith-q47102": [
+    "Prophet",
+    "American religious leader and founder of the Latter Day Saint movement. Known for “Book of Mormon” and “Doctrine and Covenants”.",
+    "https://www.wikidata.org/wiki/Q47102"
+  ],
+  "person-josephus-q134461": [
+    "Historian",
+    "Roman–Jewish historian and military leader (c. 37–c. 100). Known for “The Jewish War” and “Antiquities of the Jews”.",
+    "https://www.wikidata.org/wiki/Q134461"
+  ],
+  "person-josip-broz-tito": [
+    "Machinist",
+    "Yugoslav revolutionary and statesman. Held office as President of the Federal Executive Council of Yugoslavia.",
+    "https://www.wikidata.org/wiki/Q9161"
+  ],
+  "person-jozef-pilsudski": [
+    "Politician",
+    "Polish politician, First Marshall, and Prime Minister. Held office as Prime Minister of Poland.",
+    "https://www.wikidata.org/wiki/Q885"
+  ],
+  "person-jozef-tiso": [
+    "Politician",
+    "Slovak politician, priest and president of the Slovak Republic from 1939 to 1945. Held office as President of Slovakia.",
+    "https://www.wikidata.org/wiki/Q154346"
+  ],
+  "person-juan-manuel-de-rosas-meow-q311436": [
+    "Politician",
+    "Argentine politician. Held office as Governor of Buenos Aires Province.",
+    "https://www.wikidata.org/wiki/Q311436"
+  ],
+  "person-juan-manuel-fangio-q2069": [
+    "Racing driver",
+    "This Argentine racing driver won five Formula One world championships in the 1950s.",
+    "https://www.wikidata.org/wiki/Q2069"
+  ],
+  "person-juan-peron-q93330": [
+    "President",
+    "President of Argentina (1946–55, 1973–74). Held office as Vice President of Argentina.",
+    "https://www.wikidata.org/wiki/Q93330"
+  ],
+  "person-juan-ruiz-de-alarcon-q356532": [
+    "Writer",
+    "Spanish writer, from New Spain. Studied at University of Salamanca.",
+    "https://www.wikidata.org/wiki/Q356532"
+  ],
+  "person-juan-vicente-gomez-q317990": [
+    "General",
+    "Venezuelan general and dictator. Held office as President of Venezuela.",
+    "https://www.wikidata.org/wiki/Q317990"
+  ],
+  "person-judith-anderson-q230415": [
+    "Stage actor",
+    "Australian stage and screen actress. Honours include Tony Award for Best Actress in a Play.",
+    "https://www.wikidata.org/wiki/Q230415"
+  ],
+  "person-judy-garland-q11637": [
+    "Singer",
+    "American actress, singer, dancer and vaudevillian. Studied at Hollywood High School.",
+    "https://www.wikidata.org/wiki/Q11637"
+  ],
+  "person-jules-laforgue-q380275": [
+    "Poet",
+    "Franco-Uruguayan poet. Studied at Lycée Condorcet.",
+    "https://www.wikidata.org/wiki/Q380275"
+  ],
+  "person-julia-stimson": [
+    "Nurse",
+    "American nurse. Studied at Vassar College.",
+    "https://www.wikidata.org/wiki/Q6306280"
+  ],
+  "person-julian-byng": [
+    "General",
+    "British Army officer & 12th Governor-General of Canada. Held office as Governor General of Canada.",
+    "https://www.wikidata.org/wiki/Q334974"
+  ],
+  "person-julian-mcmahon-q4223": [
+    "Actor",
+    "Australian–American actor. Studied at University of Wollongong.",
+    "https://www.wikidata.org/wiki/Q4223"
+  ],
+  "person-julian-q33941": [
+    "Emperor",
+    "Last Pagan Roman emperor, reigned 361 to 363. Known for “Account of the campaign against the Nardini” and “Misopogon”.",
+    "https://www.wikidata.org/wiki/Q33941"
+  ],
+  "person-julio-argentino-roca-q356659": [
+    "Politician",
+    "Argentine politician and general, former president of Argentina. Held office as member of the Argentine Chamber of Senators.",
+    "https://www.wikidata.org/wiki/Q356659"
+  ],
+  "person-julius-ii-q80516": [
+    "Catholic priest",
+    "Pope of the Catholic Church from 1503 to 1513. Held office as cardinal-bishop of Ostia.",
+    "https://www.wikidata.org/wiki/Q80516"
+  ],
+  "person-julius-nyerere-q186525": [
+    "Politician",
+    "Tanzanian politician and writer, first Prime Minister and President of Tanzania. Known for “Arusha Declaration”.",
+    "https://www.wikidata.org/wiki/Q186525"
+  ],
+  "person-juscelino-kubitschek-q155824": [
+    "President",
+    "President of Brazil from 1956 to 1961. Held office as Goiás senator.",
+    "https://www.wikidata.org/wiki/Q155824"
+  ],
+  "person-justinian-i-q41866": [
+    "Emperor",
+    "Eastern Roman Emperor who ruled from 527 to 565. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q41866"
+  ],
+  "person-justo-jose-de-urquiza-q336247": [
+    "Politician",
+    "Argentine politician and military. Held office as Governor of Buenos Aires Province.",
+    "https://www.wikidata.org/wiki/Q336247"
+  ],
+  "person-k-inich-janaab-pakal-q371384": [
+    "Ajaw",
+    "Maya ruler of Palenque. Held office as Ajaw of Palenque.",
+    "https://www.wikidata.org/wiki/Q371384"
+  ],
+  "person-kahlil-gibran-q47737": [
+    "Writer",
+    "Syrian-American writer, poet, and painter. Known for “The Prophet” and “Broken Wings”.",
+    "https://www.wikidata.org/wiki/Q47737"
+  ],
+  "person-kangxi-emperor-q17790": [
+    "Born in China",
+    "3rd Emperor of the Qing dynasty (r. 1661–1722).",
+    "https://www.wikidata.org/wiki/Q17790"
+  ],
+  "person-karl-donitz": [
+    "President",
+    "German admiral and former president of Nazi Germany in 1945 (born 1891-1980). Held office as president of Germany.",
+    "https://www.wikidata.org/wiki/Q76437"
+  ],
+  "person-karl-liebknecht": [
+    "Lawyer",
+    "German socialist, editor, and co-founder of the Spartacus League. Associated with Marxism.",
+    "https://www.wikidata.org/wiki/Q75886"
+  ],
+  "person-kateri-tekakwitha-q609": [
+    "Religious sister",
+    "17th‑century Mohawk Catholic saint, first Indigenous saint of North America.",
+    "https://www.wikidata.org/wiki/Q609"
+  ],
+  "person-katharine-hepburn-q56016": [
+    "Film actor",
+    "American actress. Awards include the Academy Award for Best Actress.",
+    "https://www.wikidata.org/wiki/Q56016"
+  ],
+  "person-katherine-mansfield-q270632": [
+    "Author",
+    "New Zealand author. Associated with modernist literature.",
+    "https://www.wikidata.org/wiki/Q270632"
+  ],
+  "person-katsushika-hokusai-q5586": [
+    "Artist",
+    "Japanese artist. Known for “Thirty-six Views of Mount Fuji” and “The Dream of the Fisherman's Wife”.",
+    "https://www.wikidata.org/wiki/Q5586"
+  ],
+  "person-kenneth-kaunda-q105480": [
+    "President",
+    "First president of Zambia. Held office as chairperson of the Organisation of African Unity.",
+    "https://www.wikidata.org/wiki/Q105480"
+  ],
+  "person-kenzaburo-oe-q80095": [
+    "Writer",
+    "Japanese writer and Nobel Laureate. Known for “A Personal Matter” and “The Silent Cry”.",
+    "https://www.wikidata.org/wiki/Q80095"
+  ],
+  "person-khadija-bint-khuwaylid-q42034": [
+    "Businessperson",
+    "First wife of Prophet Muḥammad, First believer in Islam and Prophet Muhammad’s most beloved wife.",
+    "https://www.wikidata.org/wiki/Q42034"
+  ],
+  "person-kim-il-sung-q41117": [
+    "Partisan",
+    "Supreme Leader of North Korea from 1948 to 1994. Associated with Korean independence movement.",
+    "https://www.wikidata.org/wiki/Q41117"
+  ],
+  "person-king-andrianampoinimerina-q218622": [
+    "Born in Madagascar",
+    "King of Imerina.",
+    "https://www.wikidata.org/wiki/Q218622"
+  ],
+  "person-konstantin-rokossovsky": [
+    "Military commander",
+    "Soviet and Polish military commander. Held office as deputy of the Supreme Soviet of the Soviet Union.",
+    "https://www.wikidata.org/wiki/Q40482"
+  ],
+  "person-konstantinos-p-cavafy-q216980": [
+    "Poet",
+    "Greek-Egyptian poet and journalist.",
+    "https://www.wikidata.org/wiki/Q216980"
+  ],
+  "person-kuniaki-koiso": [
+    "Prime Minister",
+    "Japanese officer, former Prime Minister. Held office as Governor-General of Chōsen.",
+    "https://www.wikidata.org/wiki/Q315549"
+  ],
+  "person-kurt-vonnegut-q49074": [
+    "Author",
+    "American author. Known for “Cat's Cradle” and “Slaughterhouse-Five”.",
+    "https://www.wikidata.org/wiki/Q49074"
+  ],
+  "person-kwame-nkrumah-q8620": [
+    "Politician",
+    "Ghanaian politician. Known for “Africa Must Unite”.",
+    "https://www.wikidata.org/wiki/Q8620"
+  ],
+  "person-lautaro-q453156": [
+    "Warrior",
+    "Leader of Mapuche people.",
+    "https://www.wikidata.org/wiki/Q453156"
+  ],
+  "person-lavr-kornilov-q276193": [
+    "General",
+    "Imperial Russian Army general. Studied at Omsk Cadet Military Corps.",
+    "https://www.wikidata.org/wiki/Q276193"
+  ],
+  "person-lebna-dengel-q558437": [
+    "Emperor",
+    "Emperor of Ethiopia.",
+    "https://www.wikidata.org/wiki/Q558437"
+  ],
+  "person-lee-boo-q18528489": [
+    "Traveler",
+    "First visitor to Britain from Palau.",
+    "https://www.wikidata.org/wiki/Q18528489"
+  ],
+  "person-lee-kuan-yew-q131248": [
+    "Prime Minister",
+    "1st Prime Minister of the Republic of Singapore. Held office as Prime Minister of Singapore.",
+    "https://www.wikidata.org/wiki/Q131248"
+  ],
+  "person-leif-erikson-q42838": [
+    "Explorer",
+    "Norse sagas describe his voyage to Vinland in North America around the year 1000.",
+    "https://www.wikidata.org/wiki/Q42838"
+  ],
+  "person-leon-battista-alberti-q182046": [
+    "Architect",
+    "Italian architect and writer. Known for “Basilica of Sant'Andrea” and “San Sebastiano”.",
+    "https://www.wikidata.org/wiki/Q182046"
+  ],
+  "person-leon-trotsky": [
+    "Diplomat",
+    "Russian Marxist revolutionary. Known for “The Permanent Revolution” and “My Life”.",
+    "https://www.wikidata.org/wiki/Q33391"
+  ],
+  "person-leonard-cohen-q1276": [
+    "Singer",
+    "Canadian singer, songwriter and poet. Known for “Songs from a Room” and “Various Positions”.",
+    "https://www.wikidata.org/wiki/Q1276"
+  ],
+  "person-leonhard-euler-q7604": [
+    "Mathematician",
+    "Swiss mathematician, physicist, and engineer. Held office as professor.",
+    "https://www.wikidata.org/wiki/Q7604"
+  ],
+  "person-leopold-sedar-senghor-q154545": [
+    "President",
+    "First president of Senegal, poet, and cultural theorist. Known for “Hosties noires” and “Éthiopiques”.",
+    "https://www.wikidata.org/wiki/Q154545"
+  ],
+  "person-leopoldo-galtieri-q124993": [
+    "President",
+    "Military, dictator and de facto president of Argentina from 1981 until 1982. Held office as commanding officer.",
+    "https://www.wikidata.org/wiki/Q124993"
+  ],
+  "person-lev-landau-q133267": [
+    "Physicist",
+    "Soviet theoretical physicist. Known for “Course of Theoretical Physics”.",
+    "https://www.wikidata.org/wiki/Q133267"
+  ],
+  "person-li-bai-q7071": [
+    "Poet",
+    "Classical Chinese poet of the Tang dynasty. Known for “Quiet Night Thought” and “Mountain Q&A”.",
+    "https://www.wikidata.org/wiki/Q7071"
+  ],
+  "person-liu-xiaobo-q41617": [
+    "Writer",
+    "Chinese literary critic, writer, professor, and human rights activist. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q41617"
+  ],
+  "person-lord-byron-q5679": [
+    "Poet",
+    "English Romantic poet and lyricist. Known for “Childe Harold's Pilgrimage” and “Don Juan”.",
+    "https://www.wikidata.org/wiki/Q5679"
+  ],
+  "person-louis-althusser-q184169": [
+    "Philosopher",
+    "French Marxist philosopher. Known for “For Marx” and “Reading Capital (work level)”.",
+    "https://www.wikidata.org/wiki/Q184169"
+  ],
+  "person-louis-botha": [
+    "General",
+    "South African general and politician. Took part in the Second Boer War.",
+    "https://www.wikidata.org/wiki/Q159397"
+  ],
+  "person-louis-braille": [
+    "Organist",
+    "After losing his sight as a child, he devised a writing system based on patterns of six raised dots.",
+    "https://www.wikidata.org/wiki/Q93182"
+  ],
+  "person-louis-franchet-d-esperey": [
+    "Military commander",
+    "Marshal of France. Held office as Member of the Académie française.",
+    "https://www.wikidata.org/wiki/Q360859"
+  ],
+  "person-louis-ix-of-france-q346": [
+    "King",
+    "King of France from 1226 to 1270.",
+    "https://www.wikidata.org/wiki/Q346"
+  ],
+  "person-louis-mountbatten": [
+    "Diplomat",
+    "British statesman and naval officer. Held office as Governor-General of India.",
+    "https://www.wikidata.org/wiki/Q157068"
+  ],
+  "person-louis-pasteur": [
+    "Microbiologist",
+    "French chemist and microbiologist. Known for “rabies vaccine”.",
+    "https://www.wikidata.org/wiki/Q529"
+  ],
+  "person-louisa-may-alcott-q185696": [
+    "Novelist",
+    "American novelist. Known for “Little Women” and “An Old-Fashioned Girl”.",
+    "https://www.wikidata.org/wiki/Q185696"
+  ],
+  "person-louise-de-bettignies": [
+    "Resistance fighter",
+    "French spy during World War I. Studied at University of Lille.",
+    "https://www.wikidata.org/wiki/Q3263849"
+  ],
+  "person-lu-xun-q23114": [
+    "Novelist",
+    "Chinese novelist and essayist. Known for “The True Story of Ah Q” and “A Madman's Diary”.",
+    "https://www.wikidata.org/wiki/Q23114"
+  ],
+  "person-lucian-of-samosata-q177847": [
+    "Satirist",
+    "2nd-century Syrian satirist and rhetorician. Known for “A True Story” and “Dialogues of the Gods”.",
+    "https://www.wikidata.org/wiki/Q177847"
+  ],
+  "person-lucretius-q47154": [
+    "Poet",
+    "1st-century BC Roman poet and philosopher. Associated with atomism.",
+    "https://www.wikidata.org/wiki/Q47154"
+  ],
+  "person-ludwig-wittgenstein-q9391": [
+    "Philosopher",
+    "Austrian philosopher and logician. Known for “Tractatus Logico-Philosophicus” and “Philosophical Investigations”.",
+    "https://www.wikidata.org/wiki/Q9391"
+  ],
+  "person-luigi-cadorna": [
+    "General",
+    "This Italian chief of staff directed repeated offensives along the Isonzo River during World War I.",
+    "https://www.wikidata.org/wiki/Q333809"
+  ],
+  "person-lyndon-b-johnson": [
+    "President",
+    "President of the United States from 1963 to 1969. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q9640"
+  ],
+  "person-machado-de-assis-q311145": [
+    "Writer",
+    "Brazilian writer. Known for “Crisálidas” and “O alienista”.",
+    "https://www.wikidata.org/wiki/Q311145"
+  ],
+  "person-macrinus-q1752": [
+    "Emperor",
+    "Roman emperor from 217 to 218. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q1752"
+  ],
+  "person-mahmud-i-q199481": [
+    "Sultan",
+    "24th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199481"
+  ],
+  "person-mahmud-ii-q174791": [
+    "Sultan",
+    "30th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q174791"
+  ],
+  "person-malcolm-fraser-q315979": [
+    "Politician",
+    "Australian politician, 22nd Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q315979"
+  ],
+  "person-manco-capac-q165968": [
+    "Emperor",
+    "1st ruler of the Kingdom of Cuzco (Inca Emperor). Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q165968"
+  ],
+  "person-manco-inca-q332049": [
+    "Emperor",
+    "17th Inca Emperor under the crown of Spain and 1st Emperor Inca of the Kingdom of Vilcabamba.",
+    "https://www.wikidata.org/wiki/Q332049"
+  ],
+  "person-manfred-von-richthofen": [
+    "Military officer",
+    "German fighter pilot. Studied at Royal Prussian Main Cadet Institute.",
+    "https://www.wikidata.org/wiki/Q4701"
+  ],
+  "person-manmohan-singh-q41914": [
+    "Economist",
+    "Indian economist, bureaucrat, academician and politician. Held office as Prime Minister of India.",
+    "https://www.wikidata.org/wiki/Q41914"
+  ],
+  "person-manuel-belgrano-q315507": [
+    "Politician",
+    "Argentine politician and military leader. Studied at University of Salamanca.",
+    "https://www.wikidata.org/wiki/Q315507"
+  ],
+  "person-manuel-ferraz-de-campos-sales-q382919": [
+    "President",
+    "As president of Brazil from 1898 to 1902, he worked to restructure the country’s foreign debt.",
+    "https://www.wikidata.org/wiki/Q382919"
+  ],
+  "person-marcel-proust-q7199": [
+    "Novelist",
+    "French novelist, critic and essayist. Known for “In the Shadow of Young Girls in Flower” and “In Search of Lost Time”.",
+    "https://www.wikidata.org/wiki/Q7199"
+  ],
+  "person-marcus-aurelius-q1430": [
+    "Emperor",
+    "16th Roman Emperor from 161 to 180 and Stoic philosopher. Known for “Meditations”.",
+    "https://www.wikidata.org/wiki/Q1430"
+  ],
+  "person-maria-bochkareva": [
+    "Military personnel",
+    "Russian counter revolutionary. Honours include Cross of St. George.",
+    "https://www.wikidata.org/wiki/Q2635601"
+  ],
+  "person-maria-ii-of-portugal-q221145": [
+    "Queen",
+    "Queen of Portugal (r. 1826–1828; 1834–1853). Held office as Grand Mistress of the Order of Saint Isabel.",
+    "https://www.wikidata.org/wiki/Q221145"
+  ],
+  "person-maria-montessori": [
+    "Physician",
+    "Italian physician and educator. Studied at Sapienza University of Rome.",
+    "https://www.wikidata.org/wiki/Q131117"
+  ],
+  "person-marie-of-romania": [
+    "Queen",
+    "Last Queen consort of Romania (1875-1938; r. 1914-1927). Honours include Order of the White Eagle.",
+    "https://www.wikidata.org/wiki/Q57666"
+  ],
+  "person-mario-vargas-llosa-q39803": [
+    "Novelist",
+    "Peruvian, Spanish and Dominican novelist and writer. Known for “The Time of the Hero” and “The Green House”.",
+    "https://www.wikidata.org/wiki/Q39803"
+  ],
+  "person-mario-zagallo-q311511": [
+    "Footballer",
+    "Brazilian footballer. Took part in the 1962 FIFA World Cup.",
+    "https://www.wikidata.org/wiki/Q311511"
+  ],
+  "person-mark-the-evangelist-q31966": [
+    "Author",
+    "Credited author of the Gospel of Mark and Christian saint; traditionally identified with John Mark. Held office as Patriarch of Alexandria.",
+    "https://www.wikidata.org/wiki/Q31966"
+  ],
+  "person-mark-w-clark": [
+    "General",
+    "United States Army general. Took part in World War I.",
+    "https://www.wikidata.org/wiki/Q34339"
+  ],
+  "person-marlene-dietrich-q4612": [
+    "Singer",
+    "German and American actress and singer. Known for “The Blue Angel”.",
+    "https://www.wikidata.org/wiki/Q4612"
+  ],
+  "person-marlon-brando-q34012": [
+    "Actor",
+    "American actor. Known for “A Streetcar Named Desire” and “On the Waterfront”.",
+    "https://www.wikidata.org/wiki/Q34012"
+  ],
+  "person-martha-washington-q191789": [
+    "Politician",
+    "First Lady of the United States from 1789 to 1797. Studied at Madame Grelaud's French School.",
+    "https://www.wikidata.org/wiki/Q191789"
+  ],
+  "person-martin-de-porres-q313293": [
+    "Lay brother",
+    "Peruvian religious figure and saint.",
+    "https://www.wikidata.org/wiki/Q313293"
+  ],
+  "person-martin-van-buren": [
+    "President",
+    "President of the United States from 1837 to 1841. Held office as member of the State Senate of New York.",
+    "https://www.wikidata.org/wiki/Q11820"
+  ],
+  "person-mary-augusta-ward-q952452": [
+    "Novelist",
+    "British novelist. Honours include Commander of the Order of the British Empire.",
+    "https://www.wikidata.org/wiki/Q952452"
+  ],
+  "person-mary-mackillop-q275976": [
+    "Religious sister",
+    "Australian religious sister and saint. Honours include Victorian Honour Roll of Women.",
+    "https://www.wikidata.org/wiki/Q275976"
+  ],
+  "person-mary-queen-of-scots": [
+    "Born in Linlithgow",
+    "She became queen as an infant and was later executed in England after years in captivity.",
+    "https://www.wikidata.org/wiki/Q131412"
+  ],
+  "person-mary-wollstonecraft-q101638": [
+    "Writer",
+    "English writer and intellectual. Known for “A Vindication of the Rights of Woman”.",
+    "https://www.wikidata.org/wiki/Q101638"
+  ],
+  "person-masaharu-homma": [
+    "General",
+    "Japanese general. Held office as Governor-General of the Philippines.",
+    "https://www.wikidata.org/wiki/Q517297"
+  ],
+  "person-mata-hari": [
+    "Courtesan",
+    "Dutch exotic dancer, courtesan and spy. Worked at Émile Étienne Guimet.",
+    "https://www.wikidata.org/wiki/Q82180"
+  ],
+  "person-maurice-wilkins-q184659": [
+    "Physicist",
+    "New Zealand-born English physicist and biologist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q184659"
+  ],
+  "person-max-planck-q9021": [
+    "Physicist",
+    "German theoretical physicist. Awards include the Nobel Prize in Physics.",
+    "https://www.wikidata.org/wiki/Q9021"
+  ],
+  "person-max-weber-q9387": [
+    "Philosopher",
+    "German sociologist, philosopher, and political economist. Known for “The \"Objectivity\" of Knowledge in Social Science and Social Policy” and “The Protestant Ethic and the Spirit of Capitalism”.",
+    "https://www.wikidata.org/wiki/Q9387"
+  ],
+  "person-maxim-gorky-q12706": [
+    "Writer",
+    "Russian and Soviet writer. Known for “Mat'” and “The Lower Depths”.",
+    "https://www.wikidata.org/wiki/Q12706"
+  ],
+  "person-maximilien-robespierre-q44197": [
+    "Politician",
+    "French revolutionary, lawyer and politician. Held office as deputy to the National Constituent Assembly of 1789.",
+    "https://www.wikidata.org/wiki/Q44197"
+  ],
+  "person-may-robson-q259600": [
+    "Stage actor",
+    "Australian-born American actress.",
+    "https://www.wikidata.org/wiki/Q259600"
+  ],
+  "person-maya-angelou-q19526": [
+    "Poet",
+    "American poet, author, and civil rights activist. Known for “I Know Why the Caged Bird Sings” and “On the Pulse of Morning”.",
+    "https://www.wikidata.org/wiki/Q19526"
+  ],
+  "person-meera-q466330": [
+    "Poet",
+    "16th-century Hindu mystic poet, saint and devotee of the god Krishna. Associated with Bhakti movement.",
+    "https://www.wikidata.org/wiki/Q466330"
+  ],
+  "person-mehmed-ii": [
+    "Sultan",
+    "This Ottoman sultan captured Constantinople in 1453, ending the Byzantine Empire.",
+    "https://www.wikidata.org/wiki/Q34503"
+  ],
+  "person-mehmed-iii-q171465": [
+    "Sultan",
+    "13th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q171465"
+  ],
+  "person-mehmed-iv-q170514": [
+    "Sultan",
+    "19th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q170514"
+  ],
+  "person-mehmed-v": [
+    "Sultan",
+    "35th Sultan of the Ottoman Empire. Honours include Military Merit Cross I. Class.",
+    "https://www.wikidata.org/wiki/Q151494"
+  ],
+  "person-mehmed-vi-q162543": [
+    "Sultan",
+    "36th and last Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q162543"
+  ],
+  "person-menilek-ii-q244748": [
+    "Emperor",
+    "Emperor of Ethiopia and King of Shewa. Honours include Knight Grand Cross of the Order of the Bath.",
+    "https://www.wikidata.org/wiki/Q244748"
+  ],
+  "person-michael-faraday-q8750": [
+    "Scientist",
+    "British scientist. Worked at Royal Institution.",
+    "https://www.wikidata.org/wiki/Q8750"
+  ],
+  "person-michael-somare-q316264": [
+    "Prime minister",
+    "Papua New Guinean political figure, former prime minister. Held office as Member of the Privy Council of the United Kingdom.",
+    "https://www.wikidata.org/wiki/Q316264"
+  ],
+  "person-michel-de-montaigne-q41568": [
+    "Author",
+    "French author, philosopher, and statesman. Known for “Essays”.",
+    "https://www.wikidata.org/wiki/Q41568"
+  ],
+  "person-miguel-de-cervantes": [
+    "Novelist",
+    "Spanish novelist, poet, and playwright. Known for “Don Quixote” and “Exemplary Novels”.",
+    "https://www.wikidata.org/wiki/Q5682"
+  ],
+  "person-mikhail-frunze-q191882": [
+    "Diplomat",
+    "Soviet army officer. Held office as Member of the Russian Constituent Assembly.",
+    "https://www.wikidata.org/wiki/Q191882"
+  ],
+  "person-miklos-horthy": [
+    "Military officer",
+    "Regent of Hungary from 1920 to 1944. Held office as Minister of Defence of Hungary.",
+    "https://www.wikidata.org/wiki/Q117144"
+  ],
+  "person-millard-fillmore": [
+    "President",
+    "President of the United States from 1850 to 1853. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q12306"
+  ],
+  "person-milton-friedman-q47426": [
+    "Economist",
+    "American economist and statistician. Awards include the Prize in Economic Sciences in Memory of Alfred Nobel.",
+    "https://www.wikidata.org/wiki/Q47426"
+  ],
+  "person-milunka-savic": [
+    "Soldier",
+    "She fought in the Balkan Wars and World War I and received France’s Croix de Guerre.",
+    "https://www.wikidata.org/wiki/Q6861607"
+  ],
+  "person-mimar-sinan-q5600": [
+    "Architect",
+    "16th-century Ottoman chief architect and civil engineer. Known for “Ferhat Pasha Mosque” and “Banya Bashi Mosque”.",
+    "https://www.wikidata.org/wiki/Q5600"
+  ],
+  "person-miriam-makeba-q146256": [
+    "Singer",
+    "South African singer and civil rights activist. Honours include Commandeur des Arts et des Lettres‎.",
+    "https://www.wikidata.org/wiki/Q146256"
+  ],
+  "person-mirza-ghulam-ahmad-q312952": [
+    "Theologian",
+    "Indian religious leader.",
+    "https://www.wikidata.org/wiki/Q312952"
+  ],
+  "person-mobutu-sese-seko-q164535": [
+    "Politician",
+    "Congolese politician and military officer, the first and only president of Zaire from 1971 to 1997. Associated with Authenticité.",
+    "https://www.wikidata.org/wiki/Q164535"
+  ],
+  "person-moctezuma-i-q13702": [
+    "Emperor",
+    "Under this ruler, the Aztec Triple Alliance expanded its control across central Mexico in the fifteenth century.",
+    "https://www.wikidata.org/wiki/Q13702"
+  ],
+  "person-moctezuma-ii-q141791": [
+    "Politician",
+    "9th tlatoani of Tenochtitlan and ruler of the Aztec Triple Alliance. Held office as Huey tlatoani.",
+    "https://www.wikidata.org/wiki/Q141791"
+  ],
+  "person-mohamed-morsi-q4631": [
+    "President",
+    "President of Egypt from 2012 to 2013. Held office as Secretary General of the Non-Aligned Movement.",
+    "https://www.wikidata.org/wiki/Q4631"
+  ],
+  "person-mohammad-ali-jinnah-q160554": [
+    "Politician",
+    "Politician and the founder of Pakistan. Held office as Governor-General of Pakistan.",
+    "https://www.wikidata.org/wiki/Q160554"
+  ],
+  "person-mohammad-reza-i-of-iran-q128245": [
+    "Monarch",
+    "Shah of Iran from 1941 to 1979. Studied at Institut Le Rosey.",
+    "https://www.wikidata.org/wiki/Q128245"
+  ],
+  "person-mohammed-ben-abdallah-q548563": [
+    "Sultan",
+    "This Moroccan sultan commissioned the development of Essaouira as an Atlantic trading port.",
+    "https://www.wikidata.org/wiki/Q548563"
+  ],
+  "person-moliere-q687": [
+    "Playwright",
+    "French playwright and actor. Known for “Scapin the Schemer” and “Le Bourgeois gentilhomme”.",
+    "https://www.wikidata.org/wiki/Q687"
+  ],
+  "person-mongkut-q312849": [
+    "King",
+    "King of Siam from 1851 to 1868. Held office as King of Thailand.",
+    "https://www.wikidata.org/wiki/Q312849"
+  ],
+  "person-moshe-ben-maimon-q127398": [
+    "Philosopher",
+    "Medieval Jewish philosopher from Spain. Known for “Mishneh Torah” and “The Guide for the Perplexed”.",
+    "https://www.wikidata.org/wiki/Q127398"
+  ],
+  "person-mu-awiya-i-q181154": [
+    "Caliph",
+    "Founder and first caliph of the Umayyad Caliphate (r. 661–680). Held office as Governor of the Levant.",
+    "https://www.wikidata.org/wiki/Q181154"
+  ],
+  "person-muhammad-abduh-q311826": [
+    "Jurist",
+    "Egyptian Islamic jurist, religious scholar and liberal reformer. Known for “Tafsīr al-Manār”.",
+    "https://www.wikidata.org/wiki/Q311826"
+  ],
+  "person-muhammad-ahmad-ibn-abdallah-q298678": [
+    "Ulema",
+    "Religious leader in the Sudan, self-proclaimed as the Mahdi.",
+    "https://www.wikidata.org/wiki/Q298678"
+  ],
+  "person-muhammad-ibn-abd-al-wahhab-q69351": [
+    "Ulema",
+    "Islamic Saudi scholar, jurist and eponym of Wahhabi movement. Known for “Kitab al-Tawhid” and “The Three Fundamental Principles”.",
+    "https://www.wikidata.org/wiki/Q69351"
+  ],
+  "person-muhammad-iqbal-q484141": [
+    "Philosopher",
+    "British-Indian Islamic philosopher, poet and politician. Known for “Ilm Al-Iqtisad” and “The Development of Metaphysics in Persia”.",
+    "https://www.wikidata.org/wiki/Q484141"
+  ],
+  "person-muhammadu-buhari-q361567": [
+    "President",
+    "Former President of Nigeria from 1983 to 1985 and 2015 to 2025. Held office as Governor of Borno State.",
+    "https://www.wikidata.org/wiki/Q361567"
+  ],
+  "person-mumtaz-mahal-q231693": [
+    "Empress consort",
+    "Mughal empress. Held office as Padshah Begum.",
+    "https://www.wikidata.org/wiki/Q231693"
+  ],
+  "person-murad-iii-q159934": [
+    "Sultan",
+    "12th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q159934"
+  ],
+  "person-murad-iv-q174762": [
+    "Sultan",
+    "The 17th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q174762"
+  ],
+  "person-murad-v-q199827": [
+    "Sultan",
+    "33rd Sultan of the Ottoman Empire (1876). Honours include 1st class, Order of the Medjidie.",
+    "https://www.wikidata.org/wiki/Q199827"
+  ],
+  "person-mustafa-i-q174798": [
+    "Sultan",
+    "15th Sultan of the Ottoman Empire (1617–1618, 1622–1623).",
+    "https://www.wikidata.org/wiki/Q174798"
+  ],
+  "person-mustafa-ii-q199659": [
+    "Sultan",
+    "22nd Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199659"
+  ],
+  "person-mustafa-iii-q199484": [
+    "Sultan",
+    "26th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199484"
+  ],
+  "person-mustafa-iv-q199830": [
+    "Sultan",
+    "29th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199830"
+  ],
+  "person-mustafa-kemal-ataturk": [
+    "Statesperson",
+    "Founding father of the Republic of Turkey. Held office as President of Turkey.",
+    "https://www.wikidata.org/wiki/Q5152"
+  ],
+  "person-nader-shah-q192868": [
+    "Military leader",
+    "Shah of Iran (r. 1736–47) and founder of the Afsharid dynasty.",
+    "https://www.wikidata.org/wiki/Q192868"
+  ],
+  "person-nadine-gordimer-q47619": [
+    "Writer",
+    "South African writer. Known for “The Conservationist” and “Burger's Daughter”.",
+    "https://www.wikidata.org/wiki/Q47619"
+  ],
+  "person-nagarjuna-q171195": [
+    "Philosopher",
+    "3rd-century Indian Buddhist philosopher. Held office as Zen Patriarch.",
+    "https://www.wikidata.org/wiki/Q171195"
+  ],
+  "person-naguib-mahfouz-q7176": [
+    "Writer",
+    "Egyptian writer. Known for “Respected Sir” and “Rhadopis of Nubia”.",
+    "https://www.wikidata.org/wiki/Q7176"
+  ],
+  "person-nancy-wake": [
+    "Journalist",
+    "New Zealander and Australian war heroine. Studied at North Sydney Technical High School.",
+    "https://www.wikidata.org/wiki/Q234134"
+  ],
+  "person-nanny-of-the-maroons-q274041": [
+    "Resistance fighter",
+    "Leader of Windward Maroons in Jamaica. Held office as military leader.",
+    "https://www.wikidata.org/wiki/Q274041"
+  ],
+  "person-naser-al-din-shah-qajar-q159416": [
+    "Monarch",
+    "Shah of Qajar Iran from 1848 to 1896. Held office as commanding officer.",
+    "https://www.wikidata.org/wiki/Q159416"
+  ],
+  "person-nasreddin-q178638": [
+    "Philosopher",
+    "Philosopher, Sufi and wise man from Turkey, remembered for his funny stories and anecdotes.",
+    "https://www.wikidata.org/wiki/Q178638"
+  ],
+  "person-nathanael-greene-q366113": [
+    "General",
+    "American general in the American Revolutionary War. Honours include Congressional Gold Medal.",
+    "https://www.wikidata.org/wiki/Q366113"
+  ],
+  "person-nathaniel-hawthorne-q69339": [
+    "Writer",
+    "American writer. Known for “The Scarlet Letter” and “Little Daffydowndilly, and other stories”.",
+    "https://www.wikidata.org/wiki/Q69339"
+  ],
+  "person-natsume-soseki-q180903": [
+    "Novelist",
+    "Japanese novelist. Known for “Kokoro” and “Botchan”.",
+    "https://www.wikidata.org/wiki/Q180903"
+  ],
+  "person-nebuchadnezzar-ii-q12591": [
+    "King",
+    "King of Babylon. Known for “Hanging Gardens of Babylon” and “Ishtar Gate”.",
+    "https://www.wikidata.org/wiki/Q12591"
+  ],
+  "person-ned-kelly-q301816": [
+    "Bushranger",
+    "This Australian outlaw wore homemade iron armour during his final confrontation with police at Glenrowan.",
+    "https://www.wikidata.org/wiki/Q301816"
+  ],
+  "person-nellie-melba-q237607": [
+    "Singer",
+    "Australian opera singer. Studied at Presbyterian Ladies' College.",
+    "https://www.wikidata.org/wiki/Q237607"
+  ],
+  "person-nestor-kirchner-q170899": [
+    "President",
+    "President of Argentina from 2003 to 2007. Held office as intendant.",
+    "https://www.wikidata.org/wiki/Q170899"
+  ],
+  "person-neville-chamberlain": [
+    "Prime Minister",
+    "Prime Minister of the United Kingdom from 1937 to 1940. Held office as Lord President of the Council.",
+    "https://www.wikidata.org/wiki/Q10664"
+  ],
+  "person-nezahualcoyotl-q379964": [
+    "Poet",
+    "Ruler of Texcoco. Held office as tlatoani.",
+    "https://www.wikidata.org/wiki/Q379964"
+  ],
+  "person-ngugi-wa-thiong-o-q302910": [
+    "Writer",
+    "Kenyan writer. Known for “I Will Marry When I Want” and “Matigari ma Njiruungi”.",
+    "https://www.wikidata.org/wiki/Q302910"
+  ],
+  "person-niccolo-machiavelli-q1399": [
+    "Diplomat",
+    "Florentine statesman, diplomat, and political theorist. Known for “The Prince” and “Discourses on Livy”.",
+    "https://www.wikidata.org/wiki/Q1399"
+  ],
+  "person-nicholas-ii": [
+    "Emperor",
+    "14th and last Emperor of Russia. Held office as Emperor of all the Russias.",
+    "https://www.wikidata.org/wiki/Q40787"
+  ],
+  "person-niels-bohr-q7085": [
+    "Physicist",
+    "He proposed a model of the atom with discrete electron energy levels and established a physics institute in Copenhagen.",
+    "https://www.wikidata.org/wiki/Q7085"
+  ],
+  "person-nikita-khrushchev-q35314": [
+    "Revolutionary",
+    "Leader of the Soviet Union from 1953 to 1964. Held office as General Secretary of the Communist Party of the Soviet Union.",
+    "https://www.wikidata.org/wiki/Q35314"
+  ],
+  "person-nikola-pasic": [
+    "Politician",
+    "Serbian and Yugoslav politician. Held office as Prime Minister of Serbia.",
+    "https://www.wikidata.org/wiki/Q313843"
+  ],
+  "person-nikolai-yudenich": [
+    "General",
+    "Russian general. Studied at General Staff Academy.",
+    "https://www.wikidata.org/wiki/Q261965"
+  ],
+  "person-nilo-pecanha-q314696": [
+    "President",
+    "President of Brazil. Held office as Rio de Janeiro senator.",
+    "https://www.wikidata.org/wiki/Q314696"
+  ],
+  "person-nizami-ganjavi-q234908": [
+    "Poet",
+    "Persian poet. Known for “Khamsa”.",
+    "https://www.wikidata.org/wiki/Q234908"
+  ],
+  "person-noor-inayat-khan": [
+    "Poet",
+    "WW2 SOE British agent. Known for “Twenty Jataka Tales”.",
+    "https://www.wikidata.org/wiki/Q464957"
+  ],
+  "person-nurhaci-q311189": [
+    "Monarch",
+    "Jurchen chieftain of Later Jin, founder of Qing Dynasty. Held office as Emperor of China.",
+    "https://www.wikidata.org/wiki/Q311189"
+  ],
+  "person-octave-mirbeau-q23441": [
+    "Writer",
+    "French writer, art critic and journalist. Known for “The Diary of a Chambermaid”.",
+    "https://www.wikidata.org/wiki/Q23441"
+  ],
+  "person-octavio-paz-q46739": [
+    "Writer",
+    "Mexican writer, poet an diplomat. Awards include the Nobel Prize in Literature.",
+    "https://www.wikidata.org/wiki/Q46739"
+  ],
+  "person-olivia-hussey-q234293": [
+    "Actor",
+    "British actress. Studied at Italia Conti Academy of Theatre Arts.",
+    "https://www.wikidata.org/wiki/Q234293"
+  ],
+  "person-omar-al-mukhtar-q212388": [
+    "Resistance fighter",
+    "Leader of the Senussi resistance against the Italian fascist occupation.",
+    "https://www.wikidata.org/wiki/Q212388"
+  ],
+  "person-omar-bongo-q172083": [
+    "Politician",
+    "Gabonese politician. Held office as President of Gabon.",
+    "https://www.wikidata.org/wiki/Q172083"
+  ],
+  "person-omar-bradley": [
+    "General",
+    "United States Army general. Held office as Chairman of the Joint Chiefs of Staff.",
+    "https://www.wikidata.org/wiki/Q207955"
+  ],
+  "person-omar-khayyam-q35900": [
+    "Mathematician",
+    "Persian mathematician and poet. Known for “Solar Hijri calendar”.",
+    "https://www.wikidata.org/wiki/Q35900"
+  ],
+  "person-omar-sharif-q170515": [
+    "Actor",
+    "Egyptian actor. Known for “Lawrence of Arabia” and “Mackenna's Gold”.",
+    "https://www.wikidata.org/wiki/Q170515"
+  ],
+  "person-omar-sivori-q220700": [
+    "Footballer",
+    "Italian-Argentine footballer. Took part in the 1962 FIFA World Cup.",
+    "https://www.wikidata.org/wiki/Q220700"
+  ],
+  "person-orhan-q133168": [
+    "Sultan",
+    "Second Ottoman Sultan (r. ca. 1324–1362). Held office as sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q133168"
+  ],
+  "person-origen-q170472": [
+    "Theologian",
+    "Christian scholar, ascetic, and theologian (c. 185 – c. 253). Studied at Catechetical School of Alexandria.",
+    "https://www.wikidata.org/wiki/Q170472"
+  ],
+  "person-osami-nagano": [
+    "Military officer",
+    "Fleet admiral in the Imperial Japanese Navy. Held office as Minister of the Navy of Japan.",
+    "https://www.wikidata.org/wiki/Q553670"
+  ],
+  "person-oscar-niemeyer-q134165": [
+    "Architect",
+    "Brazilian architect. Known for “Cathedral of Brasília” and “Brasilia Digital TV Tower”.",
+    "https://www.wikidata.org/wiki/Q134165"
+  ],
+  "person-osman-i-q83100": [
+    "Governor",
+    "Founder of the Ottoman Empire (died 1323/4). Held office as sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q83100"
+  ],
+  "person-osman-ii-q172056": [
+    "Sultan",
+    "16th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q172056"
+  ],
+  "person-osman-iii-q199825": [
+    "Sultan",
+    "25th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199825"
+  ],
+  "person-otto-i-the-great-q43915": [
+    "Emperor",
+    "Holy Roman Emperor from 962 to 973. Held office as King of East Francia.",
+    "https://www.wikidata.org/wiki/Q43915"
+  ],
+  "person-otto-liman-von-sanders": [
+    "General",
+    "German general. Studied at Friedrich-Wilhelms-Gymnasium.",
+    "https://www.wikidata.org/wiki/Q57470"
+  ],
+  "person-ovid-q7198": [
+    "Poet",
+    "Roman poet (43 BC – 17/18 AD). Known for “Metamorphoses” and “Heroides”.",
+    "https://www.wikidata.org/wiki/Q7198"
+  ],
+  "person-ozdemiroglu-osman-pasha-q1528137": [
+    "Politician",
+    "Ottoman governor. Held office as grand vizier.",
+    "https://www.wikidata.org/wiki/Q1528137"
+  ],
+  "person-p-l-travers-q228901": [
+    "Novelist",
+    "Australian-British novelist, actress and journalist. Known for “Mary Poppins” and “Mary Poppins Opens the Door”.",
+    "https://www.wikidata.org/wiki/Q228901"
+  ],
+  "person-pablo-neruda-q34189": [
+    "Poet",
+    "Chilean poet and politician. Known for “Crepusculario” and “Twenty Love Poems and a Song of Despair”.",
+    "https://www.wikidata.org/wiki/Q34189"
+  ],
+  "person-pachacutec-q213758": [
+    "Emperor",
+    "11th Inca Emperor. Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q213758"
+  ],
+  "person-park-chung-hee-q14356": [
+    "President",
+    "3rd President of the Republic of Korea. Held office as President of South Korea.",
+    "https://www.wikidata.org/wiki/Q14356"
+  ],
+  "person-patrice-lumumba-q161672": [
+    "Politician",
+    "Congolese politician and independence leader. Held office as Prime Minister of the Democratic Republic of the Congo.",
+    "https://www.wikidata.org/wiki/Q161672"
+  ],
+  "person-patrick-henry-q311885": [
+    "Politician",
+    "American Founding Father, orator and politician (1736 – 1799). Held office as Governor of Virginia.",
+    "https://www.wikidata.org/wiki/Q311885"
+  ],
+  "person-paul-kruger-q244407": [
+    "Politician",
+    "South African politician and President of the South African Republic. Took part in the Second Boer War.",
+    "https://www.wikidata.org/wiki/Q244407"
+  ],
+  "person-paul-revere-q327071": [
+    "Silversmith",
+    "This Boston silversmith rode out in April 1775 to warn of approaching British troops.",
+    "https://www.wikidata.org/wiki/Q327071"
+  ],
+  "person-paul-the-apostle-q9200": [
+    "Theologian",
+    "Early Christian apostle and missionary (c. AD 5 – c. 64/65).",
+    "https://www.wikidata.org/wiki/Q9200"
+  ],
+  "person-paul-von-hindenburg": [
+    "President",
+    "Prussian-German field marshal of the German Empire, statesman and president of Weimar Germany and Nazi Germany. Held office as president of Germany.",
+    "https://www.wikidata.org/wiki/Q2667"
+  ],
+  "person-paul-von-lettow-vorbeck": [
+    "Military officer",
+    "German army officer. Held office as member of the Reichstag of the Weimar Republic.",
+    "https://www.wikidata.org/wiki/Q57203"
+  ],
+  "person-paulo-freire-q164797": [
+    "Author",
+    "Lawyer, college teacher, author. Known for “Pedagogy of the Oppressed”.",
+    "https://www.wikidata.org/wiki/Q164797"
+  ],
+  "person-pearl-s-buck-q80900": [
+    "Author",
+    "Chinese women Nobel Prize winner, author, teacher, missionary. Known for “The Exile” and “Fighting Angel”.",
+    "https://www.wikidata.org/wiki/Q80900"
+  ],
+  "person-pedro-ii-of-brazil-q156774": [
+    "Emperor",
+    "2nd and final Emperor of Brazil (r. 1831–89). Honours include Grand Cross of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q156774"
+  ],
+  "person-pericles-q80398": [
+    "General",
+    "Athenian statesman, orator and general. Held office as Athenian strategos.",
+    "https://www.wikidata.org/wiki/Q80398"
+  ],
+  "person-pervez-musharraf-q40495": [
+    "Soldier",
+    "Pakistani soldier and politician. Held office as President of Pakistan.",
+    "https://www.wikidata.org/wiki/Q40495"
+  ],
+  "person-peter-abelard-q4295": [
+    "Philosopher",
+    "French scholastic philosopher, theologian and preeminent logician. Known for “Sic et Non” and “Dialectica”.",
+    "https://www.wikidata.org/wiki/Q4295"
+  ],
+  "person-peter-i-of-serbia": [
+    "King",
+    "Serbian noble (1844–1921); King of Serbia from 1903 to 1918. Studied at École Spéciale Militaire de Saint-Cyr.",
+    "https://www.wikidata.org/wiki/Q211827"
+  ],
+  "person-peter-medawar-q214209": [
+    "Physician",
+    "English-brazilian biologist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q214209"
+  ],
+  "person-peter-paul-rubens-q5599": [
+    "Painter",
+    "This Flemish Baroque painter ran a large workshop in Antwerp and also served as a diplomat.",
+    "https://www.wikidata.org/wiki/Q5599"
+  ],
+  "person-peter-the-great-q8479": [
+    "Emperor",
+    "Tsar/Emperor of Russia from 1682 to 1725. Held office as Tsar of All Russia.",
+    "https://www.wikidata.org/wiki/Q8479"
+  ],
+  "person-petrarch-q1401": [
+    "Poet",
+    "Italian scholar and poet. Known for “Il Canzoniere” and “Secretum”.",
+    "https://www.wikidata.org/wiki/Q1401"
+  ],
+  "person-philippe-leclerc": [
+    "General",
+    "French general. Held office as divisional general.",
+    "https://www.wikidata.org/wiki/Q312391"
+  ],
+  "person-philippe-petain": [
+    "Diplomat",
+    "French military and political leader. Held office as Minister of State.",
+    "https://www.wikidata.org/wiki/Q5721"
+  ],
+  "person-phillis-wheatley-q257911": [
+    "Poet",
+    "First African-American poet. Known for “Poems on Various Subjects, Religious and Moral”.",
+    "https://www.wikidata.org/wiki/Q257911"
+  ],
+  "person-philo-of-alexandria-q189597": [
+    "Born in Egypt",
+    "Hellenistic Jewish philosopher who lived in Alexandria (c. 20 BCE-c. 50 CE). Known for “Against Flaccus” and “About the contemplative life”.",
+    "https://www.wikidata.org/wiki/Q189597"
+  ],
+  "person-phutthayotfa-chulalok-q310992": [
+    "King",
+    "King of Siam. Held office as King of Thailand.",
+    "https://www.wikidata.org/wiki/Q310992"
+  ],
+  "person-pierre-laval": [
+    "Politician",
+    "French politician. Held office as member of the French National Assembly.",
+    "https://www.wikidata.org/wiki/Q151983"
+  ],
+  "person-pierre-nkurunziza-q57343": [
+    "President",
+    "President of Burundi from 2005 to 2020. Studied at Université du Burundi.",
+    "https://www.wikidata.org/wiki/Q57343"
+  ],
+  "person-pietro-badoglio": [
+    "General",
+    "Italian Military General Officer and Marshal of the Royal Italian Army from 1916-1943 during both World Wars and Prime Minister of Italy from 1943-1944. Held office as Prime Minister of the Kingdom of Italy.",
+    "https://www.wikidata.org/wiki/Q200085"
+  ],
+  "person-pius-ii-q101437": [
+    "Catholic priest",
+    "Pope of the Catholic Church from 1458 to 1464. Known for “Letters” and “Historia Austrialis”.",
+    "https://www.wikidata.org/wiki/Q101437"
+  ],
+  "person-plotinus-q134189": [
+    "Philosopher",
+    "Hellenistic Platonist philosopher and founder of Neoplatonism (c. 204/5–270). Known for “Enneads”.",
+    "https://www.wikidata.org/wiki/Q134189"
+  ],
+  "person-pontiac-q314960": [
+    "Traditional leader or chief",
+    "Ottawa Indian leader. Held office as war chief.",
+    "https://www.wikidata.org/wiki/Q314960"
+  ],
+  "person-protagoras-q169243": [
+    "Philosopher",
+    "Pre-Socratic Greek philosopher (c.490–c.420 BC). Associated with sophism.",
+    "https://www.wikidata.org/wiki/Q169243"
+  ],
+  "person-prudente-de-morais-q310230": [
+    "President",
+    "In 1894 he became the first civilian president of Brazil’s republic.",
+    "https://www.wikidata.org/wiki/Q310230"
+  ],
+  "person-ptolemy-q34943": [
+    "Astronomer",
+    "Greco-Roman astronomer and geographer. Known for “Almagest” and “Geography”.",
+    "https://www.wikidata.org/wiki/Q34943"
+  ],
+  "person-pyotr-ilyich-tchaikovsky-q7315": [
+    "Composer",
+    "Russian composer. Known for “Swan Lake” and “The Nutcracker”.",
+    "https://www.wikidata.org/wiki/Q7315"
+  ],
+  "person-qianlong-emperor-q19133": [
+    "Born in China",
+    "Emperor of the Qing Dynasty. Known for “Sheng jing fu” and “The Complete Works of the Imperial Le Shan Hall”.",
+    "https://www.wikidata.org/wiki/Q19133"
+  ],
+  "person-qin-shi-huang-q7192": [
+    "Emperor",
+    "First emperor of Qin Dynasty. Held office as Emperor of China.",
+    "https://www.wikidata.org/wiki/Q7192"
+  ],
+  "person-rabindranath-tagore-q7241": [
+    "Poet",
+    "Bengali poet, philosopher and polymath. Known for “Gitanjali” and “Ghare-Bhaire”.",
+    "https://www.wikidata.org/wiki/Q7241"
+  ],
+  "person-radomir-putnik": [
+    "Military officer",
+    "Serbian field marshal. Held office as Chief of the Serbian General Staff.",
+    "https://www.wikidata.org/wiki/Q313133"
+  ],
+  "person-raja-ravi-varma-q333453": [
+    "Painter",
+    "Indian painter from Kerala. Known for “Shakuntala”.",
+    "https://www.wikidata.org/wiki/Q333453"
+  ],
+  "person-rajiv-gandhi-q4593": [
+    "Prime Minister",
+    "Prime Minister of India. Held office as Minister of External Affairs.",
+    "https://www.wikidata.org/wiki/Q4593"
+  ],
+  "person-ralph-waldo-emerson-q48226": [
+    "Philosopher",
+    "American philosopher. Known for “Concord Hymn” and “The Humble-Bee”.",
+    "https://www.wikidata.org/wiki/Q48226"
+  ],
+  "person-ram-mohan-roy-q335269": [
+    "Philosopher",
+    "Indian religious, social, and educational reformer, and humanitarian. Associated with Bengali Renaissance.",
+    "https://www.wikidata.org/wiki/Q335269"
+  ],
+  "person-ramakrishna-q183126": [
+    "Philosopher",
+    "Indian mystic and religious preacher.",
+    "https://www.wikidata.org/wiki/Q183126"
+  ],
+  "person-ranavalona-i-q169794": [
+    "Queen",
+    "During her reign in Madagascar, this queen restricted European missionary activity and resisted foreign influence.",
+    "https://www.wikidata.org/wiki/Q169794"
+  ],
+  "person-ranavalona-ii-q240168": [
+    "Queen",
+    "This Malagasy queen converted to Christianity and was baptised in 1869.",
+    "https://www.wikidata.org/wiki/Q240168"
+  ],
+  "person-ranavalona-iii-q233326": [
+    "Statesperson",
+    "Last sovereign of the Kingdom of Madagascar. Held office as King of Imerina.",
+    "https://www.wikidata.org/wiki/Q233326"
+  ],
+  "person-rani-lakshmibai-q181878": [
+    "Queen",
+    "Queen of a princely state in India. Held office as Queen of Jhansi.",
+    "https://www.wikidata.org/wiki/Q181878"
+  ],
+  "person-ranjit-singh-q332620": [
+    "Sovereign",
+    "First Maharaja of the Sikh Empire.",
+    "https://www.wikidata.org/wiki/Q332620"
+  ],
+  "person-raoul-wallenberg": [
+    "Architect",
+    "Swedish architect, businessman, diplomat and humanitarian. Studied at University of Michigan.",
+    "https://www.wikidata.org/wiki/Q152850"
+  ],
+  "person-raphael-q5597": [
+    "Painter",
+    "Italian painter and architect. Known for “La fornarina” and “The School of Athens”.",
+    "https://www.wikidata.org/wiki/Q5597"
+  ],
+  "person-raul-alfonsin-q193062": [
+    "Politician",
+    "Argentine politician. Held office as President of Argentina.",
+    "https://www.wikidata.org/wiki/Q193062"
+  ],
+  "person-ray-bradbury-q40640": [
+    "Author",
+    "American author and screenwriter. Known for “Fahrenheit 451” and “Something Wicked This Way Comes”.",
+    "https://www.wikidata.org/wiki/Q40640"
+  ],
+  "person-raymond-poincare": [
+    "President",
+    "French statesman and lawyer, President of France. Held office as President of the French Republic.",
+    "https://www.wikidata.org/wiki/Q191974"
+  ],
+  "person-raymond-spruance": [
+    "Naval officer",
+    "United States admiral. Held office as United States Ambassador to the Philippines.",
+    "https://www.wikidata.org/wiki/Q316471"
+  ],
+  "person-rene-descartes-q9191": [
+    "Philosopher",
+    "French philosopher, mathematician, and scientist. Known for “Discourse on the Method” and “La Géométrie”.",
+    "https://www.wikidata.org/wiki/Q9191"
+  ],
+  "person-rene-fonck": [
+    "Military officer",
+    "French flying ace. Held office as Deputy of the French Third Republic.",
+    "https://www.wikidata.org/wiki/Q48674"
+  ],
+  "person-rene-viviani-q431074": [
+    "Prime Minister",
+    "Prime Minister of France. Held office as Deputy of the French Third Republic.",
+    "https://www.wikidata.org/wiki/Q431074"
+  ],
+  "person-richard-feynman-q39246": [
+    "Physicist",
+    "American theoretical physicist. Awards include the Nobel Prize in Physics.",
+    "https://www.wikidata.org/wiki/Q39246"
+  ],
+  "person-richard-i-of-england-q42305": [
+    "King",
+    "This English king fought in the Third Crusade and was held for ransom on his journey home.",
+    "https://www.wikidata.org/wiki/Q42305"
+  ],
+  "person-richard-iii-of-england-q133028": [
+    "King",
+    "The last English king to die in battle fell at Bosworth in 1485. His remains were found in Leicester in 2012.",
+    "https://www.wikidata.org/wiki/Q133028"
+  ],
+  "person-richard-sorge": [
+    "Journalist",
+    "Soviet spy in Germany and Japan (1895－1944). Studied at University of Hamburg.",
+    "https://www.wikidata.org/wiki/Q44580"
+  ],
+  "person-richard-wagner-q1511": [
+    "Composer",
+    "German composer. Known for “The Flying Dutchman” and “Tristan und Isolde”.",
+    "https://www.wikidata.org/wiki/Q1511"
+  ],
+  "person-roald-amundsen-q926": [
+    "Explorer",
+    "Norwegian explorer; first person to reach the South Pole. Known for “The North West passage”.",
+    "https://www.wikidata.org/wiki/Q926"
+  ],
+  "person-robert-borden": [
+    "Prime minister",
+    "8th prime minister of Canada. Held office as member of the House of Commons of Canada.",
+    "https://www.wikidata.org/wiki/Q128655"
+  ],
+  "person-robert-e-lee": [
+    "General",
+    "Confederate States general. Held office as General in Chief of the Armies of the Confederate States.",
+    "https://www.wikidata.org/wiki/Q165557"
+  ],
+  "person-robert-frost-q168728": [
+    "Poet",
+    "American poet. Known for “North of Boston” and “Mountain Interval”.",
+    "https://www.wikidata.org/wiki/Q168728"
+  ],
+  "person-robert-menzies-q214438": [
+    "Politician",
+    "Australian politician, 12th Prime Minister of Australia. Held office as Attorney-General for Australia.",
+    "https://www.wikidata.org/wiki/Q214438"
+  ],
+  "person-robert-mugabe-q10707": [
+    "President",
+    "2nd President of Zimbabwe from 1987 to 2017. Held office as Prime Minister of Zimbabwe.",
+    "https://www.wikidata.org/wiki/Q10707"
+  ],
+  "person-robert-nivelle": [
+    "General",
+    "French general who participated in the First World War. Studied at École polytechnique.",
+    "https://www.wikidata.org/wiki/Q49448"
+  ],
+  "person-roberto-bolano-q297532": [
+    "Author",
+    "Chilean author. Known for “2666” and “The Savage Detectives”.",
+    "https://www.wikidata.org/wiki/Q297532"
+  ],
+  "person-robin-warren-q208670": [
+    "Pathologist",
+    "Australian microbiologist and Nobel Laureate. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q208670"
+  ],
+  "person-rod-taylor-q308459": [
+    "Actor",
+    "Australian actor. Studied at Parramatta High School.",
+    "https://www.wikidata.org/wiki/Q308459"
+  ],
+  "person-rodion-malinovsky": [
+    "Military commander",
+    "Soviet military commander. Held office as Minister of Defence.",
+    "https://www.wikidata.org/wiki/Q204338"
+  ],
+  "person-rodolfo-graziani": [
+    "General",
+    "Italian general. Held office as Italian Minister of Defence.",
+    "https://www.wikidata.org/wiki/Q319156"
+  ],
+  "person-roger-bacon-q171677": [
+    "Philosopher",
+    "English polymath, philosopher and friar (c.1219/20–c.1292). Known for “Opus Majus” and “Opus Minus”.",
+    "https://www.wikidata.org/wiki/Q171677"
+  ],
+  "person-roger-sherman-q354721": [
+    "Politician",
+    "Early American lawyer and politician, Founding Father of the United States. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q354721"
+  ],
+  "person-ronald-golias-q44407": [
+    "Actor",
+    "Brazilian actor and comedian.",
+    "https://www.wikidata.org/wiki/Q44407"
+  ],
+  "person-ronald-ross-q102034": [
+    "Writer",
+    "British doctor, Nobel laureate, writer, and artist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q102034"
+  ],
+  "person-rosa-luxemburg": [
+    "Philosopher",
+    "Polish-German Marxist revolutionary. Known for “The Accumulation of Capital” and “Social Reform or Revolution”.",
+    "https://www.wikidata.org/wiki/Q7231"
+  ],
+  "person-rose-of-lima-q244383": [
+    "Mystic",
+    "Dominican saint from Peru.",
+    "https://www.wikidata.org/wiki/Q244383"
+  ],
+  "person-rudolf-hess-q75866": [
+    "Aircraft pilot",
+    "German Nazi leader and Reich Minister without Portfolio. Held office as member of the Reichstag of the Weimar Republic.",
+    "https://www.wikidata.org/wiki/Q75866"
+  ],
+  "person-ruhollah-khomeini-q38823": [
+    "Ulema",
+    "Supreme Leader of Iran from 1979 to 1989. Known for “Forty Hadith” and “Kashf al-Asrar”.",
+    "https://www.wikidata.org/wiki/Q38823"
+  ],
+  "person-rumi-q43347": [
+    "Poet",
+    "Iranian poet. Known for “Seven Sessions” and “Fihi Ma Fihi”.",
+    "https://www.wikidata.org/wiki/Q43347"
+  ],
+  "person-rupert-brooke": [
+    "Poet",
+    "English poet. Known for “The Old Vicarage, Grantchester”.",
+    "https://www.wikidata.org/wiki/Q366086"
+  ],
+  "person-rupprecht-crown-prince-of-bavaria": [
+    "General",
+    "German general. Honours include Pour le Mérite.",
+    "https://www.wikidata.org/wiki/Q44893"
+  ],
+  "person-rutherford-b-hayes": [
+    "President",
+    "President of the United States from 1877 to 1881. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q35686"
+  ],
+  "person-s-m-bruce-q23358": [
+    "Politician",
+    "Australian politician, eighth Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q23358"
+  ],
+  "person-s-ren-kierkegaard-q6512": [
+    "Theologian",
+    "Danish theologian, philosopher, poet and social critic. Known for “Either/Or” and “Fear and Trembling”.",
+    "https://www.wikidata.org/wiki/Q6512"
+  ],
+  "person-sa-id-of-egypt-q366744": [
+    "Governor",
+    "Wāli of Egypt. Honours include Grand Cross of the Legion of Honour.",
+    "https://www.wikidata.org/wiki/Q366744"
+  ],
+  "person-saad-zaghloul-q328734": [
+    "Prime Minister",
+    "Prime Minister of Egypt. Held office as justice minister.",
+    "https://www.wikidata.org/wiki/Q328734"
+  ],
+  "person-saadi-q170302": [
+    "Poet",
+    "Persian poet. Known for “Gulistan” and “Bostan”.",
+    "https://www.wikidata.org/wiki/Q170302"
+  ],
+  "person-saadia-gaon-q328748": [
+    "Philosopher",
+    "Rabbi, translator, Jewish philosopher and theologian (0882-0942) active during the Abbasid Caliphate in Egypt and Irak. Known for “Tafsir” and “Emunoth ve-Deoth”.",
+    "https://www.wikidata.org/wiki/Q328748"
+  ],
+  "person-saint-george-q48438": [
+    "Warrior",
+    "Christian saint and martyr (died 303). Held office as Praetorian Guard.",
+    "https://www.wikidata.org/wiki/Q48438"
+  ],
+  "person-saint-nicholas-q44269": [
+    "Bishop",
+    "Tradition remembers this bishop of Myra for secret gifts to people in need. His legend helped inspire Santa Claus.",
+    "https://www.wikidata.org/wiki/Q44269"
+  ],
+  "person-saint-peter-q33923": [
+    "Fisher",
+    "Apostle of Jesus Christ. Held office as Patriarch of Antioch.",
+    "https://www.wikidata.org/wiki/Q33923"
+  ],
+  "person-saladin": [
+    "Sultan",
+    "Sultan of Egypt and founder of the Ayyubid dynasty. Held office as Vizier of the Fatimid Caliphate.",
+    "https://www.wikidata.org/wiki/Q8581"
+  ],
+  "person-salvador-allende-q440": [
+    "President",
+    "28th president of Chile. Held office as president of the Senate of Chile.",
+    "https://www.wikidata.org/wiki/Q440"
+  ],
+  "person-samuel-adams-q212963": [
+    "Philosopher",
+    "American statesman, political philosopher, governor of Massachusetts and Founding Father of the United States. Held office as member of the State Senate of Massachusetts.",
+    "https://www.wikidata.org/wiki/Q212963"
+  ],
+  "person-samuel-alexander-q379900": [
+    "Philosopher",
+    "Australian-born British philosopher. Studied at Balliol College.",
+    "https://www.wikidata.org/wiki/Q379900"
+  ],
+  "person-samuel-johnson-q183266": [
+    "Writer",
+    "English writer and lexicographer. Known for “A Dictionary of the English Language”.",
+    "https://www.wikidata.org/wiki/Q183266"
+  ],
+  "person-sandro-botticelli-q5669": [
+    "Painter",
+    "Italian painter. Known for “The Birth of Venus” and “Adoration of the Magi”.",
+    "https://www.wikidata.org/wiki/Q5669"
+  ],
+  "person-sappho-q17892": [
+    "Poet",
+    "This lyric poet from Lesbos wrote about desire and loss. Most of her surviving poetry is fragmentary.",
+    "https://www.wikidata.org/wiki/Q17892"
+  ],
+  "person-sarah-baartman-q232041": [
+    "Performing artist",
+    "Khoikhoi woman.",
+    "https://www.wikidata.org/wiki/Q232041"
+  ],
+  "person-sarah-bernhardt-q4605": [
+    "Painter",
+    "French stage actress, painter and sculptor. Held office as Sociétaire of the Comédie-Française.",
+    "https://www.wikidata.org/wiki/Q4605"
+  ],
+  "person-satyajit-ray-q8873": [
+    "Writer",
+    "Indian filmmaker and writer. Known for “Pather Panchali” and “Mahanagar”.",
+    "https://www.wikidata.org/wiki/Q8873"
+  ],
+  "person-saul-bellow-q83059": [
+    "Writer",
+    "Canadian-American writer. Known for “The Adventures of Augie March” and “Herzog”.",
+    "https://www.wikidata.org/wiki/Q83059"
+  ],
+  "person-sayyida-al-hurra-q4299447": [
+    "Sultana",
+    "16th-century Moroccan ruler of Tétouan and privateer. Held office as governor.",
+    "https://www.wikidata.org/wiki/Q4299447"
+  ],
+  "person-sebastian-pinera-q306": [
+    "Politician",
+    "Chilean entrepreneur and politician. Held office as senator of Chile.",
+    "https://www.wikidata.org/wiki/Q306"
+  ],
+  "person-seishiro-itagaki": [
+    "General",
+    "A senior Japanese officer in Manchuria, he later served as army minister from 1938 to 1939.",
+    "https://www.wikidata.org/wiki/Q704374"
+  ],
+  "person-selim-i-q494660": [
+    "Sultan",
+    "9th Sultan of the Ottoman Empire from 1512 to 1520.",
+    "https://www.wikidata.org/wiki/Q494660"
+  ],
+  "person-selim-ii-q161872": [
+    "Sultan",
+    "11th Sultan of the Ottoman Empire. Held office as Beylerbey of the Anatolia Eyalet.",
+    "https://www.wikidata.org/wiki/Q161872"
+  ],
+  "person-selim-iii-q199633": [
+    "Sultan",
+    "28th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q199633"
+  ],
+  "person-semyon-timoshenko": [
+    "Military commander",
+    "He commanded Soviet forces in the final phase of the Winter War and became defence commissar in 1940.",
+    "https://www.wikidata.org/wiki/Q191702"
+  ],
+  "person-septimius-severus-q1442": [
+    "Emperor",
+    "Roman emperor from 193 to 211. Held office as quaestor.",
+    "https://www.wikidata.org/wiki/Q1442"
+  ],
+  "person-sergei-witte-q155329": [
+    "Prime Minister",
+    "Russian statesman and first Prime Minister of the Russian Empire. Held office as Prime Minister of Russia.",
+    "https://www.wikidata.org/wiki/Q155329"
+  ],
+  "person-seti-i-q157918": [
+    "Statesperson",
+    "Second pharaoh of Ancient Egypt's 19th dynasty. Held office as Pharaoh of the Nineteenth Dynasty of Egypt.",
+    "https://www.wikidata.org/wiki/Q157918"
+  ],
+  "person-severus-alexander-q1769": [
+    "Emperor",
+    "Roman Emperor. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q1769"
+  ],
+  "person-shah-jahan-q83672": [
+    "Emperor",
+    "This Mughal emperor commissioned the Taj Mahal in memory of his wife Mumtaz Mahal.",
+    "https://www.wikidata.org/wiki/Q83672"
+  ],
+  "person-shane-warne-q555240": [
+    "Cricketer",
+    "Australian cricketer. Studied at Mentone Grammar School.",
+    "https://www.wikidata.org/wiki/Q555240"
+  ],
+  "person-shinzo-abe-q132345": [
+    "Prime Minister",
+    "Prime Minister of Japan from 2006–2007 and 2012–2020. Known for “Solidarity Against the North Korean Threat” and “Towards a Beautiful Nation”.",
+    "https://www.wikidata.org/wiki/Q132345"
+  ],
+  "person-shota-rustaveli-q132984": [
+    "Poet",
+    "Georgian poet. Known for “The Knight in the Panther's Skin”.",
+    "https://www.wikidata.org/wiki/Q132984"
+  ],
+  "person-shunroku-hata": [
+    "General",
+    "Japanese general. Held office as Ministry of the Army.",
+    "https://www.wikidata.org/wiki/Q706485"
+  ],
+  "person-siegfried-sassoon": [
+    "Poet",
+    "English war poet and writer. Known for “Memoirs of a Fox-Hunting Man”.",
+    "https://www.wikidata.org/wiki/Q363729"
+  ],
+  "person-silvio-berlusconi-q11860": [
+    "Politician",
+    "Italian media tycoon and politician. Held office as Prime Minister of Italy.",
+    "https://www.wikidata.org/wiki/Q11860"
+  ],
+  "person-sima-qian-q9372": [
+    "Historian",
+    "Chinese historian (c. 145 – c. 86 BCE). Known for “Records of the Grand Historian”.",
+    "https://www.wikidata.org/wiki/Q9372"
+  ],
+  "person-simon-bolivar-q8605": [
+    "Military officer",
+    "Venezuelan statesman and military officer. Took part in Admirable Campaign.",
+    "https://www.wikidata.org/wiki/Q8605"
+  ],
+  "person-simone-de-beauvoir-q7197": [
+    "Philosopher",
+    "French philosopher, social theorist and activist. Known for “The Mandarins” and “When Things of the Spirit Come First”.",
+    "https://www.wikidata.org/wiki/Q7197"
+  ],
+  "person-sinchi-roca-q165971": [
+    "Emperor",
+    "2nd ruler of the Kingdom of Cuzco (Inca Emperor). Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q165971"
+  ],
+  "person-sinclair-lewis-q123469": [
+    "Writer",
+    "American writer and playwright. Known for “It Can't Happen Here” and “Babbitt”.",
+    "https://www.wikidata.org/wiki/Q123469"
+  ],
+  "person-socrates-q102331": [
+    "Football player",
+    "Brazilian association football player. Took part in the 1986 FIFA World Cup.",
+    "https://www.wikidata.org/wiki/Q102331"
+  ],
+  "person-solon-q133337": [
+    "Legislator",
+    "Athenian legislator. Held office as eponymous archon.",
+    "https://www.wikidata.org/wiki/Q133337"
+  ],
+  "person-sophie-scholl": [
+    "Resistance fighter",
+    "German resistance fighter during the Nazi regime, member of the White Rose. Studied at LMU Munich.",
+    "https://www.wikidata.org/wiki/Q76972"
+  ],
+  "person-sophocles-q7235": [
+    "Playwright",
+    "Ancient Greek playwright. Known for “Oedipus Rex” and “Oedipus at Colonus”.",
+    "https://www.wikidata.org/wiki/Q7235"
+  ],
+  "person-sor-juana-ines-de-la-cruz-q183074": [
+    "Writer",
+    "Mexican writer, philosopher, playwright and poet. Known for “Los empeños de una casa” and “El divino narciso”.",
+    "https://www.wikidata.org/wiki/Q183074"
+  ],
+  "person-spearthrower-owl-q1291562": [
+    "Historical figure",
+    "Teothiuacan ruler.",
+    "https://www.wikidata.org/wiki/Q1291562"
+  ],
+  "person-srinivasa-ramanujan-q83163": [
+    "Mathematician",
+    "Indian mathematician. Studied at Trinity College.",
+    "https://www.wikidata.org/wiki/Q83163"
+  ],
+  "person-st-james-the-elder-q43999": [
+    "Fisher",
+    "One of the Twelve Apostles of Jesus.",
+    "https://www.wikidata.org/wiki/Q43999"
+  ],
+  "person-stan-rowley-q543002": [
+    "Athletics competitor",
+    "Australian sprinter. Took part in the 1900 Summer Olympics.",
+    "https://www.wikidata.org/wiki/Q543002"
+  ],
+  "person-stanislaw-maczek": [
+    "Military officer",
+    "Polish military officer of World War I and World War II. Studied at Lviv University.",
+    "https://www.wikidata.org/wiki/Q512764"
+  ],
+  "person-stepa-stepanovic": [
+    "Minister",
+    "Serbian field marshal. Held office as Minister of Defense of Serbia.",
+    "https://www.wikidata.org/wiki/Q640347"
+  ],
+  "person-stephen-laybutt-q2427306": [
+    "Football player",
+    "Australian association football player. Took part in the 2000 Summer Olympics.",
+    "https://www.wikidata.org/wiki/Q2427306"
+  ],
+  "person-steve-biko-q214473": [
+    "Civil rights advocate",
+    "South African anti-apartheid activist. Studied at University of Natal.",
+    "https://www.wikidata.org/wiki/Q214473"
+  ],
+  "person-suharto-q44819": [
+    "President",
+    "2nd President of Indonesia (1968—1998) and Acting President of Indonesia. Held office as Secretary General of the Non-Aligned Movement.",
+    "https://www.wikidata.org/wiki/Q44819"
+  ],
+  "person-sukarno-q76127": [
+    "President",
+    "1st President of Indonesia. Held office as Prime Minister of Indonesia.",
+    "https://www.wikidata.org/wiki/Q76127"
+  ],
+  "person-suleiman-ii-q172061": [
+    "Sultan",
+    "20th Sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q172061"
+  ],
+  "person-suleiman-the-magnificent": [
+    "Sultan",
+    "The tenth and greatest Sultan of Ottoman Empire. Held office as sultan of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q8474"
+  ],
+  "person-sun-yat-sen-q8573": [
+    "Politician",
+    "Chinese politician, physician, and revolutionary. Held office as Extraordinary President of the Republic of China.",
+    "https://www.wikidata.org/wiki/Q8573"
+  ],
+  "person-sung-jae-gi-q4688112": [
+    "Human rights defender",
+    "South Korean masculism activist. Studied at Yeungnam University.",
+    "https://www.wikidata.org/wiki/Q4688112"
+  ],
+  "person-sunjata-keita-q175772": [
+    "Emperor",
+    "Emperor of Mali.",
+    "https://www.wikidata.org/wiki/Q175772"
+  ],
+  "person-susan-b-anthony": [
+    "Women's rights activist",
+    "American women's rights activist. Known for “The Revolution”.",
+    "https://www.wikidata.org/wiki/Q192245"
+  ],
+  "person-svetozar-boroevic": [
+    "University teacher",
+    "Austro-Hungarian field marshal. Worked at Theresian Military Academy.",
+    "https://www.wikidata.org/wiki/Q93363"
+  ],
+  "person-swami-vivekananda-q47478": [
+    "Philosopher",
+    "Indian Hindu monk and philosopher. Known for “Bartaman Bharat” and “Raja Yoga”.",
+    "https://www.wikidata.org/wiki/Q47478"
+  ],
+  "person-syed-ahmed-khan-q196546": [
+    "Judge",
+    "Indian Muslim reformer and social activist. Studied at University of Edinburgh.",
+    "https://www.wikidata.org/wiki/Q196546"
+  ],
+  "person-t-e-lawrence": [
+    "Diplomat",
+    "British archaeologist, army officer and diplomat. Known for “Seven Pillars of Wisdom”.",
+    "https://www.wikidata.org/wiki/Q170596"
+  ],
+  "person-t-s-eliot-q37767": [
+    "Poet",
+    "US-British poet. Known for “The Waste Land” and “Four Quartets”.",
+    "https://www.wikidata.org/wiki/Q37767"
+  ],
+  "person-tabare-vazquez-q9099": [
+    "President",
+    "President of Uruguay from 2005 to 2010 and from 2015 to 2020. Held office as President pro tempore of the Union of South American Nations.",
+    "https://www.wikidata.org/wiki/Q9099"
+  ],
+  "person-tadeusz-bor-komorowski": [
+    "Military officer",
+    "Polish military leader. Took part in the 1924 Summer Olympics.",
+    "https://www.wikidata.org/wiki/Q170356"
+  ],
+  "person-tahmasp-i-q298410": [
+    "Sovereign",
+    "Safavid Shah of Iran from 1524 to 1576.",
+    "https://www.wikidata.org/wiki/Q298410"
+  ],
+  "person-talaat-pasha": [
+    "Politician",
+    "Turkish Ottoman politician. Held office as grand vizier of the Ottoman Empire.",
+    "https://www.wikidata.org/wiki/Q315888"
+  ],
+  "person-tariq-ibn-ziyad-q230497": [
+    "General",
+    "8th-century Muslim general.",
+    "https://www.wikidata.org/wiki/Q230497"
+  ],
+  "person-taufa-ahau-tupou-iv-of-tonga-q273739": [
+    "King",
+    "King of Tonga. Studied at University of Sydney.",
+    "https://www.wikidata.org/wiki/Q273739"
+  ],
+  "person-te-weherua-q21033251": [
+    "Māori traveller",
+    "In 1777, he sailed from Queen Charlotte Sound aboard James Cook’s Resolution to accompany Omai to Huahine.",
+    "https://teara.govt.nz/en/maori-overseas/page-1"
+  ],
+  "person-terence-q172048": [
+    "Playwright",
+    "Roman comic playwright (2nd cent. BC). Known for “Adelphoe” and “Andria”.",
+    "https://www.wikidata.org/wiki/Q172048"
+  ],
+  "person-tevfik-pasa-q374306": [
+    "Governor",
+    "Khedive of Egypt and Sudan from 1879 to 1892. Held office as Prime Minister of Egypt.",
+    "https://www.wikidata.org/wiki/Q374306"
+  ],
+  "person-tewodros-ii-q262589": [
+    "Emperor",
+    "Emperor of Ethiopia. Honours include Order of Albert the Bear.",
+    "https://www.wikidata.org/wiki/Q262589"
+  ],
+  "person-thales-q36303": [
+    "Philosopher",
+    "Ancient Greek philosopher and mathematician. Associated with Pre-Socratic philosophy.",
+    "https://www.wikidata.org/wiki/Q36303"
+  ],
+  "person-theobald-von-bethmann-hollweg": [
+    "Politician",
+    "German politician. Held office as member of the Reichstag of the German Empire.",
+    "https://www.wikidata.org/wiki/Q77113"
+  ],
+  "person-thomas-aquinas-q9438": [
+    "Philosopher",
+    "Italian Dominican friar, philosopher, Catholic priest, and Doctor of the Church. Known for “Summa Theologica” and “Summa contra Gentiles”.",
+    "https://www.wikidata.org/wiki/Q9438"
+  ],
+  "person-thomas-hobbes-q37621": [
+    "Philosopher",
+    "English philosopher. Known for “Leviathan” and “De Cive”.",
+    "https://www.wikidata.org/wiki/Q37621"
+  ],
+  "person-thomas-mann-q37030": [
+    "Novelist",
+    "German novelist and Nobel Prize laureate. Known for “Buddenbrooks” and “The Magic Mountain”.",
+    "https://www.wikidata.org/wiki/Q37030"
+  ],
+  "person-thomas-more-q42544": [
+    "Philosopher",
+    "English statesman, lawyer and philosopher. Known for “Utopia” and “Responsio ad Lutherum”.",
+    "https://www.wikidata.org/wiki/Q42544"
+  ],
+  "person-thomas-paine-q126462": [
+    "Philosopher",
+    "American Founding Father, philosopher, and political activist. Known for “Common Sense” and “The Age of Reason”.",
+    "https://www.wikidata.org/wiki/Q126462"
+  ],
+  "person-thomas-sankara-q202155": [
+    "President",
+    "President of Burkina Faso from 1983 to 1987. Known for “Une Seule Nuit”.",
+    "https://www.wikidata.org/wiki/Q202155"
+  ],
+  "person-thomas-the-apostle-q43669": [
+    "Missionary",
+    "One of the Twelve Apostles in the New Testament.",
+    "https://www.wikidata.org/wiki/Q43669"
+  ],
+  "person-thubten-gyatso-q25238": [
+    "Politician",
+    "13th Dalai Lama of Tibet.",
+    "https://www.wikidata.org/wiki/Q25238"
+  ],
+  "person-thucydides-q41683": [
+    "Historian",
+    "5th-century BC Athenian historian and general. Known for “History of the Peloponnesian War”.",
+    "https://www.wikidata.org/wiki/Q41683"
+  ],
+  "person-tiberius-q1407": [
+    "Emperor",
+    "Second Roman Emperor from 14 to 37 AD. Awards include the Olympic victor, tethrippon (4-horse chariot).",
+    "https://www.wikidata.org/wiki/Q1407"
+  ],
+  "person-timur-q8462": [
+    "Warrior",
+    "This Central Asian conqueror made Samarkand his capital and defeated the Ottoman sultan at Ankara in 1402.",
+    "https://www.wikidata.org/wiki/Q8462"
+  ],
+  "person-tipu-sultan-q10088": [
+    "Ruler",
+    "Ruler of the Kingdom of Mysore from 1782 to 1799.",
+    "https://www.wikidata.org/wiki/Q10088"
+  ],
+  "person-tiradentes-q527112": [
+    "Dentist",
+    "This Brazilian independence activist worked as a dentist and was executed for his role in a conspiracy against Portuguese rule.",
+    "https://www.wikidata.org/wiki/Q527112"
+  ],
+  "person-titu-cusi-yupanqui-q381752": [
+    "Emperor",
+    "3rd Emperor Inca of the Kingdom of Vilcabamba and author. Known for “Instrucción al licenciado don Lope García de Castro (1570)”.",
+    "https://www.wikidata.org/wiki/Q381752"
+  ],
+  "person-tizoc-q336816": [
+    "Sovereign",
+    "7th tlatoani of Tenochtitlan and ruler of the Aztec Triple Alliance. Held office as Tlatoani of Tenochtitlán.",
+    "https://www.wikidata.org/wiki/Q336816"
+  ],
+  "person-tokugawa-ieyasu-q171977": [
+    "Samurai",
+    "Victory at Sekigahara in 1600 helped him establish a shogunate based in Edo.",
+    "https://www.wikidata.org/wiki/Q171977"
+  ],
+  "person-tomas-garrigue-masaryk": [
+    "Politician",
+    "Czechoslovak politician, statesman, sociologist and philosopher; first Czechoslovak president. Known for “The Spirit of Russia” and “The New Europe (The Slav Standpoint)”.",
+    "https://www.wikidata.org/wiki/Q78492"
+  ],
+  "person-tomoyuki-yamashita": [
+    "General",
+    "Japanese general and war criminal. Held office as Governor-General of the Philippines.",
+    "https://www.wikidata.org/wiki/Q254004"
+  ],
+  "person-toni-morrison-q72334": [
+    "Novelist",
+    "African American novelist, essayist, and academic. Known for “The Bluest Eye” and “Sula”.",
+    "https://www.wikidata.org/wiki/Q72334"
+  ],
+  "person-toshiro-mifune-q37001": [
+    "Actor",
+    "Japanese actor. Known for “Snow Trail” and “Drunken Angel”.",
+    "https://www.wikidata.org/wiki/Q37001"
+  ],
+  "person-toussaint-louverture-q205783": [
+    "Governor",
+    "Born into slavery, he became a leading general of the revolution in the French colony of Saint-Domingue.",
+    "https://www.wikidata.org/wiki/Q205783"
+  ],
+  "person-toyotomi-hideyoshi-q187550": [
+    "Military commander",
+    "Japanese samurai and daimyo. Held office as Daijō-daijin.",
+    "https://www.wikidata.org/wiki/Q187550"
+  ],
+  "person-trajan-q1425": [
+    "Emperor",
+    "13th Roman Emperor. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q1425"
+  ],
+  "person-truganini-q242064": [
+    "Guide",
+    "Last full-blooded Palawa person.",
+    "https://www.wikidata.org/wiki/Q242064"
+  ],
+  "person-tulsidas-q312976": [
+    "Poet",
+    "Hindu saint and poet (1532–1623), author of the Ramcharitmanas and Hanuman Chalisa. Known for “Ramcharitmanas” and “Hanuman Chalisha”.",
+    "https://www.wikidata.org/wiki/Q312976"
+  ],
+  "person-tupac-amaru-ii-q315937": [
+    "Revolutionary",
+    "Leader of a large Andean uprising against the Spanish in Peru. Studied at Saint Francis Borgia School.",
+    "https://www.wikidata.org/wiki/Q315937"
+  ],
+  "person-tupac-amaru-q296269": [
+    "Emperor",
+    "4th and last Inca Emperor of the Kingdom of Vilcabamba.",
+    "https://www.wikidata.org/wiki/Q296269"
+  ],
+  "person-tupac-huallpa-q381846": [
+    "Emperor",
+    "16th Inca Emperor under the crown of Spain. Held office as Sapa Inca.",
+    "https://www.wikidata.org/wiki/Q381846"
+  ],
+  "person-tupac-inca-yupanqui-q311415": [
+    "Emperor",
+    "12th Inca Emperor.",
+    "https://www.wikidata.org/wiki/Q311415"
+  ],
+  "person-tupac-katari-q468810": [
+    "Indigenous leader",
+    "Indigenous Aymara leader of a major insurrection in colonial-era Upper Peru.",
+    "https://www.wikidata.org/wiki/Q468810"
+  ],
+  "person-uaxaclajuun-ub-aah-k-awiil-q6644671": [
+    "Historical figure",
+    "Ajaw of Copán. Held office as Ajaw of Copan.",
+    "https://www.wikidata.org/wiki/Q6644671"
+  ],
+  "person-ugo-cavallero": [
+    "General",
+    "He served as chief of the Italian Supreme General Staff from 1940 to 1943.",
+    "https://www.wikidata.org/wiki/Q472089"
+  ],
+  "person-ulysses-s-grant": [
+    "President",
+    "President of the United States from 1869 to 1877. Held office as Commanding General of the United States Army.",
+    "https://www.wikidata.org/wiki/Q34836"
+  ],
+  "person-umar-ibn-al-khattab-q8467": [
+    "Caliph",
+    "Second Rashidun Caliph from 634 to 644.",
+    "https://www.wikidata.org/wiki/Q8467"
+  ],
+  "person-umm-kulthum-q1110560": [
+    "Singer",
+    "Egyptian singer and actress. Honours include Order of the Nile.",
+    "https://www.wikidata.org/wiki/Q1110560"
+  ],
+  "person-urban-ii-q30578": [
+    "Catholic priest",
+    "11th century pope and initiator of the Crusades. Known for “Cunctis Sanctorum”.",
+    "https://www.wikidata.org/wiki/Q30578"
+  ],
+  "person-utagawa-hiroshige-q200798": [
+    "Artist",
+    "Japanese ukiyo-e artist. Known for “One Hundred Famous Views of Edo” and “Thirty-six Views of Mount Fuji”.",
+    "https://www.wikidata.org/wiki/Q200798"
+  ],
+  "person-uthman-dan-fodio-q380452": [
+    "Philosopher",
+    "Founder of the Sokoto Caliphate. Held office as Sultan of Sokoto.",
+    "https://www.wikidata.org/wiki/Q380452"
+  ],
+  "person-uthman-ibn-affan-q37731": [
+    "Caliph",
+    "Caliph of the Rashidun Caliphate from 644 to 656.",
+    "https://www.wikidata.org/wiki/Q37731"
+  ],
+  "person-vasco-da-gama": [
+    "Explorer",
+    "Portuguese explorer (c. 1460s – 1524). Held office as Viceroy of the Portuguese Provinces of India.",
+    "https://www.wikidata.org/wiki/Q7328"
+  ],
+  "person-vasily-chuikov": [
+    "Military officer",
+    "Soviet marshal. Held office as deputy of the Supreme Soviet of the Soviet Union.",
+    "https://www.wikidata.org/wiki/Q157594"
+  ],
+  "person-vera-brittain": [
+    "Writer",
+    "English writer. Known for “Testament of Youth”.",
+    "https://www.wikidata.org/wiki/Q450802"
+  ],
+  "person-vere-gordon-childe-q154655": [
+    "Classical philologist",
+    "British prehistorian archaeologist. Held office as director.",
+    "https://www.wikidata.org/wiki/Q154655"
+  ],
+  "person-vespasian-q1419": [
+    "Emperor",
+    "Ninth Roman Emperor and founder of the Flavian dynasty. Held office as ancient Roman senator.",
+    "https://www.wikidata.org/wiki/Q1419"
+  ],
+  "person-victor-emmanuel-iii": [
+    "King",
+    "King of Italy from 1900 to 1946. Held office as Emperor of Ethiopia.",
+    "https://www.wikidata.org/wiki/Q150642"
+  ],
+  "person-victor-jara-q125133": [
+    "Poet",
+    "Chilean teacher, theatre director, poet, singer-songwriter, and political activist. Studied at University of Chile.",
+    "https://www.wikidata.org/wiki/Q125133"
+  ],
+  "person-vidkun-quisling": [
+    "Politician",
+    "Norwegian politician and Nazi collaborator. Known for “Russia and Ourselves”.",
+    "https://www.wikidata.org/wiki/Q151364"
+  ],
+  "person-violette-szabo": [
+    "Spy",
+    "French-British SOE spy. Worked at Special Operations Executive.",
+    "https://www.wikidata.org/wiki/Q255016"
+  ],
+  "person-virginia-hall": [
+    "Spy",
+    "American spy with the British Special Operations Executive. Studied at Barnard College.",
+    "https://www.wikidata.org/wiki/Q2198070"
+  ],
+  "person-virginia-woolf-q40909": [
+    "Writer",
+    "English modernist writer. Known for “To the Lighthouse” and “Mrs Dalloway”.",
+    "https://www.wikidata.org/wiki/Q40909"
+  ],
+  "person-vittorio-emanuele-orlando": [
+    "Diplomat",
+    "Italian diplomat. Held office as Prime Minister of the Kingdom of Italy.",
+    "https://www.wikidata.org/wiki/Q297793"
+  ],
+  "person-vivien-leigh-q129429": [
+    "Film actor",
+    "British actress. Awards include the Academy Award for Best Actress.",
+    "https://www.wikidata.org/wiki/Q129429"
+  ],
+  "person-vlad-the-impaler-q43715": [
+    "Ruler",
+    "15th-century ruler of Wallachia. Held office as lord of Wallachia.",
+    "https://www.wikidata.org/wiki/Q43715"
+  ],
+  "person-vladimir-mayakovsky-q132964": [
+    "Poet",
+    "Russian and Soviet poet. Associated with Russian Futurism.",
+    "https://www.wikidata.org/wiki/Q132964"
+  ],
+  "person-voltaire-q9068": [
+    "Writer",
+    "French writer, historian and philosopher. Known for “Candide” and “Zadig or Destiny”.",
+    "https://www.wikidata.org/wiki/Q9068"
+  ],
+  "person-walt-whitman-q81438": [
+    "Poet",
+    "American poet, essayist and journalist. Known for “Leaves of Grass” and “O Captain! My Captain!”.",
+    "https://www.wikidata.org/wiki/Q81438"
+  ],
+  "person-walter-tull": [
+    "Footballer",
+    "He played professional football for Tottenham Hotspur and Northampton Town before serving as a British Army officer.",
+    "https://www.wikidata.org/wiki/Q7966315"
+  ],
+  "person-walther-model": [
+    "Generalfeldmarschall",
+    "German field marshal. Honours include Military Merit Cross III. Class.",
+    "https://www.wikidata.org/wiki/Q70536"
+  ],
+  "person-wangari-muta-maathai-q46795": [
+    "Politician",
+    "Kenyan environmentalist and politician who won the Nobel Peace Prize in 2004. Known for “Unbowed” and “The Challenge for Africa”.",
+    "https://www.wikidata.org/wiki/Q46795"
+  ],
+  "person-warren-g-harding": [
+    "President",
+    "President of the United States from 1921 to 1923. Held office as Lieutenant Governor of Ohio.",
+    "https://www.wikidata.org/wiki/Q35286"
+  ],
+  "person-washington-irving-q181667": [
+    "Writer",
+    "American writer, historian and diplomat. Known for “The Legend of Sleepy Hollow” and “Rip Van Winkle”.",
+    "https://www.wikidata.org/wiki/Q181667"
+  ],
+  "person-wilfred-owen": [
+    "Poet",
+    "English Skateboarder 1893-1918). Studied at University of Reading.",
+    "https://www.wikidata.org/wiki/Q212719"
+  ],
+  "person-wilhelm-ii": [
+    "King",
+    "As King of Prussia last German Emperor from 1888 to 1918. Held office as King in Prussia.",
+    "https://www.wikidata.org/wiki/Q2677"
+  ],
+  "person-wilhelm-keitel": [
+    "Military officer",
+    "German field marshal. Honours include Knight's Cross of the Iron Cross.",
+    "https://www.wikidata.org/wiki/Q76361"
+  ],
+  "person-wilhelm-rontgen-q35149": [
+    "Physicist",
+    "German physicist. Known for “X-ray”.",
+    "https://www.wikidata.org/wiki/Q35149"
+  ],
+  "person-wilhelmina-netherlands": [
+    "Queen",
+    "Queen of the Netherlands from 1890 to 1948. Honours include Order of the White Eagle (Second Polish Republic).",
+    "https://www.wikidata.org/wiki/Q150747"
+  ],
+  "person-willem-einthoven-q189488": [
+    "Inventor",
+    "Dutch physiologist. Awards include the Nobel Prize in Physiology or Medicine.",
+    "https://www.wikidata.org/wiki/Q189488"
+  ],
+  "person-william-blake-q41513": [
+    "Poet",
+    "English poet and artist. Known for “The Marriage of Heaven and Hell” and “Jerusalem”.",
+    "https://www.wikidata.org/wiki/Q41513"
+  ],
+  "person-william-faulkner-q38392": [
+    "Writer",
+    "American writer. Known for “The Sound and the Fury” and “As I Lay Dying”.",
+    "https://www.wikidata.org/wiki/Q38392"
+  ],
+  "person-william-halsey-jr": [
+    "Naval officer",
+    "American Navy admiral. Studied at Naval War College.",
+    "https://www.wikidata.org/wiki/Q439984"
+  ],
+  "person-william-henry-harrison": [
+    "President",
+    "President of the United States in 1841. Held office as non-voting member of the U.S. House of Representatives.",
+    "https://www.wikidata.org/wiki/Q11869"
+  ],
+  "person-william-howard-taft": [
+    "President",
+    "27th President of the United States from 1909 to 1913. Held office as Chief Justice of the United States.",
+    "https://www.wikidata.org/wiki/Q35648"
+  ],
+  "person-william-james-q125249": [
+    "Philosopher",
+    "American philosopher, psychologist, and pragmatist. Known for “The Principles of Psychology” and “The Varieties of Religious Experience”.",
+    "https://www.wikidata.org/wiki/Q125249"
+  ],
+  "person-william-lawrence-bragg-q131729": [
+    "Physicist",
+    "Australian-born British physicist and X-ray crystallographer. Known for “X-ray diffraction”.",
+    "https://www.wikidata.org/wiki/Q131729"
+  ],
+  "person-william-makepeace-thackeray-q167768": [
+    "Novelist",
+    "British novelist. Known for “Vanity Fair” and “The Luck of Barry Lyndon”.",
+    "https://www.wikidata.org/wiki/Q167768"
+  ],
+  "person-william-mckinley": [
+    "President",
+    "President of the United States from 1897 to 1901. Held office as United States representative.",
+    "https://www.wikidata.org/wiki/Q35041"
+  ],
+  "person-william-mcmahon-q356261": [
+    "Politician",
+    "Australian politician, 20th Prime Minister of Australia. Held office as member of the Australian House of Representatives.",
+    "https://www.wikidata.org/wiki/Q356261"
+  ],
+  "person-william-of-ockham-q43936": [
+    "Theologian",
+    "English Franciscan friar and theologian. Known for “Sum of Logic” and “De connexione virtutum”.",
+    "https://www.wikidata.org/wiki/Q43936"
+  ],
+  "person-william-robertson": [
+    "Autobiographer",
+    "British Army officer. Held office as Chief of the General Staff (United Kingdom).",
+    "https://www.wikidata.org/wiki/Q438200"
+  ],
+  "person-william-slim": [
+    "General",
+    "Former Governor-General of Australia. Held office as member of the House of Lords.",
+    "https://www.wikidata.org/wiki/Q335033"
+  ],
+  "person-william-the-conqueror": [
+    "King",
+    "King of England from 1066 to 1087, Duke of Normandy from 1035 to 1087. Held office as Monarch of England.",
+    "https://www.wikidata.org/wiki/Q37594"
+  ],
+  "person-william-wallace": [
+    "Military leader",
+    "He helped lead the Scots to victory at Stirling Bridge in 1297 during the struggle against English rule.",
+    "https://www.wikidata.org/wiki/Q82457"
+  ],
+  "person-witold-pilecki": [
+    "Soldier",
+    "Polish underground resistance soldier, World War II concentration camp resistance leader. Took part in Polish resistance movement in World War II.",
+    "https://www.wikidata.org/wiki/Q315691"
+  ],
+  "person-wladyslaw-anders": [
+    "General",
+    "Polish general, politician and national hero. Took part in the Battle of Mława.",
+    "https://www.wikidata.org/wiki/Q165544"
+  ],
+  "person-wladyslaw-sikorski": [
+    "Head of government",
+    "Polish military and political leader. Held office as Prime Minister of Poland.",
+    "https://www.wikidata.org/wiki/Q153132"
+  ],
+  "person-woodrow-wilson": [
+    "President",
+    "28th President of the United States. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q34296"
+  ],
+  "person-wu-cheng-en-q228889": [
+    "Writer",
+    "Chinese writer. Known for “Journey to the West”.",
+    "https://www.wikidata.org/wiki/Q228889"
+  ],
+  "person-xenophanes-q131671": [
+    "Philosopher",
+    "Greek Pre-Socratic philosopher (c.570–c.478 BC). Associated with Pre-Socratic philosophy.",
+    "https://www.wikidata.org/wiki/Q131671"
+  ],
+  "person-xenophon-q129772": [
+    "Philosopher",
+    "Greek philosopher, historian, and soldier (c.430–355/354 BC). Known for “Hiero” and “Cyropaedia”.",
+    "https://www.wikidata.org/wiki/Q129772"
+  ],
+  "person-xerxes-i-q129165": [
+    "Emperor",
+    "Fifth Achaemenid emperor. Held office as King of Kings.",
+    "https://www.wikidata.org/wiki/Q129165"
+  ],
+  "person-yaa-asantewaa-q467803": [
+    "Queen",
+    "Ashanti Queen Mother and military leader. Held office as queen mother in Africa.",
+    "https://www.wikidata.org/wiki/Q467803"
+  ],
+  "person-yagan-q558986": [
+    "Warrior",
+    "Australian Noongar warrior.",
+    "https://www.wikidata.org/wiki/Q558986"
+  ],
+  "person-yasunari-kawabata-q43736": [
+    "Novelist",
+    "Japanese novelist. Known for “The Dancing Girl of Izu” and “Snow Country”.",
+    "https://www.wikidata.org/wiki/Q43736"
+  ],
+  "person-yazid-of-morocco-q177160": [
+    "Sultan",
+    "This Moroccan sultan succeeded his father in 1790 and died after fighting for control of Marrakesh.",
+    "https://www.wikidata.org/wiki/Q177160"
+  ],
+  "person-yi-sun-sin-q50184": [
+    "Naval officer",
+    "This Korean admiral defeated a much larger Japanese fleet at the Battle of Myeongnyang in 1597.",
+    "https://www.wikidata.org/wiki/Q50184"
+  ],
+  "person-yizhak-rabin-q34060": [
+    "Politician",
+    "Israeli politician, statesman and general. Awards include the Nobel Peace Prize.",
+    "https://www.wikidata.org/wiki/Q34060"
+  ],
+  "person-yohannes-iv-q315659": [
+    "Emperor",
+    "Emperor of Ethiopia from 1871 to 1889. Honours include Order of Solomon.",
+    "https://www.wikidata.org/wiki/Q315659"
+  ],
+  "person-yuan-shikai-q210329": [
+    "Military leader",
+    "Chinese military and government official. Held office as Prime Minister of the Imperial Cabinet.",
+    "https://www.wikidata.org/wiki/Q210329"
+  ],
+  "person-yukio-mishima-q134456": [
+    "Author",
+    "Japanese author. Known for “The Temple of the Golden Pavilion” and “Confessions of a Mask”.",
+    "https://www.wikidata.org/wiki/Q134456"
+  ],
+  "person-yusef-of-morocco-q276937": [
+    "Sultan",
+    "Sultan of Morocco. Honours include Grand Cross of the Order of the Crown.",
+    "https://www.wikidata.org/wiki/Q276937"
+  ],
+  "person-yves-saint-laurent-q171556": [
+    "Grand couturier",
+    "French fashion designer. Known for “Le Smoking”.",
+    "https://www.wikidata.org/wiki/Q171556"
+  ],
+  "person-zachary-taylor": [
+    "President",
+    "President of the United States from 1849 to 1850. Held office as President-elect of the United States.",
+    "https://www.wikidata.org/wiki/Q11896"
+  ],
+  "person-zewditu-i-of-ethiopia-q148524": [
+    "Emperor",
+    "Empress of Ethiopia.",
+    "https://www.wikidata.org/wiki/Q148524"
+  ],
+  "person-zheng-he-q7333": [
+    "Explorer",
+    "Chinese mariner, explorer, and diplomat. Known for “Treasure Voyages”.",
+    "https://www.wikidata.org/wiki/Q7333"
+  ],
+  "person-zhou-enlai-q17410": [
+    "Minister",
+    "1st Premier of the People's Republic of China. Held office as Vice Chairman of the Chinese Communist Party.",
+    "https://www.wikidata.org/wiki/Q17410"
+  ],
+  "person-zhu-xi-q9397": [
+    "Historian",
+    "Chinese historian, neo-Confucian philosopher, poet, and politician during the Song dynasty. His commentaries on the Four Books influenced the imperial examination system.",
+    "https://www.wikidata.org/wiki/Q9397"
+  ],
+  "person-zine-el-abidine-ben-ali-q204487": [
+    "Politician",
+    "Tunisian politician. Held office as President of Tunisia.",
+    "https://www.wikidata.org/wiki/Q204487"
+  ],
+  "person-zivojin-misic": [
+    "Military officer",
+    "Serbian Field Marshal. Held office as Chief of the Serbian General Staff.",
+    "https://www.wikidata.org/wiki/Q1138038"
   ]
 };

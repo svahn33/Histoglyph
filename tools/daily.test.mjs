@@ -21,7 +21,7 @@ assert.equal(today(new Date("2026-06-30T22:00Z")),"2026-07-01");
 assert.equal(today(new Date("2026-12-31T22:59Z")),"2026-12-31");
 assert.equal(streak({"2026-12-31":Array(5),"2027-01-01":Array(5)},"2027-01-01"),2);
 const portraits = people.filter(p => p.portrait);
-assert.equal(portraits.length,181);
+assert.ok(portraits.length>=1114);
 for (const p of portraits) {
   assert.ok(p.credit && p.license);
   assert.ok((await import('node:fs')).existsSync(new URL('../assets/portraits/'+p.portrait,import.meta.url)));
@@ -29,7 +29,12 @@ for (const p of portraits) {
 assert.ok(matches(people.find(p=>p.name==='Leonardo da Vinci'),'da Vinci'));
 import {stats,total,points} from "../js/daily.js";
 import facts from "../data/facts.js";
-for(const p of people.filter(p=>p.difficulty<=2)) assert.ok(facts[p.id]?.[1]);
+assert.equal(new Set(Object.values(facts).map(f=>f[1])).size, people.length);
+for(const p of people) {
+  const [role,bio,url]=facts[p.id];
+  assert.ok(role && bio && !bio.toLowerCase().includes(p.name.toLowerCase()),p.name);
+  for(const link of [url,p.source,p.licenseUrl].filter(Boolean)) assert.equal(new URL(link).protocol,"https:");
+}
 const perfect=Array(5).fill({correct:true,hints:0});
 assert.equal(total(perfect),500);
 assert.equal(points({correct:true,hint:true}),75);

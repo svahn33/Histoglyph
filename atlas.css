@@ -1,0 +1,145 @@
+:root {
+  --ink:#142f33; --jade:#155a53; --brass:#a66525; --paper:#f5f2e9;
+  --hair:#dcd8c9; --text:var(--ink); --muted:#526563;
+  --serif:Georgia,"Times New Roman",serif;
+}
+body.untimed-game,body:has(.mast) {
+  color:var(--ink);background:radial-gradient(ellipse at 50% 35%,#fffdf6,transparent 70%),var(--paper);
+  font-family: "Avenir Next",Arial,sans-serif;min-height:100vh;
+}
+.mast {background:#123a3c;color:#fff9eb;border-bottom:3px solid #c29352}
+.mast nav,.game-shell,.site-footer {width:min(1320px,93%);margin-inline:auto}
+.mast nav,.mast nav div,.wordmark,.mast button,.atlas-heading,.daily-bar,.years,.years div,.atlas-heading .points {display:flex;align-items:center}
+.mast nav {height:72px;justify-content:space-between}
+.wordmark {font:700 26px var(--serif);text-decoration:none;color:inherit;letter-spacing:-.7px;gap:12px}
+.wordmark span {color:#ebc88e;border:1px solid #d5aa6f;box-shadow:inset 0 0 0 3px #123a3c,inset 0 0 0 4px #d5aa6f;padding:4px 8px;line-height:1.12}
+.mast nav div {gap:14px}
+.mast button {cursor:pointer;background:transparent;color:inherit;gap:10px;font-size:14px;font-weight:600;min-height:38px;border-radius:30px;border:1px solid #ffffff50;padding:0 16px}
+.mast button:hover {background:#ffffff18}
+.mast #rules-button {width:38px;justify-content:center;padding:0;font:700 20px var(--serif)}
+.game-shell {max-width:1320px;display:block;margin-block:0}
+.atlas-heading {justify-content:space-between;margin:clamp(22px,4vh,50px) 0 25px;gap:16px}
+.atlas-heading h1,.answer-card h2,#rules h2,#archive h2 {font:500 clamp(38px,4.4vw,68px)/1.07 var(--serif);letter-spacing:-.052em;color:var(--ink);margin:7px 0 0}
+.atlas-heading em {color:var(--brass);font-weight:400}
+#collection-breadcrumb,.turn,.points small,.years span {color:var(--brass);font-weight:750;font-size:11px;text-transform:uppercase;letter-spacing:.16em}
+.daily-bar {background:none;margin:0;padding:0;color:var(--ink);gap:24px}
+.atlas-heading .points {align-items:flex-start;flex-direction:column;gap:4px;border-left:1px solid #cac6b6;padding-left:22px}
+.points small {color:var(--muted);font-size:10px}
+#difficulty-setting-summary {font:600 22px var(--serif)}
+#tiles {gap:8px}
+#tiles i {width:34px;height:34px;border:1px solid #ccc9ba;border-radius:50%;font:600 14px var(--serif);color:#67716a}
+#tiles .active {background:var(--jade);border-color:var(--jade);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--jade)}
+#tiles :is(.active,.win,.miss,.helped){color:white}
+.play-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,29vw,396px);gap:22px;align-items:start}
+.game-shell :is(.map-card,.answer-card) {margin:0;border:1px solid var(--hair);box-shadow:0 7px 24px #253c3010,0 1px 3px #253c3008;border-radius:18px;background:#fffef9;overflow:hidden;min-width:0}
+.game-shell .map-card {padding:0}
+.map-stage-wrapper {position:relative;background:#9bc9c9}
+.offline-map-scene::after {content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#426b6815 1px,transparent 1px),linear-gradient(90deg,#426b6815 1px,transparent 1px);background-size:6.25% 12.5%}
+.compass {position:absolute;width:clamp(46px,5vw,76px);top:15px;left:15px;color:#254c49;opacity:.76;z-index:5;pointer-events:none}
+.map-stage-wrapper .offline-map-controls {right:16px;bottom:16px;gap:1px;border-radius:10px;overflow:hidden;background:#d3d8ce;border:1px solid #123a3c25;box-shadow:0 3px 12px #163c3620}
+.map-stage-wrapper .offline-map-controls button {width:38px;height:38px;min-height:0;background:#fffdf6;color:#153e3d;border:0;border-radius:0;font-size:21px}
+.map-stage-wrapper .offline-map-controls button:hover {background:#f1ddba}
+.map-footer {padding:18px 20px;align-items:center}
+.map-legend {order:-1;gap:18px;font-size:.81rem}
+#data-warning {font-size:11px}
+.game-shell .answer-card {padding:clamp(20px,2.1vw,32px);border-top:4px solid var(--jade)}
+.answer-card h2 {font-size:clamp(29px,2.65vw,40px);margin:9px 0}
+#collection-description {color:#516560;font-size:14px;line-height:1.5}
+.years {gap:15px;padding:17px 0;margin:16px 0 20px;border-block:1px solid var(--hair)}
+.years div {align-items:start;gap:5px;flex-direction:column}
+.years div:last-child {align-items:end}
+.years strong {font:600 24px var(--serif);letter-spacing:-.04em}
+.years span {display:flex;align-items:center;gap:6px;color:#44615c;font-size:10px}
+.years span:before {content:"";width:8px;height:8px;border-radius:50%;background:#259657}
+.years div:last-child span:before {background:#d9483e}
+.years i {flex:1;height:1px;background:var(--hair)}
+#guess-form {display:flex;flex-direction:column}
+#guess-form label {font-size:14px;font-weight:650;margin-bottom:8px}
+#guess-form .input-row {display:grid;grid-template-columns:1fr;gap:12px}
+#guess-input {background:#fff;border:1px solid #bcbfb4;border-radius:9px;font-size:16px;width:100%;height:48px;padding:0 14px}
+#guess-input:focus {border-color:var(--jade);box-shadow:0 0 0 3px #155a531a;outline:none}
+#guess-form .guess-help {order:4;margin:12px 0 0;color:#586965;font-size:12px;text-align:center}
+.game-shell .answer-card button,.game-summary-actions button {border-radius:9px;font-size:14px;min-height:44px;font-weight:650;padding:10px;box-shadow:none}
+#guess-button,#next-button,#play-again-button {background:var(--jade);color:white;min-height:48px}
+#guess-button:hover,#next-button:hover,#play-again-button:hover {background:#0e443f}
+.answer-card .action-row {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0 0}
+#hint-button,#reveal-button,.game-summary-actions [data-archive] {background:#f5f1e7;color:#294a44;border:1px solid #dedacc;font-size:13px}
+#hint-button:hover,#reveal-button:hover {background:#ede4cf}
+#feedback:empty {display:none}
+#hint-panel {background:#f8efd9;border:1px solid #dfcfaa;padding:12px;font-size:14px}
+#hint-text {font-weight:500;overflow-wrap:anywhere}
+.answer-card #round-result,.answer-card #round-result.round-result--has-portrait {display:flex;flex-direction:column;align-items:stretch;gap:9px;overflow:visible;text-align:left}
+.answer-card #round-result[hidden] {display:none}
+#round-result #result-portrait {align-self:center;width:100%}
+#round-result #result-portrait-image {width:100%;height:clamp(140px,22vh,230px);object-fit:contain;background:#f3eee1;box-shadow:none}
+#round-result #result-status {align-self:flex-start}
+#round-result #result-person-name {font:600 30px/1.05 var(--serif);letter-spacing:-.035em;text-align:left}
+#round-result :is(p,small) {text-align:left;overflow-wrap:anywhere}
+#round-result #bio {font:400 16px/1.45 var(--serif)}
+#result-instruction {display:none}
+#read-more,#result-portrait-credit-row a {font-size:12px;color:var(--jade)}
+#result-portrait-credit-row {font-size:11px;line-height:1.4;justify-content:flex-start}
+#result-portrait-credit-row a {font-size:inherit}
+#archive,#rules,.game-summary-card {background:#fffdf6;border:1px solid var(--hair);border-radius:18px;color:var(--ink)}
+#archive h2,#rules h2 {font-size:32px;margin:0 0 16px}
+#rules {width:min(440px,93vw);padding:28px;line-height:1.55}
+#rules button {float:right;border:0;background:none;font-size:25px;cursor:pointer}
+#rules::backdrop,#archive::backdrop {background:#0b302fb0;backdrop-filter:blur(4px)}
+#calendar a,#metrics div {background:#f1eee3}
+#calendar .done {background:#c9e6d9}
+.site-footer {margin:32px auto 0;border-top:1px solid var(--hair);padding:20px 0;color:#536460;background:none}
+.site-footer a,.site-footer p,.site-footer .brand {color:#536460}
+@media(max-width:1000px){
+  .play-layout {grid-template-columns:1fr;gap:14px}
+  .game-shell,.mast nav,.site-footer {width:min(94%,800px)}
+  .mast nav {height:60px}
+  .answer-card h2 {font-size:29px}
+  #guess-form .input-row {grid-template-columns:1fr 155px}
+  .game-shell .answer-card {padding:20px}
+  .years {margin:10px 0;padding:10px 0}
+  .answer-card #round-result.round-result--has-portrait {display:grid;grid-template-columns:110px 1fr}
+  #round-result #result-portrait {grid-row:1/span 3;align-self:start}
+  #round-result #result-portrait-image {height:138px}
+  #round-result :is(#bio,#read-more,#result-portrait-credit-row) {grid-column:1/-1}
+}
+@media(max-width:650px){
+  .wordmark {font-size:21px;gap:7px}
+  .wordmark span {font-size:19px;padding:4px 6px}
+  .mast nav div {gap:7px}
+  .mast button,.mast #rules-button {min-height:32px;font-size:12px;gap:6px;padding:0 11px}
+  .mast #rules-button {width:32px;font-size:17px}
+  .atlas-heading {display:block;margin:17px 0 12px}
+  .atlas-heading h1 {font-size:36px;margin:5px 0 13px}
+  .daily-bar {justify-content:space-between}
+  .atlas-heading .points {flex-direction:row;align-items:center;border:0;gap:8px;padding:0}
+  #tiles i {width:24px;height:24px;font-size:12px}
+  #difficulty-setting-summary {font-size:18px}
+  .compass {width:37px;top:6px;left:6px}
+  .map-stage-wrapper .offline-map-controls {right:6px;bottom:6px}
+  .map-stage-wrapper .offline-map-controls button {width:30px;height:31px;font-size:17px}
+  .map-footer {padding:10px;gap:0}
+  .map-legend {font-size:11px;gap:12px}
+  #data-warning {display:none}
+  .game-shell .answer-card {padding:16px}
+  #guess-form h2 {margin:5px 0 0;font-size:26px}
+  #collection-description,#guess-form label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #guess-form .input-row {grid-template-columns:minmax(0,1fr) auto;gap:7px}
+  #guess-button {font-size:13px;padding:8px 11px}
+  #guess-input {padding:0 10px}
+  #guess-form .guess-help {font-size:11px;margin:8px 0 0}
+  .years strong {font-size:21px}
+  .answer-card .action-row {margin-top:11px}
+  .site-footer {margin-top:20px}
+  .site-footer .brand {display:none}
+}
+@media(max-width:360px){.mast button svg{display:none}.mast button{padding:0 8px}.map-legend{gap:7px;font-size:10px}}
+#result-portrait-credit-row {overflow-wrap:anywhere;min-width:0}
+#result-portrait-credit-row a {min-width:0}
+#round-result #read-more {align-self:flex-start;text-underline-offset:3px}
+#round-result #result-portrait-credit-row {max-width:100%}
+#round-result #result-portrait-image {object-position:center}
+.offline-map-scene {will-change:auto}
+.map-stage-wrapper .offline-map-image {image-rendering:auto}
+#rules button:focus-visible,.mast button:focus-visible {outline:3px solid #e3b05f;outline-offset:3px}
+@media(min-width:1001px){.map-card {position:sticky;top:16px}}
+@media(max-width:650px){.answer-card #round-result.round-result--has-portrait {grid-template-columns:90px minmax(0,1fr)}#round-result #result-portrait-image{height:115px}#round-result #result-person-name{font-size:24px;overflow-wrap:anywhere}}

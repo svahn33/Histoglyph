@@ -10,7 +10,7 @@ Run `node --test tools/daily.test.mjs` with Node 24.
 Deploy the root with the existing static host. Preserve _redirects or configure
 equivalent redirects for old game URLs. Revalidate index.html, js/ and data/
 on deploy. For a minimal public deployment include only index.html, about.html,
-editorial.html, privacy.html, how-it-works.html, styles.css, assets/, js/game.js,
+editorial.html, privacy.html, how-it-works.html, styles.css, atlas.css, assets/, js/game.js,
 js/daily.js, js/archive.js, js/offline-world-map.js, data/facts.js, data/people.js, _redirects, robots.txt,
 ads.txt and sitemap.xml. Revert to 423d960 to restore the previous client.
 
@@ -59,6 +59,11 @@ Five correct answers without help earn 500 points. Each hint costs 25 points
 on that person. Older Boolean hint flags count as one hint. Practice uses
 histoglyph.practice.v1 and never changes daily streaks. The archive covers
 today and the prior 34 Stockholm dates. Accuracy groups use birth year.
-The 155 level 1–2 entries have original short facts in data/facts.js.
-87 additional JPEG images are Wikimedia Commons thumbnails marked public
-domain or CC0. Each has a source link and credit in data/people.js.
+All 1,202 people have a role and short biographical note in data/facts.js.
+The first 155 were written for levels 1 and 2. Additional notes use structured
+Wikidata statements (CC0), with source links on the answer cards. The Te
+Weherua account uses Te Ara. Historical depictions may be later interpretations.
+The 1,114 local illustrations include 94 Supabase images and Wikimedia Commons
+files with source, credit and licence information in data/people.js. Preserve
+these credits and links on redistribution. No live image API is used.
+Run node --test tools/daily.test.mjs after catalog changes.
