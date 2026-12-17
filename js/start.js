@@ -1,0 +1,46 @@
+import {levels, shift, today, total} from "./daily.js";
+
+const params = new URLSearchParams(location.search);
+const now = today();
+const date = Array.from({length:35}, (_,i)=>shift(now,-i)).includes(params.get("date"))
+  ? params.get("date") : now;
+
+function saved(key) {
+  try { return JSON.parse(localStorage.getItem(key)) || {}; }
+  catch { return {}; }
+}
+
+if (Object.hasOwn(levels,params.get("level"))) {
+  document.body.classList.remove("choosing");
+  await import("./game.js");
+} else {
+  const practice = date !== now;
+  const descriptions = {
+    easy: "Famous faces from history and popular culture.",
+    medium: "Familiar names for history enthusiasts.",
+    hard: "Lesser-known figures and specialist knowledge."
+  };
+  document.querySelector("#rules-button").onclick=()=>document.querySelector("#rules").showModal();
+  document.querySelector("#start-date").textContent=(practice?"Practice":"Daily challenge")+" · "+
+    new Date(date).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"});
+  for(const [index,mode] of Object.keys(levels).entries()){
+    const link=document.createElement("a");
+    link.href="?level="+mode+(practice?"&date="+date:"");
+    const rows=saved("histoglyph."+(practice?"practice":"daily")+".v2."+mode)[date]||[];
+    const status=rows.length===5?total(rows)+" / 500 · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
+    link.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>'+
+      '<strong>'+mode[0].toUpperCase()+mode.slice(1)+'</strong><span>'+descriptions[mode]+'</span>'+
+      '<b>'+status+' →</b>';
+    link.dataset.rank=index+1;
+    document.querySelector("#levels").append(link);
+  }
+  const legacy=document.querySelector("#legacy");
+  for(const [day,rows] of Object.entries(saved("histoglyph.daily.v1")).sort().reverse()){
+    if(!Array.isArray(rows)||!rows.length)continue;
+    const line=document.createElement("p");
+    line.textContent=day+" · "+total(rows)+" pts · "+rows.length+"/5";
+    legacy.querySelector("div").append(line);
+    legacy.hidden=false;
+  }
+  setInterval(()=>{if(today()!==now)location.reload()},30000);
+}

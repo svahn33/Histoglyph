@@ -34,8 +34,6 @@ body.untimed-game,body:has(.mast) {
 .game-shell :is(.map-card,.answer-card) {margin:0;border:1px solid var(--hair);box-shadow:0 7px 24px #253c3010,0 1px 3px #253c3008;border-radius:18px;background:#fffef9;overflow:hidden;min-width:0}
 .game-shell .map-card {padding:0}
 .map-stage-wrapper {position:relative;background:#9bc9c9}
-.offline-map-scene::after {content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#426b6815 1px,transparent 1px),linear-gradient(90deg,#426b6815 1px,transparent 1px);background-size:6.25% 12.5%}
-.compass {position:absolute;width:clamp(46px,5vw,76px);top:15px;left:15px;color:#254c49;opacity:.76;z-index:5;pointer-events:none}
 .map-stage-wrapper .offline-map-controls {right:16px;bottom:16px;gap:1px;border-radius:10px;overflow:hidden;background:#d3d8ce;border:1px solid #123a3c25;box-shadow:0 3px 12px #163c3620}
 .map-stage-wrapper .offline-map-controls button {width:38px;height:38px;min-height:0;background:#fffdf6;color:#153e3d;border:0;border-radius:0;font-size:21px}
 .map-stage-wrapper .offline-map-controls button:hover {background:#f1ddba}
@@ -114,7 +112,6 @@ body.untimed-game,body:has(.mast) {
   .atlas-heading .points {flex-direction:row;align-items:center;border:0;gap:8px;padding:0}
   #tiles i {width:24px;height:24px;font-size:12px}
   #difficulty-setting-summary {font-size:18px}
-  .compass {width:37px;top:6px;left:6px}
   .map-stage-wrapper .offline-map-controls {right:6px;bottom:6px}
   .map-stage-wrapper .offline-map-controls button {width:30px;height:31px;font-size:17px}
   .map-footer {padding:10px;gap:0}
@@ -158,3 +155,40 @@ body.site-page {background:var(--paper);color:var(--ink)}
 .site-page :is(.article-hero,.mode-hero,.prose-section) :is(h1,h2,p) {color:var(--ink)}
 .site-page :is(h1,h2) {font-family:var(--serif);letter-spacing:-.03em}
 .site-page .mode-hero .primary-button {background:var(--jade);color:white;margin-top:20px}
+
+body:not(.choosing) #choose,.choosing :is(.play-layout,.atlas-heading,.mast [data-archive]) {display:none}
+#choose {max-width:980px;margin:clamp(36px,8vh,92px) auto;text-align:center}
+#choose h1 {font:500 clamp(38px,6vw,76px)/1.1 var(--serif);letter-spacing:-.05em;margin:12px 0}
+#choose em {color:var(--brass)}
+#choose p {max-width:520px;margin:12px auto;color:var(--muted);line-height:1.55}
+#choose h2 {margin:36px 0 17px;font:500 25px var(--serif)}
+#levels {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#levels a {--tone:#166753;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;text-align:left;background:#fffef9;color:var(--ink);border:1px solid var(--hair);border-top:4px solid var(--tone);border-radius:16px;padding:26px;box-shadow:0 6px 21px #1e43300d;text-decoration:none}
+#levels [data-rank="2"] {--tone:#99601b}
+#levels [data-rank="3"] {--tone:#984231}
+#levels a:is(:hover,:focus-visible) {outline:2px solid var(--tone);outline-offset:3px}
+#levels strong {font:600 30px var(--serif);letter-spacing:-.04em}
+#levels span {color:var(--muted);line-height:1.45;font-size:15px}
+#levels b {font-size:14px;color:var(--tone);margin-top:10px}
+.bars {display:flex;align-items:end;gap:4px;height:24px}
+.bars i {background:var(--tone);width:7px;height:10px;border-radius:2px}
+.bars i:nth-child(2){height:17px}
+.bars i:last-child{height:24px}
+[data-rank="1"] i:not(:first-child),[data-rank="2"] i:last-child {opacity:.16}
+#choose .note {font-size:13px;margin:24px auto}
+#legacy summary {cursor:pointer}
+#collection-breadcrumb {display:inline}
+.switch {color:var(--jade);font-size:13px;font-weight:600;margin-left:12px;text-underline-offset:3px}
+.game-summary-actions .switch {margin:0;align-self:center}
+@media(max-width:680px){
+ #choose {margin:26px auto}
+ #choose h2 {margin:20px auto 12px;font-size:22px}
+ #choose p {font-size:14px}
+ #levels {grid-template-columns:1fr;gap:11px}
+ #levels a {grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;align-items:center;padding:15px;gap:5px 10px;border-top-width:1px;border-left:4px solid var(--tone)}
+ #levels strong {font-size:24px}
+ #levels span:not(.bars) {grid-row:2;grid-column:2/-1;font-size:13px}
+ #levels b {margin:0;font-size:12px}
+ #collection-breadcrumb {letter-spacing:.08em;font-size:10px}
+ .switch {font-size:12px;margin-left:7px}
+}

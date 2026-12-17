@@ -8,14 +8,17 @@ const requested=new URLSearchParams(location.search).get("date");
 const date=Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
 const practice=date!==now;
 const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
-const rounds=challenge(people,date);
+const mode=new URLSearchParams(location.search).get("level");
+const label=mode[0].toUpperCase()+mode.slice(1);
+const rounds=challenge(people,date,mode);
 const roundCount=rounds.length;
-const dailyKey="histoglyph.daily.v1";
-const storageKey=practice?"histoglyph.practice.v1":dailyKey;
+const dailyKey="histoglyph.daily.v2."+mode;
+const practiceKey="histoglyph.practice.v2."+mode;
+const storageKey=practice?practiceKey:dailyKey;
 const hintKey=storageKey+".clues."+date;
 function read(key) { try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}} }
 const daily=read(dailyKey);
-const training=read("histoglyph.practice.v1");
+const training=read(practiceKey);
 let historyLog = {};
 try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
@@ -278,12 +281,12 @@ async function finish(correct) {
 
 function showGameOver() {
   gameFinished = true;
-  setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date);
+  setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
   resultOverlay.hidden = true;
   const correctAnswers = results.filter(r => r.correct).length;
   const hintsUsed = results.reduce((n,r)=>n+(r.hints??Number(!!r.hint)),0);
   const accuracy = correctAnswers * 20;
-  gameSummaryCollection.textContent = date + " · Life & Death Map";
+  gameSummaryCollection.textContent = date + " · " + label + " · Life & Death Map";
   gameSummaryMessage.textContent = endMessage(accuracy);
   gameSummaryCorrect.textContent = correctAnswers + " / 5";
   gameSummaryAccuracy.textContent = accuracy + "%";
@@ -301,7 +304,7 @@ function showGameOver() {
 }
 
 playAgainButton.onclick = async () => {
-  const text = ["🌍 Histoglyph #"+number+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/"].join("\n");
+  const text = ["🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/?level="+mode+(practice?"&date="+date:"")].join("\n");
   try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
   catch { gameSummaryMessage.textContent = text; }
 };
@@ -344,8 +347,10 @@ el("enlarge").onclick=()=>{
 };
 el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
-collectionBreadcrumb.textContent=(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date);
+el("back-today").href="?level="+mode;
+document.querySelectorAll(".switch").forEach(a=>a.href=practice?"?date="+date:"./");
+collectionBreadcrumb.textContent=label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);
-setInterval(()=>{if(today()!==now)location.reload()},30000);
+setInterval(()=>{if(today()!==now)location.replace("./")},30000);

@@ -12,21 +12,21 @@ function shuffled(deck) {
   return deck;
 }
 
-export function challenge(people, date) {
+export const levels = {
+  easy: [1, 1, 2, 2, 2],
+  medium: [3, 3, 3, 3, 3],
+  hard: [4, 4, 4, 5, 5]
+};
+
+export function challenge(people, date, mode) {
+  if (!Object.hasOwn(levels, mode)) throw new Error("Choose a difficulty");
   const day = Date.parse(date) / 86400000;
-  const decks = [1,2,3,4,5].map(level =>
-    shuffled(people.filter(p => p.difficulty === level)));
-  const pick = (level, index) => {
-    const deck = decks[level - 1];
-    return deck[index % deck.length];
-  };
-  // Each five-day block ends with three medium, one hard and one expert pick.
-  const block = Math.floor(day / 5);
-  const slot = day % 5;
-  const medium = block * 8 + [0,2,3,5,6][slot];
-  const last = [3,4,3,5,3][slot];
-  return [pick(1, day), pick(2, day * 2), pick(2, day * 2 + 1),
-    pick(3, medium), pick(last, last === 3 ? medium + 1 : block)];
+  const pattern = levels[mode];
+  return [...new Set(pattern)].flatMap(rank => {
+    const deck = shuffled(people.filter(p => p.difficulty === rank));
+    const count = pattern.filter(n => n === rank).length;
+    return Array.from({length: count}, (_, i) => deck[(day * count + i) % deck.length]);
+  });
 }
 
 function normalize(value) {

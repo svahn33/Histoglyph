@@ -11,7 +11,7 @@ Deploy the root with the existing static host. Preserve _redirects or configure
 equivalent redirects for old game URLs. Revalidate index.html, js/ and data/
 on deploy. For a minimal public deployment include only index.html, about.html,
 editorial.html, privacy.html, how-it-works.html, styles.css, atlas.css, assets/, js/game.js,
-js/daily.js, js/archive.js, js/offline-world-map.js, data/facts.js, data/people.js, _redirects, robots.txt,
+js/start.js, js/daily.js, js/archive.js, js/offline-world-map.js, data/facts.js, data/people.js, _redirects, robots.txt,
 ads.txt and sitemap.xml. Revert to 423d960 to restore the previous client.
 
 ## Daily rules
@@ -20,13 +20,13 @@ The device clock determines the Europe/Stockholm date. Each person has a manuall
 audience, independent of birthplace or historical importance. Edit
 `data/difficulty.json` by stable person ID before regenerating the catalog.
 Assign a level to any new ID. Levels run from 1 (widely recognized) to 5
-(specialist). Each day draws one level 1, two level 2 and one level 3.
-The last round cycles through levels 3, 4, 3, 5, 3. Each level rotates
-independently, so familiar faces repeat after about 51–53 days.
+(specialist). Easy draws two rank 1 and three rank 2 figures. Medium draws
+five rank 3 figures. Hard draws three rank 4 and two rank 5 figures.
+Each date and difficulty has the same lineup for all players.
 Keep the same
 catalog across clients. Changing the catalog changes the schedule, so release
 updates at a date boundary. Answers are public and scoring is casual.
-Browser localStorage (histoglyph.daily.v1) holds completed rounds and hints.
+Browser storage separates results and hints by level under histoglyph.daily.v2.<level>. Older v1 scores are available on the selection screen.
 Finishing five rounds counts toward the streak. No cross-device synchronization.
 
 ## Data and legacy administration
@@ -57,7 +57,7 @@ See https://supabase.com/pricing for current terms.
 
 Five correct answers without help earn 500 points. Each hint costs 25 points
 on that person. Older Boolean hint flags count as one hint. Practice uses
-histoglyph.practice.v1 and never changes daily streaks. The archive covers
+histoglyph.practice.v2.<level> and never changes daily streaks. The archive covers
 today and the prior 34 Stockholm dates. Accuracy groups use birth year.
 All 1,202 people have a role and short biographical note in data/facts.js.
 The first 155 were written for levels 1 and 2. Additional notes use structured

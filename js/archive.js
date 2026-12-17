@@ -1,8 +1,9 @@
 import people from "../data/people.js";
 import {stats,shift,total} from './daily.js';
 
-export function setupArchive(log,practice,now,date) {
+export function setupArchive(log,practice,now,date,mode) {
   const dialog=document.querySelector('#archive');
+  dialog.querySelector("h2").textContent=mode[0].toUpperCase()+mode.slice(1)+" · Daily record";
   const s=stats(log,now);
   const metrics=document.querySelector('#metrics');
   metrics.replaceChildren();
@@ -42,7 +43,7 @@ export function setupArchive(log,practice,now,date) {
   for(let i=0;i<35;i++){
     const d=shift(now,-i);
     const a=document.createElement('a');
-    a.href=i?'?date='+d:'./';
+    a.href='?level='+mode+(i?'&date='+d:'');
     const rows=log[d]?.length===5?log[d]:practice[d]||log[d]||[];
     a.textContent=i?new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}):'Today';
     const score=document.createElement('strong');

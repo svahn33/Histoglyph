@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="atlas.css">
 </head>
 
-<body>
+<body class="choosing">
   <header class="mast">
     <nav><a href="/" class="wordmark"><span>H</span>Histoglyph</a>
       <div><button id="rules-button" aria-label="How to play">?</button>
@@ -19,14 +19,22 @@
     </nav>
   </header>
   <main class="game-shell">
+    <section id="choose" aria-labelledby="choose-heading">
+      <div class="turn" id="start-date"></div>
+      <h1>Life <em>&amp;</em> Death Map</h1>
+      <p>Five lives, two places each. Can you name the person from their birthplace, place of death and dates?</p>
+      <h2 id="choose-heading">Choose your difficulty</h2>
+      <div id="levels"></div>
+      <p class="note">Each level has its own five people, score and streak. New challenges at midnight in Stockholm.</p>
+      <details id="legacy" hidden><summary>Previous results</summary><div></div></details>
+    </section>
     <header class="atlas-heading">
-      <div><div id="collection-breadcrumb"></div><h1>Life <em>&amp;</em> Death Map</h1></div>
+      <div><div id="collection-breadcrumb"></div><a class="switch" href="./">Change level</a><h1>Life <em>&amp;</em> Death Map</h1></div>
       <div class="daily-bar"><div id="tiles" aria-label="Round progress"></div><div class="points"><small>Score</small><span id="difficulty-setting-summary"></span></div></div>
     </header>
     <div class="play-layout">
     <section class="map-card">
 <div class="map-stage-wrapper">
-        <svg class="compass" aria-hidden="true" viewBox="0 0 80 90"><text x="40" y="12" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="13">N</text><g transform="translate(40 50)" stroke="currentColor" stroke-width="1" fill="none"><circle r="23"/><circle r="26"/><path d="M-21 -21L21 21M21 -21L-21 21"/><path fill="#fff9eb" d="M0 -34L6 -6L32 0L6 6L0 34L-6 6L-32 0L-6 -6Z"/><path fill="currentColor" d="M0 -34V0L-6 -6ZM32 0H0L6 -6ZM0 34V0L6 6ZM-32 0H0L-6 6Z"/></g></svg>
         <div id="game-map" class="offline-vector-map" aria-label="Interactive detailed world map">
           <div class="map-loading">Loading local vector map…</div>
         </div>
@@ -161,6 +169,7 @@
       <div class="game-summary-actions">
         <button id="play-again-button" class="primary-button game-summary-play-again" type="button">Copy result</button>
         <button data-archive class="secondary-button">Stats &amp; archive</button>
+        <a class="switch" href="./">Change level</a>
         <a id="back-today" href="./" hidden>Play today</a>
       </div>
     </section>
@@ -174,6 +183,6 @@
     <div id="calendar"></div>
     <p>100 points per person. Each clue costs 25 points. Wrong guesses are free. Finish all five today to extend your streak.</p>
   </dialog>
-  <script type="module" src="js/game.js"></script>
+  <script type="module" src="js/start.js"></script>
 </body>
 </html>

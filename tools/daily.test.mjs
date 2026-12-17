@@ -4,17 +4,19 @@ import people from "../data/people.js";
 const seen = new Set();
 for (let i=0; i<3000; i++) {
   const date = new Date(Date.UTC(2026,11,17+i)).toISOString().slice(0,10);
-  const group = challenge(people,date);
-  assert.deepEqual(group,challenge(people,date));
-  assert.equal(group.length,5);
-  assert.deepEqual(group.slice(0,4).map(p=>p.difficulty), [1,2,2,3]);
-  assert.ok([3,4,5].includes(group[4].difficulty));
-  assert.equal(new Set(group.map(p=>p.id)).size,5);
-  for (const person of group) {
-    assert.ok(matches(person,person.name));
-    assert.ok(!matches(person,"  "));
-    seen.add(person.id);
+  const ids=new Set();
+  for(const [mode,pattern] of Object.entries({easy:[1,1,2,2,2],medium:[3,3,3,3,3],hard:[4,4,4,5,5]})){
+    const group=challenge(people,date,mode);
+    assert.deepEqual(group,challenge(people,date,mode));
+    assert.deepEqual(group.map(p=>p.difficulty),pattern);
+    for(const person of group){
+      assert.ok(matches(person,person.name));
+      assert.ok(!matches(person,"  "));
+      ids.add(person.id);
+      seen.add(person.id);
+    }
   }
+  assert.equal(ids.size,15);
 }
 assert.equal(seen.size,people.length);
 assert.equal(today(new Date("2026-06-30T22:00Z")),"2026-07-01");
