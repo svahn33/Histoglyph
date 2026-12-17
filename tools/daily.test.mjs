@@ -21,9 +21,17 @@ assert.equal(today(new Date("2026-06-30T22:00Z")),"2026-07-01");
 assert.equal(today(new Date("2026-12-31T22:59Z")),"2026-12-31");
 assert.equal(streak({"2026-12-31":Array(5),"2027-01-01":Array(5)},"2027-01-01"),2);
 const portraits = people.filter(p => p.portrait);
-assert.equal(portraits.length,94);
+assert.equal(portraits.length,181);
 for (const p of portraits) {
   assert.ok(p.credit && p.license);
   assert.ok((await import('node:fs')).existsSync(new URL('../assets/portraits/'+p.portrait,import.meta.url)));
 }
 assert.ok(matches(people.find(p=>p.name==='Leonardo da Vinci'),'da Vinci'));
+import {stats,total,points} from "../js/daily.js";
+import facts from "../data/facts.js";
+for(const p of people.filter(p=>p.difficulty<=2)) assert.ok(facts[p.id]?.[1]);
+const perfect=Array(5).fill({correct:true,hints:0});
+assert.equal(total(perfect),500);
+assert.equal(points({correct:true,hint:true}),75);
+assert.equal(points({correct:false,hints:3}),0);
+assert.deepEqual(stats({"2026-03-28":perfect,"2026-03-29":perfect,"2026-03-30":[]}, "2026-03-30"),{days:2,current:2,best:2,average:500,perfect:2});

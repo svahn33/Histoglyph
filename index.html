@@ -15,47 +15,17 @@
     <header class="game-header game-header--play">
       <div>
         <a class="play-brand" href="/"><img class="brand-logo" src="assets/Histoglyph_image.png" alt="" aria-hidden="true"><span>Histoglyph</span></a>
-        <nav class="breadcrumbs breadcrumbs--play" aria-label="Breadcrumb">
-          <span id="collection-breadcrumb">Daily challenge</span>
-        </nav>
         <h1 id="collection-title">Life &amp; Death Map</h1>
-        <p id="collection-description" class="intro">Guess the person from their life dates and locations.</p>
-        <div class="play-settings-summary" aria-label="Selected game settings">
-          <span id="timing-setting-summary">Untimed</span>
-          <span id="place-setting-summary">Place names hidden until the answer</span>
-          <span id="round-setting-summary">5 rounds</span>
-          <span id="difficulty-setting-summary">Daily mix</span>
-          <span id="birth-year-setting-summary">All birth years</span>
-        </div>
+        <p id="collection-description">Who was born at the green dot and died at the red one?</p>
       </div>
-      <div class="header-actions">
-      </div>
+      <button data-archive class="secondary-button">Stats &amp; archive</button>
     </header>
-
-    <p id="data-warning" class="data-warning" hidden>
-      One or both locations have not yet been manually verified.
-    </p>
-
+    <div class="daily-bar"><span id="collection-breadcrumb"></span><span id="tiles" aria-label="Round progress"></span><span id="difficulty-setting-summary"></span></div>
     <section class="map-card">
 <div class="map-stage-wrapper">
         <div id="game-map" class="offline-vector-map" aria-label="Interactive detailed world map">
           <div class="map-loading">Loading local vector map…</div>
         </div>
-
-        <section class="map-game-hud" aria-label="Current game status">
-          <div class="map-game-hud-item">
-            <span>Round</span>
-            <strong><span id="round-number">1</span>/<span id="round-total">5</span></strong>
-          </div>
-          <div class="map-game-hud-item">
-            <span id="score-label">Total score</span>
-            <strong id="score">0</strong>
-          </div>
-          <div id="timer-hud-item" class="map-game-hud-item map-game-hud-time">
-            <span>Time</span>
-            <strong><span id="round-timer">20.0</span>s</strong>
-          </div>
-        </section>
 
         <div id="round-countdown" class="round-countdown" hidden aria-live="assertive">
           <span>Round starts in</span>
@@ -69,7 +39,7 @@
           <span id="result-status" class="round-result-status">Correct</span>
           <strong id="result-person-name">Historical person</strong>
           <p id="result-occupations" class="result-occupations" hidden></p>
-          <p id="result-metric"></p>
+          <p id="result-metric"></p><p id="bio"></p>
           <small id="result-instruction">Press Enter for the next round</small>
           <div id="result-portrait-credit-row" class="result-portrait-credit-row" hidden>
             <span>Image:</span>
@@ -78,7 +48,7 @@
         </div>
       </div>
 
-      <div class="map-footer">
+      <div class="map-footer"><span id="data-warning" title="Some locations are approximate">ⓘ Approximate locations</span>
         <div class="map-legend" aria-label="Map legend">
           <span><i class="legend-dot birth-dot"></i> Birthplace</span>
           <span><i class="legend-dot death-dot"></i> Place of death</span>
@@ -98,7 +68,7 @@
             name="guess"
             type="text"
             autocomplete="off"
-            placeholder="For example: Hitler or da Vinci"
+            placeholder="Try a surname or full name"
             autocapitalize="words"
             autocorrect="off"
             spellcheck="false"
@@ -113,7 +83,7 @@
       </form>
 
       <div id="hint-panel" class="hint-panel" hidden aria-live="polite">
-        <span class="hint-panel-label">Hint</span>
+        <span class="hint-panel-label">Clues</span>
         <strong id="hint-text">Occupation</strong>
       </div>
 
@@ -178,10 +148,20 @@
 
       <div class="game-summary-actions">
         <button id="play-again-button" class="primary-button game-summary-play-again" type="button">Copy result</button>
+        <button data-archive class="secondary-button">Stats &amp; archive</button>
+        <a id="back-today" href="./" hidden>Play today</a>
       </div>
     </section>
   </div>
 
+  <dialog id="archive">
+    <button id="close-archive" aria-label="Close">×</button>
+    <h2>Your daily record</h2><div id="metrics"></div>
+    <details><summary>Accuracy by birth year</summary><div id="eras"></div></details>
+    <h3>Last five weeks</h3><p>Past days are practice. They don’t change your streak or daily stats.</p>
+    <div id="calendar"></div>
+    <p>100 points per person. Each clue costs 25 points. Wrong guesses are free. Finish all five today to extend your streak.</p>
+  </dialog>
   <script type="module" src="js/game.js"></script>
 </body>
 </html>

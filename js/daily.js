@@ -45,3 +45,19 @@ export function streak(history, date) {
   for (let t = Date.parse(date); history[new Date(t).toISOString().slice(0, 10)]?.length === 5; t -= 86400000) days++;
   return days;
 }
+
+export function points(r) {
+  return r.correct ? 100 - 25 * (r.hints ?? Number(!!r.hint)) : 0;
+}
+export function total(rows) { return rows.reduce((sum,r)=>sum+points(r),0); }
+export function tile(r) { return !r.correct ? "🟥" : points(r)===100 ? "🟩" : "🟨"; }
+export function shift(date,n) { return new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10); }
+export function stats(log, now) {
+  const days=Object.keys(log).filter(d=>log[d]?.length===5 && d<=now).sort();
+  const scores=days.map(d=>total(log[d]));
+  let best=0,run=0;
+  days.forEach((d,i)=>{run=i && shift(d,-1)===days[i-1]?run+1:1;best=Math.max(best,run)});
+  return {days:days.length,best,current:streak(log,days.includes(now)?now:shift(now,-1)),
+    average:days.length?Math.round(scores.reduce((a,b)=>a+b,0)/days.length):0,
+    perfect:scores.filter(x=>x===500).length};
+}

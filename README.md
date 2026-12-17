@@ -11,7 +11,7 @@ Deploy the root with the existing static host. Preserve _redirects or configure
 equivalent redirects for old game URLs. Revalidate index.html, js/ and data/
 on deploy. For a minimal public deployment include only index.html, about.html,
 editorial.html, privacy.html, how-it-works.html, styles.css, assets/, js/game.js,
-js/daily.js, js/offline-world-map.js, data/people.js, _redirects, robots.txt,
+js/daily.js, js/archive.js, js/offline-world-map.js, data/facts.js, data/people.js, _redirects, robots.txt,
 ads.txt and sitemap.xml. Revert to 423d960 to restore the previous client.
 
 ## Daily rules
@@ -33,7 +33,7 @@ Finishing five rounds counts toward the streak. No cross-device synchronization.
 
 The daily snapshot combines World History, starter, presidents, WWI and WWII
 imports with the public Supabase get_homepage_featured_person function.
-1,208 matched records were reconciled into 1,202 people and 94 local WebP
+1,208 matched records were reconciled into 1,202 people and 94 original WebP
 portraits. Public fields include dates, place names, coordinates and credits.
 Occupations and answers come from the earlier catalogs. This is not a full
 admin backup. Do not overwrite the merged snapshot with tools/catalog.py,
@@ -52,3 +52,13 @@ remain available for maintenance. Only those tools need supabase-config.js
 (project URL and publishable key, never a service role key). Admin edits require
 a new catalog export to affect play. Existing SQL sessions remain untouched.
 See https://supabase.com/pricing for current terms.
+
+## Daily scoring and archive
+
+Five correct answers without help earn 500 points. Each hint costs 25 points
+on that person. Older Boolean hint flags count as one hint. Practice uses
+histoglyph.practice.v1 and never changes daily streaks. The archive covers
+today and the prior 34 Stockholm dates. Accuracy groups use birth year.
+The 155 level 1–2 entries have original short facts in data/facts.js.
+87 additional JPEG images are Wikimedia Commons thumbnails marked public
+domain or CC0. Each has a source link and credit in data/people.js.

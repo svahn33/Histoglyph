@@ -1,11 +1,21 @@
 import { DetailedWorldMap } from "./offline-world-map.js";
 import people from "../data/people.js";
-import {today, challenge, matches, streak} from "./daily.js";
-
-const date = today();
-const rounds = challenge(people, date);
-const roundCount = rounds.length;
-const storageKey = "histoglyph.daily.v1";
+import {today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
+import facts from "../data/facts.js";
+import {setupArchive} from "./archive.js";
+const now=today();
+const requested=new URLSearchParams(location.search).get("date");
+const date=Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
+const practice=date!==now;
+const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
+const rounds=challenge(people,date);
+const roundCount=rounds.length;
+const dailyKey="histoglyph.daily.v1";
+const storageKey=practice?"histoglyph.practice.v1":dailyKey;
+const hintKey=storageKey+".clues."+date;
+function read(key) { try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}} }
+const daily=read(dailyKey);
+const training=read("histoglyph.practice.v1");
 let historyLog = {};
 try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
@@ -18,25 +28,13 @@ if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
 }
 const results = historyLog[date] ||= [];
 let currentRound = results.length + 1;
-let currentRoundHintUsed = false;
+let hints=0;
 let roundFinished = true;
 let gameFinished = false;
 const showPlacesInitially = false;
 
 const el = id => document.querySelector(`#${id}`);
-const roundNumberElement = el("round-number");
-const roundTotalElement = el("round-total");
-const scoreElement = el("score");
-const scoreLabelElement = el("score-label");
-const roundTimerElement = el("round-timer");
-const timerHudItem = el("timer-hud-item");
-const timingSettingSummary = el("timing-setting-summary");
-const placeSettingSummary = el("place-setting-summary");
-const roundSettingSummary = el("round-setting-summary");
 const difficultySettingSummary = el("difficulty-setting-summary");
-const birthYearSettingSummary = el("birth-year-setting-summary");
-const countdownOverlay = el("round-countdown");
-const countdownValue = el("countdown-value");
 const resultOverlay = el("round-result");
 const resultStatusElement = el("result-status");
 const resultPersonNameElement = el("result-person-name");
@@ -58,9 +56,7 @@ const revealButton = el("reveal-button");
 const hintButton = el("hint-button");
 const hintPanel = el("hint-panel");
 const hintText = el("hint-text");
-const newGameButton = el("new-game-button");
 const dataWarning = el("data-warning");
-const collectionTitle = el("collection-title");
 const collectionDescription = el("collection-description");
 const collectionBreadcrumb = el("collection-breadcrumb");
 const gameSummaryModal = el("game-summary-modal");
@@ -86,16 +82,9 @@ function setControls(enabled) {
   guessInput.disabled = !enabled;
   guessButton.disabled = !enabled;
   revealButton.disabled = !enabled;
-  hintButton.disabled = !enabled || currentRoundHintUsed;
+  hintButton.disabled = !enabled || (hints===3);
 }
-const narrowScreen = matchMedia("(max-width: 760px)");
-function placeResult() {
-  if (narrowScreen.matches) guessForm.before(resultOverlay);
-  else countdownOverlay.after(resultOverlay);
-}
-placeResult();
-narrowScreen.addEventListener("change", placeResult);
-
+guessForm.before(resultOverlay);
 function clearResultPortrait() {
   resultPortraitImage.onload = resultPortraitImage.onerror = null;
   resultPortrait.hidden = true;
@@ -158,7 +147,7 @@ async function renderClue(clue, revealNames = false, result = null) {
   ];
   await worldMap.setGameLocations(locations);
   worldMap.setPlaceNamesVisible(revealNames || showPlacesInitially);
-  await worldMap.fitToLocations(locations);
+  await worldMap.fitToLocations(locations, false);
   dataWarning.hidden = [clue.birth_place, clue.death_place].every(place => place.verification_status === "manually_verified");
 }
 function statusFromOutcome(outcome) {
@@ -171,13 +160,17 @@ function statusFromOutcome(outcome) {
 }
 function showRoundResult(result) {
   const [status, statusClass] = statusFromOutcome(result.outcome);
-  resultStatusElement.textContent = status;
+  resultStatusElement.textContent = status + " · +" + points(results.at(-1)) + " pts";
   resultPersonNameElement.textContent = result.person_name;
   showResultOccupations({...result, occupations: result.occupations.filter(o => o !== "historical-figure")});
   const person = rounds[currentRound - 1];
   resultMetricElement.textContent = ["birth", "death"].map(event =>
     formatYear(person[event + "_year"]) + " · " + person[event + "_place"].name
   ).join("\n");
+  const fact=facts[person.id];
+  el("bio").textContent=fact ? fact[1] : "";
+  el("bio").hidden=!fact;
+  if(fact) showResultOccupations({occupations:[fact[0]]});
   if (person.portrait) {
     resultPortraitImage.alt = person.name;
     resultPortraitImage.onerror = clearResultPortrait;
@@ -188,7 +181,8 @@ function showRoundResult(result) {
     };
     resultPortraitCredit.textContent = person.credit.replace(/<https?:[^>]+>/g, "").trim();
     const license = person.credit.match(/<(https:\/\/creativecommons\.org\/[^>]+)>/);
-    if (license) resultPortraitCredit.href = license[1];
+    if (person.source) resultPortraitCredit.href = person.source;
+    else if (license) resultPortraitCredit.href = license[1];
     resultPortraitImage.src = "assets/portraits/" + person.portrait;
   }
   const isFinalRound = currentRound >= roundCount;
@@ -199,6 +193,8 @@ function showRoundResult(result) {
   resultOverlay.classList.add(`round-result--${statusClass}`);
 
   resultOverlay.hidden = false;
+  nextButton.focus({preventScroll:true});
+  if(nextButton.getBoundingClientRect().bottom>innerHeight) nextButton.scrollIntoView({block:"nearest"});
 }
 function endMessage(accuracy) {
   if (accuracy >= 100) return "Perfect run — you did not miss a single person.";
@@ -209,25 +205,44 @@ function endMessage(accuracy) {
 }
 
 function updateScore() {
-  scoreElement.textContent = results.filter(r => r.correct).length;
+  const tiles=el("tiles");
+  tiles.replaceChildren();
+  rounds.forEach((_,i)=>{
+    const dot=document.createElement("i");
+    dot.className=results[i]?(!results[i].correct?"miss":points(results[i])===100?"win":"helped"):i===results.length?"active":"";
+    dot.textContent=results[i]?(results[i].correct?"✓":"×"):i+1;
+    tiles.append(dot);
+  });
+  difficultySettingSummary.textContent=total(results)+" / 500";
 }
-
+function renderHints(){
+  const p=rounds[currentRound-1];
+  const fact=facts[p.id];
+  const role=fact?.[0] || p.occupations.filter(o=>o!=="historical-figure").map(formatOccupationTag).slice(0,2).join(" · ");
+  const clues=[role || "Born in "+(p.birth_place.country || p.birth_place.name),
+    fact?.[1] || "From "+p.birth_place.name+" to "+p.death_place.name,
+    p.name.replace(/(\p{L})(\p{L}+)/gu,(_,first,rest)=>first+"·".repeat(rest.length))];
+  hintPanel.hidden=!hints;
+  hintText.textContent=clues.slice(0,hints).join("\n");
+  hintButton.disabled=hints===3;
+  hintButton.textContent=hints===3?"All clues used":"Hint "+(hints+1)+"/3 · −25";
+}
 async function startRound() {
   if (currentRound > roundCount) return showGameOver();
   roundFinished = true;
   setControls(false);
   hideResult();
-  hintPanel.hidden = true;
-  hintButton.textContent = "Hint";
-  currentRoundHintUsed = false;
-  roundNumberElement.textContent = currentRound;
-  difficultySettingSummary.textContent = "Difficulty " + rounds[currentRound - 1].difficulty + "/5";
+  const saved=read(hintKey);
+  hints=saved.id===rounds[currentRound-1].id?saved.count:0;
+  renderHints();
+  collectionDescription.textContent="Who was born at the green dot and died at the red one?";
   guessInput.value = "";
   setFeedback("");
   await renderClue(rounds[currentRound - 1]);
   roundFinished = false;
   setControls(true);
-  guessInput.focus({preventScroll:true});
+  if(matchMedia("(pointer:fine)").matches) guessInput.focus({preventScroll:true});
+  if(el("game-map").getBoundingClientRect().top<0) el("game-map").scrollIntoView({block:"start"});
 }
 
 async function finish(correct) {
@@ -235,7 +250,7 @@ async function finish(correct) {
   roundFinished = true;
   setControls(false);
   const person = rounds[currentRound - 1];
-  results.push({id: person.id, correct, hint: currentRoundHintUsed});
+  results.push({id: person.id, correct, hints});
   try {
     localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
   } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
@@ -248,27 +263,30 @@ async function finish(correct) {
 
 function showGameOver() {
   gameFinished = true;
+  setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date);
   resultOverlay.hidden = true;
   const correctAnswers = results.filter(r => r.correct).length;
-  const hintsUsed = results.filter(r => r.hint).length;
+  const hintsUsed = results.reduce((n,r)=>n+(r.hints??Number(!!r.hint)),0);
   const accuracy = correctAnswers * 20;
   gameSummaryCollection.textContent = date + " · Life & Death Map";
   gameSummaryMessage.textContent = endMessage(accuracy);
   gameSummaryCorrect.textContent = correctAnswers + " / 5";
   gameSummaryAccuracy.textContent = accuracy + "%";
   gameSummaryHints.textContent = hintsUsed;
-  gameSummaryMode.textContent = streak(historyLog, date) + " d";
-  gameSummaryMainLabel.textContent = "Today’s result";
-  gameSummaryMainValue.textContent = results.map(r => r.correct ? "🟩" : "⬜").join("");
+  gameSummaryMode.textContent = practice ? "Practice" : streak(historyLog, date) + " d";
+  gameSummaryMainLabel.textContent = total(results) + " / 500 points";
+  gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
   gameSummaryMainDetail.textContent = "Next challenge at midnight in Stockholm";
+  el("back-today").hidden=!practice;
+  if(practice)gameSummaryMainDetail.textContent="Practice · daily stats unchanged";
   gameSummaryModal.hidden = false;
   document.body.classList.add("game-summary-open");
   playAgainButton.focus();
 }
 
 playAgainButton.onclick = async () => {
-  const text = "Histoglyph " + date + " " + gameSummaryMainValue.textContent + " https://histoglyph.com/";
+  const text = ["🌍 Histoglyph #"+number+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/"].join("\n");
   try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
   catch { gameSummaryMessage.textContent = text; }
 };
@@ -279,14 +297,11 @@ guessForm.onsubmit = event => {
   setFeedback("Try again or choose I don’t know.", "incorrect");
   guessInput.select();
 };
-hintButton.onclick = () => {
-  if (roundFinished) return;
-  const person = rounds[currentRound - 1];
-  currentRoundHintUsed = true;
-  hintButton.disabled = true;
-  hintPanel.hidden = false;
-  hintText.textContent = person.occupations.filter(o => o !== "historical-figure").slice(0,3)
-    .map(formatOccupationTag).join(" · ") || "First letter: " + person.name[0];
+hintButton.onclick=()=>{
+  if(roundFinished||hints>=3)return;
+  hints++;
+  try{localStorage.setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints}))}catch{}
+  renderHints();
 };
 revealButton.onclick = () => finish(false);
 nextButton.onclick = () => {
@@ -295,7 +310,7 @@ nextButton.onclick = () => {
   startRound().catch(handleError);
 };
 document.addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
+  if (!el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
     nextButton.click();
   }
@@ -303,12 +318,9 @@ document.addEventListener("keydown", event => {
 function handleError(error) {
   setFeedback(error.message, "incorrect");
 }
-timerHudItem.hidden = true;
 document.body.classList.add("untimed-game");
-collectionBreadcrumb.textContent = "Daily challenge · " + date;
-collectionDescription.textContent = "Identify five people from their birth and death dates and places. Everyone plays the same five today.";
-scoreLabelElement.textContent = "Correct";
-roundTotalElement.textContent = roundCount;
+collectionBreadcrumb.textContent=(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date);
 updateScore();
 startRound().catch(handleError);
-setInterval(() => { if (today() !== date) location.reload(); }, 30000);
+setInterval(()=>{if(today()!==now)location.reload()},30000);
