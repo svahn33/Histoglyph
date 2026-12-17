@@ -5,95 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" type="image/png" href="assets/Histoglyph_image.png">
   <link rel="apple-touch-icon" href="assets/Histoglyph_image.png">
-  <link rel="canonical" href="https://histoglyph.com/">
-  <meta name="description" content="Play Histoglyph's interactive history games: identify people from life dates and places, build a timeline, or recognise historical portraits.">
-  <title>Histoglyph — History, decoded</title>
+  <meta name="description" content="A historical person guessing game with a detailed interactive world map.">
+  <title>Life & Death Map — Histoglyph</title>
   <link rel="stylesheet" href="styles.css">
-  <!-- Google AdSense / Auto ads -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9513558430855383"
-     crossorigin="anonymous"></script>
 </head>
-<body class="site-page">
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Histoglyph home">
-      <img class="brand-logo" src="assets/Histoglyph_image.png" alt="" aria-hidden="true">
-      <span>Histoglyph</span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#game-modes">Game modes</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="about.html">About us</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="home-hero">
-      <div class="home-hero-copy">
-        <p class="eyebrow">Three ways to play history</p>
-        <h1>Connect the clues.<br>Find the person.</h1>
-        <p class="home-hero-intro">
-          Choose a historical collection, then identify people from the places and dates of their lives,
-          place them on a growing timeline, or recognise them from portraits. Adjust the difficulty,
-          birth-year range and game length to shape each challenge.
-        </p>
-        <a class="primary-button hero-button" href="#game-modes">Choose a game mode</a>
-      </div>
-
-      <div class="home-map-art home-map-art--map-only" aria-hidden="true">
-        <img class="hero-map-only" src="assets/home-world-map.svg" alt="">
-      </div>
-    </section>
-
-    <section id="game-modes" class="home-section">
-      <div class="section-heading section-heading--compact">
-        <div>
-          <p class="eyebrow">Choose a challenge</p>
-          <h2>Game modes</h2>
+<body>
+  <main class="game-shell">
+    <header class="game-header game-header--play">
+      <div>
+        <a class="play-brand" href="/"><img class="brand-logo" src="assets/Histoglyph_image.png" alt="" aria-hidden="true"><span>Histoglyph</span></a>
+        <nav class="breadcrumbs breadcrumbs--play" aria-label="Breadcrumb">
+          <span id="collection-breadcrumb">Daily challenge</span>
+        </nav>
+        <h1 id="collection-title">Life &amp; Death Map</h1>
+        <p id="collection-description" class="intro">Guess the person from their life dates and locations.</p>
+        <div class="play-settings-summary" aria-label="Selected game settings">
+          <span id="timing-setting-summary">Untimed</span>
+          <span id="place-setting-summary">Place names hidden until the answer</span>
+          <span id="round-setting-summary">5 rounds</span>
+          <span id="difficulty-setting-summary">All difficulties</span>
+          <span id="birth-year-setting-summary">All birth years</span>
         </div>
       </div>
-      <div id="game-mode-grid" class="mode-grid"></div>
+      <div class="header-actions">
+      </div>
+    </header>
+
+    <p id="data-warning" class="data-warning" hidden>
+      One or both locations have not yet been manually verified.
+    </p>
+
+    <section class="map-card">
+<div class="map-stage-wrapper">
+        <div id="game-map" class="offline-vector-map" aria-label="Interactive detailed world map">
+          <div class="map-loading">Loading local vector map…</div>
+        </div>
+
+        <section class="map-game-hud" aria-label="Current game status">
+          <div class="map-game-hud-item">
+            <span>Round</span>
+            <strong><span id="round-number">1</span>/<span id="round-total">5</span></strong>
+          </div>
+          <div class="map-game-hud-item">
+            <span id="score-label">Total score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div id="timer-hud-item" class="map-game-hud-item map-game-hud-time">
+            <span>Time</span>
+            <strong><span id="round-timer">20.0</span>s</strong>
+          </div>
+        </section>
+
+        <div id="round-countdown" class="round-countdown" hidden aria-live="assertive">
+          <span>Round starts in</span>
+          <strong id="countdown-value">3</strong>
+        </div>
+
+        <div id="round-result" class="round-result" hidden aria-live="assertive">
+          <figure id="result-portrait" class="result-portrait" hidden>
+            <img id="result-portrait-image" alt="">
+          </figure>
+          <span id="result-status" class="round-result-status">Correct</span>
+          <strong id="result-person-name">Historical person</strong>
+          <p id="result-occupations" class="result-occupations" hidden></p>
+          <p id="result-metric"><span id="result-points">0</span> <span id="result-unit">points</span></p>
+          <small id="result-instruction">Press Enter for the next round</small>
+          <div id="result-portrait-credit-row" class="result-portrait-credit-row" hidden>
+            <span>Image:</span>
+            <a id="result-portrait-credit" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-footer">
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-dot birth-dot"></i> Birthplace</span>
+          <span><i class="legend-dot death-dot"></i> Place of death</span>
+          <span><i class="legend-dot combined-dot"></i> Same place</span>
+        </div>
+      </div>
     </section>
 
-    <section class="content-section home-value-section" aria-labelledby="learn-history-title">
-      <div class="content-section-heading">
-        <p class="eyebrow">More than a quiz</p>
-        <h2 id="learn-history-title">Learn history by connecting people, places, time and faces</h2>
-        <p>One shared historical database powers three different challenges. The goal is not just to recognise a name, but to connect each person to where and when they lived — and to recognise the images that made them familiar.</p>
-      </div>
-      <div class="content-card-grid content-card-grid--three">
-        <article class="content-card">
-          <p class="eyebrow">Geography</p>
-          <h3>See where a life unfolded</h3>
-          <p>Life &amp; Death Map turns birthplace and place of death into visual clues. It encourages you to associate historical figures with the geography of their lives instead of learning dates in isolation.</p>
-          <a class="text-link" href="life-map.html">Explore Life &amp; Death Map →</a>
-        </article>
-        <article class="content-card">
-          <p class="eyebrow">Chronology</p>
-          <h3>Build a timeline from memory</h3>
-          <p>Timeline asks you to place people in chronological order. Every correct placement becomes a new reference point, so the challenge gradually builds a mental picture of which lives overlapped.</p>
-          <a class="text-link" href="timeline.html">Explore Timeline →</a>
-        </article>
-        <article class="content-card">
-          <p class="eyebrow">Recognition</p>
-          <h3>Put faces to historical names</h3>
-          <p>Portrait begins with the image alone. Optional clues can reveal life years, occupations or places, allowing you to decide how much information you need before making a guess.</p>
-          <a class="text-link" href="portrait.html">Explore Portrait →</a>
-        </article>
-      </div>
-    </section>
+    <section class="answer-card">
+      <form id="guess-form">
+        <label for="guess-input">Enter the person's surname or name</label>
+        <p class="guess-help">The full surname is enough, including forms such as <strong>da Vinci</strong> or <strong>van Gogh</strong>. You can also use three letters from the first name and three from the surname, for example <strong>Ado Hit</strong>.</p>
 
-    <section class="content-section content-section--split" aria-labelledby="collections-title">
-      <div>
-        <p class="eyebrow">Collections &amp; filters</p>
-        <h2 id="collections-title">Play broadly or narrow the question</h2>
-      </div>
-      <div class="prose-stack">
-        <p>Collections define which historical figures can appear. World History mixes people from different regions and periods, while American Presidents, World War I and World War II let you test a more focused field of knowledge.</p>
-        <p>Before a game starts, you can refine the selection by difficulty, birth-year range and game length. Life &amp; Death Map also offers timed play and hidden place names, while Portrait lets you decide which clues are visible from the start.</p>
-        <a class="secondary-button compact-button content-cta" href="how-it-works.html">Read how Histoglyph works</a>
-      </div>
-    </section>
+        <div class="input-row">
+          <input
+            id="guess-input"
+            name="guess"
+            type="text"
+            autocomplete="off"
+            placeholder="For example: Hitler or da Vinci"
+            autocapitalize="words"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="done"
+            required
+          >
 
+          <button id="guess-button" class="primary-button" type="submit">
+            Submit guess
+          </button>
+        </div>
+      </form>
+
+      <div id="hint-panel" class="hint-panel" hidden aria-live="polite">
+        <span class="hint-panel-label">Hint</span>
+        <strong id="hint-text">Occupation</strong>
+      </div>
+
+      <div class="action-row">
+        <button id="hint-button" class="secondary-button" type="button">
+          Hint
+        </button>
+
+        <button id="reveal-button" class="text-button" type="button">
+          I don't know
+        </button>
+
+        <button id="next-button" class="secondary-button" type="button" disabled>
+          Next person
+        </button>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -101,6 +140,48 @@
     <p>© 2026 Histoglyph. All Rights Reserved. · <a href="how-it-works.html">How it works</a> · <a href="editorial.html">Editorial standards</a> · <a href="about.html">About us</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 
-  <script type="module" src="js/home.js"></script>
+  <div id="game-summary-modal" class="game-summary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="game-summary-title">
+    <div class="game-summary-backdrop" aria-hidden="true"></div>
+    <section class="game-summary-card">
+      <div class="game-summary-confetti" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="game-summary-kicker">Game complete</span>
+      <h2 id="game-summary-title">That’s history!</h2>
+      <p id="game-summary-collection" class="game-summary-collection">Life &amp; Death Map · 5 rounds</p>
+      <p id="game-summary-message" class="game-summary-message">A fine run through history.</p>
+
+      <div class="game-summary-main">
+        <span id="game-summary-main-label">Total score</span>
+        <strong id="game-summary-main-value">0</strong>
+        <small id="game-summary-main-detail"></small>
+      </div>
+
+      <div class="game-summary-stats" aria-label="Game summary">
+        <div>
+          <span>Correct</span>
+          <strong id="game-summary-correct">0 / 0</strong>
+        </div>
+        <div>
+          <span>Accuracy</span>
+          <strong id="game-summary-accuracy">0%</strong>
+        </div>
+        <div>
+          <span>Hints Used</span>
+          <strong id="game-summary-hints">0</strong>
+        </div>
+        <div>
+          <span>Streak</span>
+          <strong id="game-summary-mode">0 days</strong>
+        </div>
+      </div>
+
+      <div class="game-summary-actions">
+        <button id="play-again-button" class="primary-button game-summary-play-again" type="button">Copy result</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
 </body>
 </html>

@@ -1,487 +1,288 @@
-import {
-  PERSONS_STORE,
-  PLACES_STORE,
-  getAllRecords,
-  initializeDatabase,
-  normalizeText
-} from "./db.js";
 import { DetailedWorldMap } from "./offline-world-map.js";
-import {
-  getLifeMapCollection,
-  personMatchesCollection
-} from "../data/game-catalog.js";
+import people from "../data/people.js";
+import {today, challenge, matches, streak} from "./daily.js";
 
-const ROUND_DURATION_MS = 20_000;
-const COUNTDOWN_SECONDS = 3;
-const MAX_ROUND_POINTS = 1000;
-const TIMER_UPDATE_INTERVAL_MS = 50;
-
-const gameParameters = new URLSearchParams(window.location.search);
-const collectionId = gameParameters.get("collection");
-const timedMode = gameParameters.get("timed") !== "0";
-const showPlacesInitially = gameParameters.get("showPlaces") === "1";
-const activeCollection = getLifeMapCollection(collectionId);
-const requestedRounds = Number.parseInt(gameParameters.get("rounds"), 10);
-const ROUND_LIMIT = Number.isFinite(requestedRounds)
-  ? Math.max(1, Math.min(100, requestedRounds))
-  : (activeCollection.roundLimit ?? 5);
-
-const roundNumberElement = document.querySelector("#round-number");
-const roundTotalElement = document.querySelector("#round-total");
-const scoreElement = document.querySelector("#score");
-const scoreLabelElement = document.querySelector("#score-label");
-const roundTimerElement = document.querySelector("#round-timer");
-const timerHudItem = document.querySelector("#timer-hud-item");
-const timingSettingSummary = document.querySelector("#timing-setting-summary");
-const placeSettingSummary = document.querySelector("#place-setting-summary");
-const roundSettingSummary = document.querySelector("#round-setting-summary");
-const countdownOverlay = document.querySelector("#round-countdown");
-const countdownValue = document.querySelector("#countdown-value");
-const resultOverlay = document.querySelector("#round-result");
-const resultStatusElement = document.querySelector("#result-status");
-const resultPersonNameElement = document.querySelector("#result-person-name");
-const resultPointsElement = document.querySelector("#result-points");
-const resultUnitElement = document.querySelector("#result-unit");
-const resultInstructionElement = document.querySelector("#result-instruction");
-const guessForm = document.querySelector("#guess-form");
-const guessInput = document.querySelector("#guess-input");
-const guessButton = document.querySelector("#guess-button");
-const feedbackElement = document.querySelector("#feedback");
-const nextButton = document.querySelector("#next-button");
-const revealButton = document.querySelector("#reveal-button");
-const newGameButton = document.querySelector("#new-game-button");
-const dataWarning = document.querySelector("#data-warning");
-const collectionTitle = document.querySelector("#collection-title");
-const collectionDescription = document.querySelector("#collection-description");
-const collectionBreadcrumb = document.querySelector("#collection-breadcrumb");
-
-let allPersons = [];
-let placesById = new Map();
-let availablePersons = [];
-let usedPersonIds = new Set();
-let currentPerson = null;
-let currentBirthPlace = null;
-let currentDeathPlace = null;
-let currentRound = 1;
-let score = 0;
-let correctAnswers = 0;
+const date = today();
+const rounds = challenge(people, date);
+const roundCount = rounds.length;
+const storageKey = "histoglyph.daily.v1";
+let historyLog = {};
+try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const results = historyLog[date] ||= [];
+let currentRound = results.length + 1;
+let currentRoundHintUsed = false;
 let roundFinished = true;
 let gameFinished = false;
-let roundStartedAt = 0;
-let timerIntervalId = null;
-let roundSequence = 0;
-
-const worldMap = new DetailedWorldMap(document.querySelector("#game-map"));
-
-collectionTitle.textContent = activeCollection.title;
-collectionDescription.textContent = activeCollection.description;
-collectionBreadcrumb.textContent = activeCollection.title;
-document.title = `${activeCollection.title} — Histoglyph`;
-timerHudItem.hidden = !timedMode;
-timingSettingSummary.textContent = timedMode
-  ? "Timed · 20 seconds"
-  : "Untimed · correct answers only";
-placeSettingSummary.textContent = showPlacesInitially
-  ? "Place names shown from the start"
-  : "Place names hidden until the answer";
-roundSettingSummary.textContent = `${ROUND_LIMIT} ${ROUND_LIMIT === 1 ? "round" : "rounds"}`;
-scoreLabelElement.textContent = timedMode ? "Total score" : "Correct";
-document.body.classList.toggle("untimed-game", !timedMode);
-
+const showPlacesInitially = false;
+const timedMode = false;
+const el = id => document.querySelector(`#${id}`);
+const roundNumberElement = el("round-number");
+const roundTotalElement = el("round-total");
+const scoreElement = el("score");
+const scoreLabelElement = el("score-label");
+const roundTimerElement = el("round-timer");
+const timerHudItem = el("timer-hud-item");
+const timingSettingSummary = el("timing-setting-summary");
+const placeSettingSummary = el("place-setting-summary");
+const roundSettingSummary = el("round-setting-summary");
+const difficultySettingSummary = el("difficulty-setting-summary");
+const birthYearSettingSummary = el("birth-year-setting-summary");
+const countdownOverlay = el("round-countdown");
+const countdownValue = el("countdown-value");
+const resultOverlay = el("round-result");
+const resultStatusElement = el("result-status");
+const resultPersonNameElement = el("result-person-name");
+const resultOccupationsElement = el("result-occupations");
+const resultMetricElement = el("result-metric");
+const resultPointsElement = el("result-points");
+const resultUnitElement = el("result-unit");
+const resultInstructionElement = el("result-instruction");
+const resultPortrait = el("result-portrait");
+const resultPortraitImage = el("result-portrait-image");
+const resultPortraitCredit = el("result-portrait-credit");
+const resultPortraitCreditRow = el("result-portrait-credit-row");
+const guessForm = el("guess-form");
+const guessInput = el("guess-input");
+const guessButton = el("guess-button");
+const feedbackElement = el("feedback");
+const nextButton = el("next-button");
+const revealButton = el("reveal-button");
+const hintButton = el("hint-button");
+const hintPanel = el("hint-panel");
+const hintText = el("hint-text");
+const newGameButton = el("new-game-button");
+const dataWarning = el("data-warning");
+const collectionTitle = el("collection-title");
+const collectionDescription = el("collection-description");
+const collectionBreadcrumb = el("collection-breadcrumb");
+const gameSummaryModal = el("game-summary-modal");
+const gameSummaryCollection = el("game-summary-collection");
+const gameSummaryMessage = el("game-summary-message");
+const gameSummaryMainLabel = el("game-summary-main-label");
+const gameSummaryMainValue = el("game-summary-main-value");
+const gameSummaryMainDetail = el("game-summary-main-detail");
+const gameSummaryCorrect = el("game-summary-correct");
+const gameSummaryAccuracy = el("game-summary-accuracy");
+const gameSummaryMode = el("game-summary-mode");
+const gameSummaryHints = el("game-summary-hints");
+const playAgainButton = el("play-again-button");
+const worldMap = new DetailedWorldMap(el("game-map"));
 function formatYear(year) {
-  return year < 0 ? `${Math.abs(year)} BC` : String(year);
+  return Number(year) < 0 ? `${Math.abs(Number(year))} BC` : String(year);
 }
-
-function delay(milliseconds) {
-  return new Promise(resolve => window.setTimeout(resolve, milliseconds));
-}
-
-function getPlayablePersons() {
-  return allPersons.filter(person => {
-    if (!person.published || !personMatchesCollection(person, activeCollection)) {
-      return false;
-    }
-
-    return Boolean(
-      placesById.get(person.birthPlaceId) &&
-      placesById.get(person.deathPlaceId)
-    );
-  });
-}
-
-function getNextPerson() {
-  let unused = availablePersons.filter(person => !usedPersonIds.has(person.id));
-
-  if (unused.length === 0) {
-    usedPersonIds.clear();
-    unused = [...availablePersons];
-  }
-
-  return unused[Math.floor(Math.random() * unused.length)];
-}
-
 function setFeedback(message, type = "neutral") {
   feedbackElement.textContent = message;
   feedbackElement.className = `feedback ${type}`;
 }
-
-function hidePlaceDetails() {
-  worldMap.setPlaceNamesVisible(showPlacesInitially);
-}
-
-function revealPlaceDetails() {
-  worldMap.setPlaceNamesVisible(true);
-}
-
-function calculateRoundPoints(elapsedMilliseconds) {
-  const remainingFraction = Math.max(0, 1 - elapsedMilliseconds / ROUND_DURATION_MS);
-  return Math.round(MAX_ROUND_POINTS * remainingFraction);
-}
-
-function updateTimerDisplay(elapsedMilliseconds) {
-  if (!timedMode) return;
-  const remainingMilliseconds = Math.max(0, ROUND_DURATION_MS - elapsedMilliseconds);
-  roundTimerElement.textContent = (remainingMilliseconds / 1000).toFixed(1);
-  document.body.classList.toggle(
-    "round-time-low",
-    remainingMilliseconds > 0 && remainingMilliseconds <= 5_000
-  );
-}
-
-function resetTimerDisplay() {
-  roundTimerElement.textContent = timedMode ? "20.0" : "∞";
-  document.body.classList.remove("round-time-low");
-}
-
-function stopRoundTimer() {
-  if (timerIntervalId !== null) {
-    window.clearInterval(timerIntervalId);
-    timerIntervalId = null;
-  }
-}
-
-function setAnswerControlsEnabled(enabled) {
+function setControls(enabled) {
   guessInput.disabled = !enabled;
   guessButton.disabled = !enabled;
   revealButton.disabled = !enabled;
+  hintButton.disabled = !enabled || currentRoundHintUsed;
+}
+function clearResultPortrait() {
+  resultPortrait.hidden = true;
+  resultPortraitImage.removeAttribute("src");
+  resultPortraitImage.alt = "";
+  resultPortraitCredit.textContent = "";
+  resultPortraitCredit.removeAttribute("href");
+  resultPortraitCreditRow.hidden = true;
+  resultOverlay.classList.remove("round-result--has-portrait");
+}
+function hideResult() {
+  resultOverlay.hidden = true;
+  resultOccupationsElement.textContent = "";
+  resultOccupationsElement.hidden = true;
+  resultOverlay.classList.remove("round-result--correct","round-result--incorrect","round-result--neutral","round-result--game-over","round-result--has-portrait");
+  clearResultPortrait();
+}
+function formatOccupationTag(value) {
+  return String(value || "")
+    .trim()
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\b\w/g, character => character.toUpperCase());
 }
 
-function enableCountdownTyping() {
-  guessInput.disabled = false;
-  guessButton.disabled = true;
-  revealButton.disabled = true;
-  guessInput.focus();
+function showResultOccupations(result) {
+  const occupations = Array.isArray(result?.occupations)
+    ? result.occupations.map(formatOccupationTag).filter(Boolean)
+    : [];
+
+  resultOccupationsElement.textContent = occupations.slice(0, 3).join(" · ");
+  resultOccupationsElement.hidden = occupations.length === 0;
 }
 
-async function updateMap() {
+function fullPlaceName(name, country) {
+  return [name, country].filter(Boolean).join(", ");
+}
+async function renderClue(clue, revealNames = false, result = null) {
+  const birthName = result?.birth_place_name ?? clue.birth_place.name;
+  const birthCountry = result?.birth_country ?? clue.birth_place.country;
+  const deathName = result?.death_place_name ?? clue.death_place.name;
+  const deathCountry = result?.death_country ?? clue.death_place.country;
   const locations = [
     {
       type: "birth",
-      label: `Born ${formatYear(currentPerson.birthYear)} in ${currentBirthPlace.name}`,
-      year: formatYear(currentPerson.birthYear),
-      placeName: `${currentBirthPlace.name}, ${currentBirthPlace.country}`,
-      latitude: Number(currentBirthPlace.latitude),
-      longitude: Number(currentBirthPlace.longitude)
+      label: `Born ${formatYear(clue.birth_year)}`,
+      year: formatYear(clue.birth_year),
+      placeName: fullPlaceName(birthName, birthCountry),
+      latitude: Number(clue.birth_place.latitude),
+      longitude: Number(clue.birth_place.longitude)
     },
     {
       type: "death",
-      label: `Died ${formatYear(currentPerson.deathYear)} in ${currentDeathPlace.name}`,
-      year: formatYear(currentPerson.deathYear),
-      placeName: `${currentDeathPlace.name}, ${currentDeathPlace.country}`,
-      latitude: Number(currentDeathPlace.latitude),
-      longitude: Number(currentDeathPlace.longitude)
+      label: `Died ${formatYear(clue.death_year)}`,
+      year: formatYear(clue.death_year),
+      placeName: fullPlaceName(deathName, deathCountry),
+      latitude: Number(clue.death_place.latitude),
+      longitude: Number(clue.death_place.longitude)
     }
   ];
-
   await worldMap.setGameLocations(locations);
-  worldMap.setPlaceNamesVisible(showPlacesInitially);
+  worldMap.setPlaceNamesVisible(revealNames || showPlacesInitially);
   await worldMap.fitToLocations(locations);
-
-  const unverified = [currentBirthPlace, currentDeathPlace].filter(
-    place => place.verificationStatus !== "manually_verified"
-  );
-  dataWarning.hidden = unverified.length === 0;
+  dataWarning.hidden = [clue.birth_place, clue.death_place].every(place => place.verification_status === "manually_verified");
 }
-
-function hideResultOverlay() {
-  resultOverlay.hidden = true;
-  resultOverlay.classList.remove(
-    "round-result--correct",
-    "round-result--incorrect",
-    "round-result--neutral",
-    "round-result--game-over"
-  );
+function statusFromOutcome(outcome) {
+  return {
+    correct: ["Correct", "correct"],
+    incorrect: ["Incorrect", "incorrect"],
+    timeout: ["Time is up", "incorrect"],
+    revealed: ["Answer", "neutral"]
+  }[outcome] || ["Round complete", "neutral"];
 }
-
-function showRoundResult({ status, statusClass, awardedPoints, correct }) {
+function showRoundResult(result) {
+  const [status, statusClass] = statusFromOutcome(result.outcome);
   resultStatusElement.textContent = status;
-  resultPersonNameElement.textContent = currentPerson.name;
-
+  resultPersonNameElement.textContent = result.person_name;
+  showResultOccupations(result);
   if (timedMode) {
-    resultPointsElement.textContent = String(awardedPoints);
+    resultMetricElement.hidden = false;
+    resultPointsElement.textContent = String(result.points || 0);
     resultUnitElement.textContent = "points";
   } else {
-    resultPointsElement.textContent = correct ? "1" : "0";
-    resultUnitElement.textContent = "correct this round";
+    // The status badge already says Correct/Answer/Time is up. A per-round
+    // "1 correct this round" metric is redundant in untimed mode.
+    resultMetricElement.hidden = true;
   }
-
-  const isFinalRound = currentRound >= ROUND_LIMIT;
+  const isFinalRound = currentRound >= roundCount;
   resultInstructionElement.textContent = isFinalRound
-    ? "Press Enter to see your final result"
+    ? "Press Enter or choose See results"
     : "Press Enter for the next round";
-
+  nextButton.textContent = isFinalRound ? "See results" : "Next person";
   resultOverlay.classList.add(`round-result--${statusClass}`);
+
   resultOverlay.hidden = false;
+}
+function endMessage(accuracy) {
+  if (accuracy >= 100) return "Perfect run — you did not miss a single person.";
+  if (accuracy >= 80) return "Excellent work — history clearly knows your name.";
+  if (accuracy >= 60) return "Strong finish — a very solid run through history.";
+  if (accuracy >= 40) return "Nice work — you uncovered a good part of the story.";
+  return "Every round adds another piece to the historical puzzle.";
+}
+
+function updateScore() {
+  scoreElement.textContent = results.filter(r => r.correct).length;
+}
+
+async function startRound() {
+  if (currentRound > roundCount) return showGameOver();
+  roundFinished = true;
+  setControls(false);
+  hideResult();
+  hintPanel.hidden = true;
+  hintButton.textContent = "Hint";
+  currentRoundHintUsed = false;
+  roundNumberElement.textContent = currentRound;
+  guessInput.value = "";
+  setFeedback("");
+  await renderClue(rounds[currentRound - 1]);
+  roundFinished = false;
+  setControls(true);
+  guessInput.focus({preventScroll:true});
+}
+
+async function finish(correct) {
+  if (roundFinished) return;
+  roundFinished = true;
+  setControls(false);
+  const person = rounds[currentRound - 1];
+  results.push({correct, hint: currentRoundHintUsed});
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
+  } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
+  updateScore();
+  await renderClue(person, true);
+  setFeedback("");
+  nextButton.disabled = false;
+  showRoundResult({person_name: person.name, occupations: person.occupations, outcome: correct ? "correct" : "revealed"});
 }
 
 function showGameOver() {
   gameFinished = true;
-  nextButton.disabled = true;
-  resultStatusElement.textContent = "Game over";
-
-  if (timedMode) {
-    resultPersonNameElement.textContent = `${score} total points`;
-    resultPointsElement.textContent = String(score);
-    resultUnitElement.textContent = `points out of ${ROUND_LIMIT * MAX_ROUND_POINTS}`;
-    setFeedback(
-      `Game over. You scored ${score} out of ${ROUND_LIMIT * MAX_ROUND_POINTS} points.`,
-      "neutral"
-    );
-  } else {
-    resultPersonNameElement.textContent = `${correctAnswers} of ${ROUND_LIMIT} correct`;
-    resultPointsElement.textContent = String(correctAnswers);
-    resultUnitElement.textContent = `correct out of ${ROUND_LIMIT}`;
-    setFeedback(
-      `Game over. You answered ${correctAnswers} of ${ROUND_LIMIT} correctly.`,
-      "neutral"
-    );
-  }
-
-  resultInstructionElement.textContent = "Choose New game to play again";
-  resultOverlay.classList.remove(
-    "round-result--correct",
-    "round-result--incorrect",
-    "round-result--neutral"
-  );
-  resultOverlay.classList.add("round-result--game-over");
-  resultOverlay.hidden = false;
+  resultOverlay.hidden = true;
+  const correctAnswers = results.filter(r => r.correct).length;
+  const hintsUsed = results.filter(r => r.hint).length;
+  const accuracy = correctAnswers * 20;
+  gameSummaryCollection.textContent = date + " · Life & Death Map";
+  gameSummaryMessage.textContent = endMessage(accuracy);
+  gameSummaryCorrect.textContent = correctAnswers + " / 5";
+  gameSummaryAccuracy.textContent = accuracy + "%";
+  gameSummaryHints.textContent = hintsUsed;
+  gameSummaryMode.textContent = streak(historyLog, date) + " d";
+  gameSummaryMainLabel.textContent = "Today’s result";
+  gameSummaryMainValue.textContent = results.map(r => r.correct ? "🟩" : "⬜").join("");
+  gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
+  gameSummaryMainDetail.textContent = "Next challenge at midnight in Stockholm";
+  gameSummaryModal.hidden = false;
+  document.body.classList.add("game-summary-open");
+  playAgainButton.focus();
 }
 
-function lockRound() {
-  roundFinished = true;
-  stopRoundTimer();
-  setAnswerControlsEnabled(false);
-  nextButton.disabled = false;
-  revealPlaceDetails();
-}
-
-function prepareRound() {
-  roundFinished = true;
-  gameFinished = false;
-  stopRoundTimer();
-  setAnswerControlsEnabled(false);
-  nextButton.disabled = true;
-  hidePlaceDetails();
-  hideResultOverlay();
-  resetTimerDisplay();
-}
-
-async function runCountdown(sequence) {
-  countdownOverlay.hidden = false;
-  enableCountdownTyping();
-
-  for (let value = COUNTDOWN_SECONDS; value >= 1; value -= 1) {
-    if (sequence !== roundSequence) return false;
-    countdownValue.textContent = String(value);
-    countdownValue.classList.remove("countdown-pulse");
-    void countdownValue.offsetWidth;
-    countdownValue.classList.add("countdown-pulse");
-    await delay(1000);
-  }
-
-  if (sequence !== roundSequence) return false;
-  countdownOverlay.hidden = true;
-  return true;
-}
-
-function finishRound({ status, statusClass, awardedPoints, correct = false }) {
-  lockRound();
-
-  if (correct) {
-    correctAnswers += 1;
-  }
-
-  if (timedMode) {
-    score += awardedPoints;
-    scoreElement.textContent = String(score);
-  } else {
-    scoreElement.textContent = String(correctAnswers);
-  }
-
-  setFeedback("");
-  showRoundResult({ status, statusClass, awardedPoints, correct });
-}
-
-function handleTimeExpired(sequence) {
-  if (sequence !== roundSequence || roundFinished) return;
-  updateTimerDisplay(ROUND_DURATION_MS);
-  finishRound({ status: "Time is up", statusClass: "incorrect", awardedPoints: 0, correct: false });
-}
-
-function startActiveRound(sequence) {
-  if (sequence !== roundSequence) return;
-
-  roundFinished = false;
-  roundStartedAt = performance.now();
-  setAnswerControlsEnabled(true);
-  guessInput.focus();
-
-  if (!timedMode) {
-    return;
-  }
-
-  updateTimerDisplay(0);
-
-  timerIntervalId = window.setInterval(() => {
-    if (sequence !== roundSequence || roundFinished) {
-      stopRoundTimer();
-      return;
-    }
-
-    const elapsed = performance.now() - roundStartedAt;
-    if (elapsed >= ROUND_DURATION_MS) {
-      handleTimeExpired(sequence);
-      return;
-    }
-    updateTimerDisplay(elapsed);
-  }, TIMER_UPDATE_INTERVAL_MS);
-}
-
-async function startRound() {
-  const sequence = ++roundSequence;
-  prepareRound();
-
-  if (availablePersons.length === 0) {
-    countdownOverlay.hidden = true;
-    setFeedback("There are no playable people in this collection yet.", "incorrect");
-    return;
-  }
-
-  currentPerson = getNextPerson();
-  usedPersonIds.add(currentPerson.id);
-  currentBirthPlace = placesById.get(currentPerson.birthPlaceId);
-  currentDeathPlace = placesById.get(currentPerson.deathPlaceId);
-
-  roundNumberElement.textContent = String(currentRound);
-  roundTotalElement.textContent = String(ROUND_LIMIT);
-  guessInput.value = "";
-  setFeedback("");
-
-  await updateMap();
-  if (sequence !== roundSequence) return;
-
-  const countdownCompleted = await runCountdown(sequence);
-  if (!countdownCompleted) return;
-  startActiveRound(sequence);
-}
-
-async function startNewGame() {
-  roundSequence += 1;
-  stopRoundTimer();
-  countdownOverlay.hidden = true;
-  hideResultOverlay();
-
-  availablePersons = getPlayablePersons();
-  usedPersonIds.clear();
-  currentRound = 1;
-  score = 0;
-  correctAnswers = 0;
-  scoreElement.textContent = "0";
-
-  await startRound();
-}
-
-function isCorrectGuess(value) {
-  const normalizedGuess = normalizeText(value);
-  return [currentPerson.name, ...(currentPerson.acceptedAnswers || [])]
-    .map(normalizeText)
-    .includes(normalizedGuess);
-}
-
-function submitGuess() {
-  if (!currentPerson || roundFinished) return;
-
-  const elapsed = timedMode ? Math.min(ROUND_DURATION_MS, performance.now() - roundStartedAt) : 0;
-
-  if (isCorrectGuess(guessInput.value)) {
-    updateTimerDisplay(elapsed);
-    finishRound({
-      status: "Correct",
-      statusClass: "correct",
-      awardedPoints: timedMode ? calculateRoundPoints(elapsed) : 0,
-      correct: true
-    });
-  } else {
-    finishRound({ status: "Incorrect", statusClass: "incorrect", awardedPoints: 0, correct: false });
-  }
-}
-
-guessForm.addEventListener("submit", event => {
+playAgainButton.onclick = async () => {
+  const text = "Histoglyph " + date + " " + gameSummaryMainValue.textContent + " https://histoglyph.com/";
+  try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
+  catch { gameSummaryMessage.textContent = text; }
+};
+guessForm.onsubmit = event => {
   event.preventDefault();
-  if (roundFinished && !countdownOverlay.hidden) return;
-  submitGuess();
-});
-
-revealButton.addEventListener("click", () => {
-  if (!currentPerson || roundFinished) return;
-  finishRound({ status: "Answer revealed", statusClass: "neutral", awardedPoints: 0, correct: false });
-});
-
-async function advanceAfterRound() {
-  if (!roundFinished || resultOverlay.hidden || gameFinished) return;
-
-  if (currentRound >= ROUND_LIMIT) {
-    showGameOver();
-    return;
-  }
-
-  currentRound += 1;
-  await startRound();
-}
-
-nextButton.addEventListener("click", advanceAfterRound);
-
+  if (roundFinished) return;
+  if (matches(rounds[currentRound - 1], guessInput.value)) return finish(true);
+  setFeedback("Try again or choose I don’t know.", "incorrect");
+  guessInput.select();
+};
+hintButton.onclick = () => {
+  if (roundFinished) return;
+  const person = rounds[currentRound - 1];
+  currentRoundHintUsed = true;
+  hintButton.disabled = true;
+  hintPanel.hidden = false;
+  hintText.textContent = person.occupations.filter(o => o !== "historical-figure").slice(0,3)
+    .map(formatOccupationTag).join(" · ") || "First letter: " + person.name[0];
+};
+revealButton.onclick = () => finish(false);
+nextButton.onclick = () => {
+  if (resultOverlay.hidden || gameFinished) return;
+  currentRound++;
+  startRound().catch(handleError);
+};
 document.addEventListener("keydown", event => {
-  if (event.key !== "Enter" || event.repeat) return;
-  if (roundFinished && !resultOverlay.hidden && !gameFinished) {
+  if (event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
-    advanceAfterRound();
+    nextButton.click();
   }
 });
-
-newGameButton.addEventListener("click", startNewGame);
-
-async function boot() {
-  try {
-    await initializeDatabase();
-
-    const [places, persons] = await Promise.all([
-      getAllRecords(PLACES_STORE),
-      getAllRecords(PERSONS_STORE)
-    ]);
-
-    placesById = new Map(places.map(place => [place.id, place]));
-    allPersons = persons;
-    await startNewGame();
-  } catch (error) {
-    console.error(error);
-    countdownOverlay.hidden = true;
-    hideResultOverlay();
-    setFeedback(
-      "The map or local database could not be opened. Run the project through Live Server.",
-      "incorrect"
-    );
-  }
+function handleError(error) {
+  setFeedback(error.message, "incorrect");
 }
-
-boot();
+timerHudItem.hidden = true;
+document.body.classList.add("untimed-game");
+collectionBreadcrumb.textContent = "Daily challenge · " + date;
+collectionDescription.textContent = "Identify five people from their birth and death dates and places. Everyone plays the same five today.";
+scoreLabelElement.textContent = "Correct";
+roundTotalElement.textContent = roundCount;
+updateScore();
+startRound().catch(handleError);
+setInterval(() => { if (today() !== date) location.reload(); }, 30000);
