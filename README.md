@@ -22,7 +22,7 @@ audience, independent of birthplace or historical importance. Edit
 Assign a level to any new ID. Levels run from 1 (widely recognized) to 5
 (specialist). Each day draws one level 1, two level 2 and one level 3.
 The last round cycles through levels 3, 4, 3, 5, 3. Each level rotates
-independently, so familiar faces repeat after about 46–49 days.
+independently, so familiar faces repeat after about 51–53 days.
 Keep the same
 catalog across clients. Changing the catalog changes the schedule, so release
 updates at a date boundary. Answers are public and scoring is casual.
@@ -31,11 +31,19 @@ Finishing five rounds counts toward the streak. No cross-device synchronization.
 
 ## Data and legacy administration
 
-The bundled snapshot comes from Histoglyph world-history-1000 CSVs (places
-matched to Wikidata, some approximate). It is not a live Supabase export.
-Regenerate from compatible exports at the repository root with
-`python3 tools/catalog.py persons.csv places.csv`. Review the diff before
-deployment. Only published people are included. Portraits are omitted.
+The daily snapshot combines World History, starter, presidents, WWI and WWII
+imports with the public Supabase get_homepage_featured_person function.
+1,208 matched records were reconciled into 1,202 people and 94 local WebP
+portraits. Public fields include dates, place names, coordinates and credits.
+Occupations and answers come from the earlier catalogs. This is not a full
+admin backup. Do not overwrite the merged snapshot with tools/catalog.py,
+which builds only a base CSV catalog.
+
+Run `node tools/profiles.mjs ../new-snapshot` from the repository root to
+stage public records and images for review in a fresh directory. Supply
+extra.json keyed by additional display names there to include alternate
+spellings. Reconcile aliases, credits and dates before publishing changes.
+The game itself makes no Supabase requests.
 
 V61 used Supabase Postgres RPCs for sessions, hints, guesses and results.
 Free projects can pause after a week of inactivity. Check project status and

@@ -22,7 +22,7 @@ let currentRoundHintUsed = false;
 let roundFinished = true;
 let gameFinished = false;
 const showPlacesInitially = false;
-const timedMode = false;
+
 const el = id => document.querySelector(`#${id}`);
 const roundNumberElement = el("round-number");
 const roundTotalElement = el("round-total");
@@ -42,8 +42,8 @@ const resultStatusElement = el("result-status");
 const resultPersonNameElement = el("result-person-name");
 const resultOccupationsElement = el("result-occupations");
 const resultMetricElement = el("result-metric");
-const resultPointsElement = el("result-points");
-const resultUnitElement = el("result-unit");
+
+
 const resultInstructionElement = el("result-instruction");
 const resultPortrait = el("result-portrait");
 const resultPortraitImage = el("result-portrait-image");
@@ -88,7 +88,16 @@ function setControls(enabled) {
   revealButton.disabled = !enabled;
   hintButton.disabled = !enabled || currentRoundHintUsed;
 }
+const narrowScreen = matchMedia("(max-width: 760px)");
+function placeResult() {
+  if (narrowScreen.matches) guessForm.before(resultOverlay);
+  else countdownOverlay.after(resultOverlay);
+}
+placeResult();
+narrowScreen.addEventListener("change", placeResult);
+
 function clearResultPortrait() {
+  resultPortraitImage.onload = resultPortraitImage.onerror = null;
   resultPortrait.hidden = true;
   resultPortraitImage.removeAttribute("src");
   resultPortraitImage.alt = "";
@@ -164,15 +173,23 @@ function showRoundResult(result) {
   const [status, statusClass] = statusFromOutcome(result.outcome);
   resultStatusElement.textContent = status;
   resultPersonNameElement.textContent = result.person_name;
-  showResultOccupations(result);
-  if (timedMode) {
-    resultMetricElement.hidden = false;
-    resultPointsElement.textContent = String(result.points || 0);
-    resultUnitElement.textContent = "points";
-  } else {
-    // The status badge already says Correct/Answer/Time is up. A per-round
-    // "1 correct this round" metric is redundant in untimed mode.
-    resultMetricElement.hidden = true;
+  showResultOccupations({...result, occupations: result.occupations.filter(o => o !== "historical-figure")});
+  const person = rounds[currentRound - 1];
+  resultMetricElement.textContent = ["birth", "death"].map(event =>
+    formatYear(person[event + "_year"]) + " · " + person[event + "_place"].name
+  ).join("\n");
+  if (person.portrait) {
+    resultPortraitImage.alt = person.name;
+    resultPortraitImage.onerror = clearResultPortrait;
+    resultPortraitImage.onload = () => {
+      resultPortrait.hidden = false;
+      resultOverlay.classList.add("round-result--has-portrait");
+      resultPortraitCreditRow.hidden = false;
+    };
+    resultPortraitCredit.textContent = person.credit.replace(/<https?:[^>]+>/g, "").trim();
+    const license = person.credit.match(/<(https:\/\/creativecommons\.org\/[^>]+)>/);
+    if (license) resultPortraitCredit.href = license[1];
+    resultPortraitImage.src = "assets/portraits/" + person.portrait;
   }
   const isFinalRound = currentRound >= roundCount;
   resultInstructionElement.textContent = isFinalRound

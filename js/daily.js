@@ -36,7 +36,8 @@ function normalize(value) {
 
 export function matches(person, guess) {
   const key = normalize(guess);
-  return !!key && [person.name, ...person.answers, person.name.split(/\s+/).at(-1)].some(answer => normalize(answer) === key);
+  const surname = person.name.match(/(?:^| )((?:da |van |von |de )?[^ ]+)$/i)?.[1];
+  return !!key && [person.name, ...person.answers, surname || person.name, person.name.split(/\s+/).at(-1)].some(answer => normalize(answer) === key);
 }
 
 export function streak(history, date) {

@@ -6199,3 +6199,41 @@ textarea {
     min-width: 0;
   }
 }
+
+#result-metric {
+  white-space: pre-line;
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.result-portrait-credit-row a[href] { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .answer-card #round-result {
+    position: static;
+    width: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    grid-template-rows: auto;
+    gap: 5px 12px;
+  }
+  .answer-card #round-result.round-result--has-portrait {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .answer-card #result-portrait { grid-area: 1 / 1 / span 4; width: 82px; }
+  .answer-card #result-portrait-image { width: 100%; }
+  .answer-card .round-result--has-portrait > :is(strong, p, span) {
+    grid-column: 2;
+    text-align: left;
+  }
+  .answer-card #result-portrait-credit-row { grid-column: 1 / -1; }
+  .answer-card #result-instruction,
+  .answer-card:has(#round-result:not([hidden])) :is(#guess-form,#hint-panel,#hint-button,#reveal-button,#feedback) {
+    display: none;
+  }
+  .answer-card:has(#round-result:not([hidden])) .action-row { display: block; }
+  .answer-card #next-button { width: 100%; }
+}
