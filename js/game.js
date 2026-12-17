@@ -325,7 +325,7 @@ nextButton.onclick = () => {
   startRound().catch(handleError);
 };
 document.addEventListener("keydown", event => {
-  if (!el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
+  if (!el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
     nextButton.click();
   }
@@ -333,6 +333,15 @@ document.addEventListener("keydown", event => {
 function handleError(error) {
   setFeedback(error.message, "incorrect");
 }
+el("enlarge").onclick=()=>{
+  const dialog=el("artwork");
+  const img=dialog.querySelector("img");
+  img.src=resultPortraitImage.src;
+  img.alt=resultPortraitImage.alt;
+  dialog.querySelector("p").textContent=img.alt;
+  dialog.querySelector("small").textContent=resultPortraitCredit.textContent;
+  dialog.showModal();
+};
 el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 collectionBreadcrumb.textContent=(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});

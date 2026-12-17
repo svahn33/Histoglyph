@@ -21,7 +21,7 @@ assert.equal(today(new Date("2026-06-30T22:00Z")),"2026-07-01");
 assert.equal(today(new Date("2026-12-31T22:59Z")),"2026-12-31");
 assert.equal(streak({"2026-12-31":Array(5),"2027-01-01":Array(5)},"2027-01-01"),2);
 const portraits = people.filter(p => p.portrait);
-assert.ok(portraits.length>=1114);
+assert.ok(portraits.length>=1152);
 for (const p of portraits) {
   assert.ok(p.credit && p.license);
   assert.ok((await import('node:fs')).existsSync(new URL('../assets/portraits/'+p.portrait,import.meta.url)));

@@ -38,7 +38,7 @@
 
         <div id="round-result" class="round-result" hidden aria-live="assertive">
           <figure id="result-portrait" class="result-portrait" hidden>
-            <img id="result-portrait-image" alt="">
+            <button id="enlarge" aria-label="View larger image"><img id="result-portrait-image" alt=""></button>
           </figure>
           <span id="result-status" class="round-result-status">Correct</span>
           <strong id="result-person-name">Historical person</strong>
@@ -114,6 +114,7 @@
     </section>
     </div>
   </main>
+  <dialog id="artwork"><button aria-label="Close image" onclick="this.parentElement.close()">×</button><img alt=""><p></p><small></small></dialog>
   <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><p>Identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. A hint costs 25. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in Stockholm.</p></dialog>
 
   <footer class="site-footer">

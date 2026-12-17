@@ -143,3 +143,18 @@ body.untimed-game,body:has(.mast) {
 #rules button:focus-visible,.mast button:focus-visible {outline:3px solid #e3b05f;outline-offset:3px}
 @media(min-width:1001px){.map-card {position:sticky;top:16px}}
 @media(max-width:650px){.answer-card #round-result.round-result--has-portrait {grid-template-columns:90px minmax(0,1fr)}#round-result #result-portrait-image{height:115px}#round-result #result-person-name{font-size:24px;overflow-wrap:anywhere}}
+.answer-card #enlarge {display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+#artwork {width:min(500px,92vw);max-height:92dvh;background:#fffdf6;color:var(--ink);border:0;border-radius:16px;padding:24px;text-align:center}
+#artwork::backdrop {background:#0b302fdf}
+#artwork img {display:block;max-width:100%;height:auto;max-height:63dvh;margin:auto;border-radius:6px}
+#artwork p {font:600 1.5rem var(--serif);margin:14px 0 6px}
+#artwork small {overflow-wrap:anywhere}
+#artwork button {position:absolute;right:9px;top:9px;background:var(--jade);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:23px;cursor:pointer}
+body.site-page {background:var(--paper);color:var(--ink)}
+.site-page .site-header {background:#123a3c;color:#fff9eb;border-bottom:3px solid #c29352}
+.site-page .site-header a {color:#fff9eb}
+.site-page :is(.article-shell,.mode-page-shell) {margin:42px auto;max-width:860px;width:92%}
+.site-page :is(.article-hero,.mode-hero,.prose-section) {background:#fffef9;color:var(--ink);border:1px solid var(--hair);box-shadow:0 6px 22px #253c3010;border-radius:18px;padding:clamp(20px,4vw,42px)}
+.site-page :is(.article-hero,.mode-hero,.prose-section) :is(h1,h2,p) {color:var(--ink)}
+.site-page :is(h1,h2) {font-family:var(--serif);letter-spacing:-.03em}
+.site-page .mode-hero .primary-button {background:var(--jade);color:white;margin-top:20px}

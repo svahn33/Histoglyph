@@ -740,9 +740,9 @@ export default {
     "https://www.wikidata.org/wiki/Q311185"
   ],
   "person-agha-mohammad-khan-qajar-q324974": [
-    "Military leader",
-    "Founder of the Qajar Dynasty.",
-    "https://www.wikidata.org/wiki/Q324974"
+    "Shah",
+    "After years of conflict in Iran, he established a new royal dynasty and made Tehran his capital.",
+    "https://en.wikipedia.org/wiki/Agha_Mohammad_Khan_Qajar"
   ],
   "person-ahmad-al-mansur-q400911": [
     "Sultan",
@@ -845,9 +845,9 @@ export default {
     "https://www.wikidata.org/wiki/Q342137"
   ],
   "person-al-husayn-i-ibn-ali-q1324998": [
-    "Governor",
-    "Bey of Tunis.",
-    "https://www.wikidata.org/wiki/Q1324998"
+    "Ruler",
+    "He established a dynasty in Tunis that remained on the throne until the monarchy ended in 1957.",
+    "https://en.wikipedia.org/wiki/Al-Husayn_I_ibn_Ali"
   ],
   "person-al-kamil-q293464": [
     "Sultan",
@@ -1031,8 +1031,8 @@ export default {
   ],
   "person-alvaro-vi-of-kongo-q2720222": [
     "King",
-    "King of Kongou.",
-    "https://www.wikidata.org/wiki/Q2720222"
+    "He ruled the central African kingdom of Kongo from 1636 to 1641 and founded the Kinlaza royal house.",
+    "https://en.wikipedia.org/wiki/%C3%81lvaro_VI_of_Kongo"
   ],
   "person-alvin-york": [
     "Diarist",
@@ -1095,9 +1095,9 @@ export default {
     "https://www.wikidata.org/wiki/Q8612"
   ],
   "person-angelo-soliman-q536650": [
-    "Kammerdiener",
-    "African slaved person.",
-    "https://www.wikidata.org/wiki/Q536650"
+    "Courtier",
+    "Born in Africa, he became a prominent figure in Viennese court life and joined a Masonic lodge.",
+    "https://en.wikipedia.org/wiki/Angelo_Soliman"
   ],
   "person-anicetus-q546590": [
     "Catholic priest",
@@ -1310,9 +1310,9 @@ export default {
     "https://www.wikidata.org/wiki/Q797848"
   ],
   "person-baha-u-llah-q101054": [
-    "Poet",
-    "Founder of the Bahá'í Faith.",
-    "https://www.wikidata.org/wiki/Q101054"
+    "Religious leader",
+    "Born into an aristocratic family in Iran, he founded a faith that teaches the unity of humanity.",
+    "https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BCu'll%C3%A1h"
   ],
   "person-bahadur-shah-zafar-q127369": [
     "Emperor",
@@ -1820,9 +1820,9 @@ export default {
     "https://www.wikidata.org/wiki/Q57667"
   ],
   "person-dhu-l-nun-al-misri-q981803": [
-    "Theologian",
-    "Sufi saint.",
-    "https://www.wikidata.org/wiki/Q981803"
+    "Mystic",
+    "This Egyptian Sufi teacher explored how people might come to know the divine. Later writers also linked him to alchemy.",
+    "https://en.wikipedia.org/wiki/Dhu'l-Nun_al-Misri"
   ],
   "person-diego-velazquez-q297": [
     "Painter",
@@ -2110,9 +2110,9 @@ export default {
     "https://www.wikidata.org/wiki/Q47746"
   ],
   "person-evliya-celebi-q202308": [
-    "Writer",
-    "Turkish traveler and writer.",
-    "https://www.wikidata.org/wiki/Q202308"
+    "Traveller",
+    "He described journeys across the Ottoman Empire and beyond in a ten-volume travelogue called the Seyahatnâme.",
+    "https://en.wikipedia.org/wiki/Evliya_%C3%87elebi"
   ],
   "person-f-scott-fitzgerald-q93354": [
     "Writer",
@@ -2140,9 +2140,9 @@ export default {
     "https://www.wikidata.org/wiki/Q182363"
   ],
   "person-fatima-q180123": [
-    "Poet",
-    "Daughter of Muhammad.",
-    "https://www.wikidata.org/wiki/Q180123"
+    "Religious figure",
+    "She was the daughter of the prophet Muhammad and Khadija and the wife of Ali, the fourth caliph.",
+    "https://en.wikipedia.org/wiki/Fatima"
   ],
   "person-federico-fellini-q7371": [
     "Film director",
@@ -2315,9 +2315,9 @@ export default {
     "https://www.wikidata.org/wiki/Q80871"
   ],
   "person-gabrielle-petit": [
-    "Spy",
-    "Belgian spy.",
-    "https://www.wikidata.org/wiki/Q468263"
+    "Intelligence agent",
+    "She gathered information for Britain in occupied Belgium during World War I. German authorities executed her in 1916.",
+    "https://en.wikipedia.org/wiki/Gabrielle_Petit"
   ],
   "person-galal-al-din-el-suyuti-q468432": [
     "Historian",
@@ -2380,9 +2380,9 @@ export default {
     "https://www.wikidata.org/wiki/Q186492"
   ],
   "person-george-tupou-i-q379840": [
-    "Monarch",
-    "Monarch of Tonga.",
-    "https://www.wikidata.org/wiki/Q379840"
+    "King",
+    "He united the islands of Tonga under his rule and granted a written constitution in 1875.",
+    "https://en.wikipedia.org/wiki/George_Tupou_I"
   ],
   "person-george-tupou-ii-q379844": [
     "King",
@@ -2910,14 +2910,14 @@ export default {
     "https://www.wikidata.org/wiki/Q9312"
   ],
   "person-inca-garcilaso-de-la-vega-q334711": [
-    "Historian",
-    "Spanish chronicler.",
-    "https://www.wikidata.org/wiki/Q334711"
+    "Chronicler",
+    "Born in colonial Peru, he moved to Spain as a young man and wrote about the history of the Inca world.",
+    "https://en.wikipedia.org/wiki/Inca_Garcilaso_de_la_Vega"
   ],
   "person-inca-roca-q377942": [
-    "Emperor",
-    "7th Inca Emperor.",
-    "https://www.wikidata.org/wiki/Q377942"
+    "Ruler",
+    "Tradition counts him as the sixth ruler of Cusco and the first of the upper Cusco dynasty.",
+    "https://en.wikipedia.org/wiki/Inca_Roca"
   ],
   "person-ingrid-bergman": [
     "Autobiographer",
@@ -3096,8 +3096,8 @@ export default {
   ],
   "person-jami-q312458": [
     "Poet",
-    "Persian poet.",
-    "https://www.wikidata.org/wiki/Q312458"
+    "This Persian Sufi poet worked in Herat and retold the story of Yusuf and Zulaikha in verse.",
+    "https://en.wikipedia.org/wiki/Jami"
   ],
   "person-jamsetji-tata-q320109": [
     "Entrepreneur",
@@ -3625,9 +3625,9 @@ export default {
     "https://www.wikidata.org/wiki/Q41117"
   ],
   "person-king-andrianampoinimerina-q218622": [
-    "Born in Madagascar",
-    "King of Imerina.",
-    "https://www.wikidata.org/wiki/Q218622"
+    "Monarch",
+    "He reunited the central highland kingdom of Imerina on Madagascar after decades of division.",
+    "https://en.wikipedia.org/wiki/Andrianampoinimerina"
   ],
   "person-konstantin-rokossovsky": [
     "Military commander",
@@ -3655,9 +3655,9 @@ export default {
     "https://www.wikidata.org/wiki/Q8620"
   ],
   "person-lautaro-q453156": [
-    "Warrior",
-    "Leader of Mapuche people.",
-    "https://www.wikidata.org/wiki/Q453156"
+    "Military leader",
+    "He led Mapuche forces against the Spanish conquest of Chile and helped develop new tactics against cavalry.",
+    "https://en.wikipedia.org/wiki/Lautaro"
   ],
   "person-lavr-kornilov-q276193": [
     "General",
@@ -3666,8 +3666,8 @@ export default {
   ],
   "person-lebna-dengel-q558437": [
     "Emperor",
-    "Emperor of Ethiopia.",
-    "https://www.wikidata.org/wiki/Q558437"
+    "He ruled Ethiopia as Dawit II from 1508 to 1540 and sought Portuguese support against invading forces.",
+    "https://en.wikipedia.org/wiki/Dawit_II"
   ],
   "person-lee-boo-q18528489": [
     "Traveler",
@@ -4095,9 +4095,9 @@ export default {
     "https://www.wikidata.org/wiki/Q146256"
   ],
   "person-mirza-ghulam-ahmad-q312952": [
-    "Theologian",
-    "Indian religious leader.",
-    "https://www.wikidata.org/wiki/Q312952"
+    "Religious leader",
+    "He founded a Muslim religious movement in Qadian in Punjab and claimed to be the promised Messiah.",
+    "https://en.wikipedia.org/wiki/Mirza_Ghulam_Ahmad"
   ],
   "person-mobutu-sese-seko-q164535": [
     "Politician",
@@ -4860,9 +4860,9 @@ export default {
     "https://www.wikidata.org/wiki/Q354721"
   ],
   "person-ronald-golias-q44407": [
-    "Actor",
-    "Brazilian actor and comedian.",
-    "https://www.wikidata.org/wiki/Q44407"
+    "Comedian",
+    "This Brazilian television comedian played the character Bronco in the sitcom A Família Trapo.",
+    "https://en.wikipedia.org/wiki/Ronald_Golias"
   ],
   "person-ronald-ross-q102034": [
     "Writer",
@@ -4875,9 +4875,9 @@ export default {
     "https://www.wikidata.org/wiki/Q7231"
   ],
   "person-rose-of-lima-q244383": [
-    "Mystic",
-    "Dominican saint from Peru.",
-    "https://www.wikidata.org/wiki/Q244383"
+    "Religious figure",
+    "A member of the Dominican Third Order in Peru, she cared for people who were ill or living in poverty.",
+    "https://en.wikipedia.org/wiki/Rose_of_Lima"
   ],
   "person-rudolf-hess-q75866": [
     "Aircraft pilot",
@@ -4990,9 +4990,9 @@ export default {
     "https://www.wikidata.org/wiki/Q17892"
   ],
   "person-sarah-baartman-q232041": [
-    "Performing artist",
-    "Khoikhoi woman.",
-    "https://www.wikidata.org/wiki/Q232041"
+    "Historical figure",
+    "This Khoikhoi woman from southern Africa was exploited in public exhibitions in London and Paris. Her remains were returned to South Africa in 2002.",
+    "https://en.wikipedia.org/wiki/Sarah_Baartman"
   ],
   "person-sarah-bernhardt-q4605": [
     "Painter",
@@ -5151,8 +5151,8 @@ export default {
   ],
   "person-spearthrower-owl-q1291562": [
     "Historical figure",
-    "Teothiuacan ruler.",
-    "https://www.wikidata.org/wiki/Q1291562"
+    "Maya inscriptions record this figure from the Early Classic period. Scholars still debate his identity and ties to Teotihuacan.",
+    "https://en.wikipedia.org/wiki/Spearthrower_Owl"
   ],
   "person-srinivasa-ramanujan-q83163": [
     "Mathematician",
@@ -5220,9 +5220,9 @@ export default {
     "https://www.wikidata.org/wiki/Q4688112"
   ],
   "person-sunjata-keita-q175772": [
-    "Emperor",
-    "Emperor of Mali.",
-    "https://www.wikidata.org/wiki/Q175772"
+    "Ruler",
+    "He founded the Mali Empire in the thirteenth century. West African oral historians have preserved his story in an epic.",
+    "https://en.wikipedia.org/wiki/Sundiata_Keita"
   ],
   "person-susan-b-anthony": [
     "Women's rights activist",
@@ -5275,9 +5275,9 @@ export default {
     "https://www.wikidata.org/wiki/Q315888"
   ],
   "person-tariq-ibn-ziyad-q230497": [
-    "General",
-    "8th-century Muslim general.",
-    "https://www.wikidata.org/wiki/Q230497"
+    "Military commander",
+    "In 711 he led an army across the strait of Gibraltar and defeated the Visigothic king Roderic.",
+    "https://en.wikipedia.org/wiki/Tariq_ibn_Ziyad"
   ],
   "person-taufa-ahau-tupou-iv-of-tonga-q273739": [
     "King",
@@ -5350,9 +5350,9 @@ export default {
     "https://www.wikidata.org/wiki/Q43669"
   ],
   "person-thubten-gyatso-q25238": [
-    "Politician",
-    "13th Dalai Lama of Tibet.",
-    "https://www.wikidata.org/wiki/Q25238"
+    "Religious leader",
+    "As the thirteenth Dalai Lama, he governed Tibet through the collapse of China’s Qing dynasty.",
+    "https://en.wikipedia.org/wiki/13th_Dalai_Lama"
   ],
   "person-thucydides-q41683": [
     "Historian",
@@ -5456,8 +5456,8 @@ export default {
   ],
   "person-tupac-inca-yupanqui-q311415": [
     "Emperor",
-    "12th Inca Emperor.",
-    "https://www.wikidata.org/wiki/Q311415"
+    "He expanded the Inca realm along the Pacific coast and into the Andes as its tenth ruler.",
+    "https://en.wikipedia.org/wiki/Topa_Inca_Yupanqui"
   ],
   "person-tupac-katari-q468810": [
     "Indigenous leader",
@@ -5771,8 +5771,8 @@ export default {
   ],
   "person-yagan-q558986": [
     "Warrior",
-    "Australian Noongar warrior.",
-    "https://www.wikidata.org/wiki/Q558986"
+    "This Noongar man resisted British settlers in the Swan River region of Western Australia in the 1830s.",
+    "https://en.wikipedia.org/wiki/Yagan"
   ],
   "person-yasunari-kawabata-q43736": [
     "Novelist",
@@ -5825,9 +5825,9 @@ export default {
     "https://www.wikidata.org/wiki/Q11896"
   ],
   "person-zewditu-i-of-ethiopia-q148524": [
-    "Emperor",
-    "Empress of Ethiopia.",
-    "https://www.wikidata.org/wiki/Q148524"
+    "Empress",
+    "She reigned in Ethiopia from 1916 to 1930 while the future Haile Selassie served as regent.",
+    "https://en.wikipedia.org/wiki/Zewditu"
   ],
   "person-zheng-he-q7333": [
     "Explorer",

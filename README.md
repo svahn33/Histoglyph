@@ -63,7 +63,7 @@ All 1,202 people have a role and short biographical note in data/facts.js.
 The first 155 were written for levels 1 and 2. Additional notes use structured
 Wikidata statements (CC0), with source links on the answer cards. The Te
 Weherua account uses Te Ara. Historical depictions may be later interpretations.
-The 1,114 local illustrations include 94 Supabase images and Wikimedia Commons
+The 1,152 local illustrations include 94 Supabase images and Wikimedia Commons
 files with source, credit and licence information in data/people.js. Preserve
 these credits and links on redistribution. No live image API is used.
 Run node --test tools/daily.test.mjs after catalog changes.
