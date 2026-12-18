@@ -286,7 +286,8 @@ async function startRound() {
   portraitStage=saved.id===rounds[currentRound-1].id?saved.stage||0:0;
   loadPortrait(rounds[currentRound-1],()=>{if(!roundFinished)paintPortrait(portraitStage,hints)});
   hints=saved.id===rounds[currentRound-1].id?saved.count:0;
-  renderHints();
+  el("portrait-hint").hidden=true;
+  hintPanel.hidden=true;
   collectionDescription.textContent="Use the two locations and dates to identify this person.";
   el("turn").textContent="Person "+currentRound+" of 5";
   el("born").textContent=formatYear(rounds[currentRound-1].birth_year);
@@ -296,7 +297,7 @@ async function startRound() {
   await renderClue(rounds[currentRound - 1]);
   roundFinished = false;
   setControls(true);
-  paintPortrait(portraitStage,hints);
+  renderHints();
   if(matchMedia("(pointer:fine)").matches) guessInput.focus({preventScroll:true});
   if(el("game-map").getBoundingClientRect().top<0) el("game-map").scrollIntoView({block:"start"});
 }
