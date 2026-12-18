@@ -6,7 +6,7 @@ function read(key){
   try{return JSON.parse(localStorage.getItem("histoglyph."+key))||{}}catch{return {}}
 }
 export function logs(){
-  return {weekly:read("weekly.v1"),legacy:read("daily.v1"),...Object.fromEntries(["easy","medium","hard"].map(m=>[m,read("daily.v2."+m)]))};
+  return {reverse:read("reverse.v1"),weekly:read("weekly.v1"),legacy:read("daily.v1"),...Object.fromEntries(["easy","medium","hard"].map(m=>[m,read("daily.v2."+m)]))};
 }
 export function profile(){return progress(logs())}
 export function meter(node,p){

@@ -29,3 +29,27 @@ test("weekly awards and historic daily streaks are independent",()=>{
   assert(unlocked().includes("Triple crown"));
   assert(unlocked().includes("A week in history"));
 });
+
+import {weeklyHints} from "../js/weekly.js";
+import {music} from "../js/music.js";
+import facts from "../data/facts.js";
+test("music weeks use recognisable performers and distinct personal hints",()=>{
+  for(const name of music.keys())assert(people.some(p=>p.name===name&&p.difficulty<=2));
+  for(let i=0;i<52;i++){
+    const date=shift("2026-12-14",70*i);
+    const picks=weeklyChallenge(people,date);
+    assert.equal(new Set(picks.map(p=>p.id)).size,5);
+    assert(picks.filter(p=>p.difficulty===1).length>=3);
+    for(const p of picks)assert(music.has(p.name));
+  }
+});
+test("weekly hints add information beyond the theme",()=>{
+  for(let i=0;i<10;i++){
+    const date=shift("2026-12-14",7*i);
+    for(const p of weeklyChallenge(people,date)){
+      const [a,b]=weeklyHints(p,facts[p.id],week(date));
+      assert(a&&b&&a!==b&&a!==facts[p.id][0]);
+      assert(!a.toLowerCase().includes(p.name.toLowerCase()));
+    }
+  }
+});

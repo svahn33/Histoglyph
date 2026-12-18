@@ -29,6 +29,7 @@
       <p>Five lives, two places each. Can you name the person from their birthplace, place of death and dates?</p>
       <h2 id="choose-heading">Choose your difficulty</h2>
       <div id="levels"></div>
+      <a id="reverse" href="?level=reverse" hidden><span><small>Daily · Reverse Histoglyph</small><strong>Where did they live?</strong><small>Five portraits · Pin each birthplace and place of death</small></span><b></b></a>
       <a id="weekly" href="?level=weekly" hidden><span><small>Weekly challenge · 1.5× XP</small><strong></strong><small>Five lives · New theme every Monday</small></span><b></b></a>
       <button data-badges class="trophy">★ Achievements</button>
       <noscript>Turn on JavaScript to play. You can still explore the <a href="field-guide.html">field guide</a>.</noscript>
@@ -79,6 +80,14 @@
     </section>
 
     <section class="answer-card">
+      <section id="reverse-play" hidden>
+        <div id="target-header"><img id="target-photo" alt=""><div><small id="target-turn"></small><h2 id="target-name"></h2><strong id="target-years"></strong></div></div>
+        <details><summary>Portrait credit</summary><small id="target-credit"></small></details>
+        <p id="pin-tip" aria-live="polite"></p>
+        <div id="pin-controls"><button type="button"></button><button type="button"></button></div>
+        <button id="check-pins" disabled>Check both pins →</button>
+        <small>Closer pins earn more points. Your score is the average of both pins.</small>
+      </section>
       <form id="guess-form">
         <div class="turn" id="turn"></div>
         <h2>Who lived here?</h2>
@@ -112,6 +121,8 @@
         <strong id="hint-text">Occupation</strong>
       </div>
 
+      <canvas id="mystery-photo" aria-label="Mystery portrait" hidden></canvas>
+      <button id="portrait-hint" type="button" hidden></button>
       <div class="action-row">
         <button id="hint-button" class="secondary-button" type="button">
           Hint
@@ -140,13 +151,13 @@
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2>Portrait collection</h2>
     <div class="meter" id="gallery-progress"></div><small id="rank-next"></small>
-    <p>Weekly challenges earn ×1.5 XP. Daily points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
-    <p>Earn gold without hints, silver with one or bronze with two or three. Your best medal stays. Select a portrait for its story.</p>
+    <p>Reverse earns ×1 XP. Weekly challenges earn ×1.5 XP. Daily points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
+    <p>Earn gold for 100 points, silver for 70–99 and bronze for 1–69. Your best medal stays. Select a portrait for its story.</p>
     <strong id="counts"></strong>
     <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>
     <div id="cards"></div>
   </dialog>
-  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. A hint costs 25. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
+  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>In Reverse, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In the original game, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a portrait in four steps for 15, 15, 20 and 25 points. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
 
   <footer class="site-footer journal-footer"><a href="/">© 2026 Histoglyph</a><nav aria-label="Site information"><a href="how-it-works.html">How to play</a>
 <a href="field-guide.html">Field guide</a>
@@ -172,6 +183,7 @@
         <small id="game-summary-main-detail"></small>
       </div>
 
+      <section id="connection" hidden aria-live="polite"></section>
       <button class="trophy" data-badges id="round-awards">★ Achievements</button><div id="earned"></div><div class="meter" id="summary-progress"></div>
       <section id="journeys"><div class="map-key"><b>● Born</b><b>● Died</b><button id="all-lives">Show all five</button></div>
       <div id="recap-map" class="offline-vector-map" aria-label="Birth and death locations"></div>

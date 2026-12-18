@@ -1,3 +1,4 @@
+import {music} from "./music.js";
 import {challenge,levels,shift} from "./daily.js";
 
 export const themes=[
@@ -18,7 +19,7 @@ export function week(date){
   const [title,...roles]=themes[((n%themes.length)+themes.length)%themes.length];
   return {start,title,roles,n};
 }
-export function weeklyChallenge(people,date){
+export function weeklyChallenge(people,date,{legacy=false}={}){
   const {start,roles,n}=week(date);
   const blocked=new Set();
   for(let i=0;i<7;i++)for(const mode of Object.keys(levels)){
@@ -31,6 +32,12 @@ export function weeklyChallenge(people,date){
     const j=seed%(i+1);
     [pool[i],pool[j]]=[pool[j],pool[i]];
   }
+  if(!legacy && roles.includes("composer")){
+    const familiar=pool.filter(p=>music.has(p.name));
+    const hits=familiar.filter(p=>p.difficulty===1);
+    const picks=hits.slice(0,3);
+    return picks.concat(familiar.filter(p=>!picks.includes(p))).slice(0,5);
+  }
   // Start with familiar faces where the theme permits.
   const picks=[];
   for(const rank of [1,2,2,3,4]){
@@ -39,4 +46,14 @@ export function weeklyChallenge(people,date){
     picks.push(pool.shift());
   }
   return picks;
+}
+
+export function weeklyHints(person,fact,theme){
+  if(theme.roles.includes("composer") && music.has(person.name))return music.get(person.name);
+  const places="From "+person.birth_place.name+" to "+person.death_place.name;
+  const text=fact?.[1]?.trim();
+  const names=[person.name,...person.answers,person.name.split(" ").at(-1)];
+  const reveals=text && names.some(n=>n.length>=3&&text.toLowerCase().includes(n.toLowerCase()));
+  if(text && !reveals && text.length>25)return [text,places];
+  return [places,"The name begins with "+person.name[0]+" and contains "+person.name.replace(/[^\p{L}]/gu,"").length+" letters."];
 }

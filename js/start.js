@@ -12,7 +12,7 @@ function saved(key) {
   catch { return {}; }
 }
 
-if (params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level"))) {
+if (params.get("level")==="reverse" || params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level"))) {
   document.body.classList.remove("choosing");
   await import("./game.js");
 } else {
@@ -37,6 +37,10 @@ if (params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level")))
     document.querySelector("#levels").append(link);
   }
   if(!practice){
+    const reverse=document.querySelector("#reverse");
+    reverse.hidden=false;
+    const pins=saved("histoglyph.reverse.v1")[now]||[];
+    reverse.querySelector("b").textContent=pins.length===5?total(pins)+" / 500 · Results →":pins.length?"Resume "+pins.length+"/5 →":"Play Reverse →";
     const {start,title}=week(now);
     const rows=saved("histoglyph.weekly.v1")[start]||[];
     const link=document.querySelector("#weekly");

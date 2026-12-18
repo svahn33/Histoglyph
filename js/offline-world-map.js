@@ -323,6 +323,10 @@ export class DetailedWorldMap {
 
     const finishPointer = event => {
       const wasMoved = this.didMove;
+      if(event.type==="pointerup" && !wasMoved && this.activePointers.has(event.pointerId)
+        && this.activePointers.size===1 && this.options.onPick){
+        this.options.onPick(this.clientPointToLocation(event.clientX,event.clientY));
+      }
       this.activePointers.delete(event.pointerId);
       if (this.container.hasPointerCapture(event.pointerId)) this.container.releasePointerCapture(event.pointerId);
       if (this.activePointers.size === 0) {

@@ -35,7 +35,7 @@ export function recap(people,results,year){
     const pair=["birth","death"].map((kind,k)=>{
       const place=p[kind+"_place"];
       const text=year(p[kind+"_year"])+" · "+[place.name,place.country].filter(Boolean).join(", ");
-      row.querySelectorAll("small")[k].textContent=(k?"Died ":"Born ")+text;
+      row.querySelectorAll("small")[k].textContent=(k?"Died ":"Born ")+text+(results[i].km?" · "+Math.round(results[i].km[k])+" km off":"");
       const pin=document.createElement("button");
       pin.className="life-pin offline-map-marker "+kind;
       pin.textContent=i+1;

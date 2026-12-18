@@ -80,7 +80,8 @@ export function streak(history, date) {
 }
 
 export function points(r) {
-  return r.correct ? 100 - 25 * (r.hints ?? Number(!!r.hint)) : 0;
+  if(r.km)return r.score;
+  return r.correct ? 100 - 25 * (r.hints ?? Number(!!r.hint)) - (r.portraitCost||0) : 0;
 }
 export function total(rows) { return rows.reduce((sum,r)=>sum+points(r),0); }
 export function tile(r) { return !r.correct ? "🟥" : points(r)===100 ? "🟩" : "🟨"; }

@@ -1,4 +1,7 @@
-import {week,weeklyChallenge} from "./weekly.js";
+import {reverseRound,connection,portraitCosts} from "./discovery.js";
+import {reverseControls} from "./reverse.js";
+import {loadPortrait,paintPortrait} from "./mystery.js";
+import {week,weeklyChallenge,weeklyHints} from "./weekly.js";
 import {badges} from "./badges.js";
 import {logs,profile,refresh,meter,celebrate} from "./gallery.js";
 import {reward,medals} from "./progress.js";
@@ -10,16 +13,17 @@ import facts from "../data/facts.js";
 import {setupArchive} from "./archive.js";
 const now=today();
 const mode=new URLSearchParams(location.search).get("level");
+const reverse=mode==="reverse";
 const weekly=mode==="weekly";
 const theme=week(now);
 const requested=new URLSearchParams(location.search).get("date");
-const date=weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
+const date=reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
 const practice=!weekly&&date!==now;
 const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
 const label=weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
-const rounds=weekly?weeklyChallenge(people,date):challenge(people,date,mode);
+let rounds=reverse?reverseRound(people,date):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
 const roundCount=rounds.length;
-const dailyKey=weekly?"histoglyph.weekly.v1":"histoglyph.daily.v2."+mode;
+const dailyKey=reverse?"histoglyph.reverse.v1":weekly?"histoglyph.weekly.v1":"histoglyph.daily.v2."+mode;
 const practiceKey="histoglyph.practice.v2."+mode;
 const storageKey=practice?practiceKey:dailyKey;
 const hintKey=storageKey+".clues."+date;
@@ -30,6 +34,12 @@ let historyLog = {};
 try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
 const previous = historyLog[date];
+// Keep old music rounds intact when a player has answered or spent a hint.
+const musicWeek=weekly && theme.roles.includes("composer");
+const savedEntry=previous?.[0] || read(hintKey);
+const legacyMusic=musicWeek && savedEntry.id && !savedEntry.musicVersion;
+if(legacyMusic)rounds=weeklyChallenge(people,date,{legacy:true});
+const version=musicWeek&&!legacyMusic?{musicVersion:2}:{};
 if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
   try {
     localStorage.setItem(storageKey + ".archive." + date, JSON.stringify(previous));
@@ -38,7 +48,7 @@ if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
 }
 const results = historyLog[date] ||= [];
 let currentRound = results.length + 1;
-let hints=0;
+let hints=0,portraitStage=0;
 let roundFinished = true;
 let gameFinished = false;
 const showPlacesInitially = false;
@@ -81,6 +91,13 @@ const gameSummaryMode = el("game-summary-mode");
 const gameSummaryHints = el("game-summary-hints");
 const playAgainButton = el("play-again-button");
 const worldMap = new DetailedWorldMap(el("game-map"));
+const pinGame=reverse?reverseControls(worldMap,row=>finish(row.score>0,row)):null;
+if(reverse){
+  document.body.classList.add("reverse-mode");
+  document.querySelector(".atlas-heading h1").textContent="Reverse Histoglyph";
+  el("reverse-play").hidden=false;
+  worldMap.maximumScale=18;
+}
 function formatYear(year) {
   return Number(year) < 0 ? `${Math.abs(Number(year))} BC` : String(year);
 }
@@ -92,7 +109,7 @@ function setControls(enabled) {
   guessInput.disabled = !enabled;
   guessButton.disabled = !enabled;
   revealButton.disabled = !enabled;
-  hintButton.disabled = !enabled || (hints===3);
+  hintButton.disabled = !enabled || hints*25+portraitCosts[portraitStage]>=51;
 }
 guessForm.before(resultOverlay);
 function clearResultPortrait() {
@@ -244,19 +261,30 @@ function renderHints(){
   const clues=[role || "Born in "+(p.birth_place.country || p.birth_place.name),
     (!revealsName && fact?.[1]) || "From "+p.birth_place.name+" to "+p.death_place.name,
     p.name.replace(/(\p{L})(\p{L}+)/gu,(_,first,rest)=>first+"·".repeat(rest.length))];
+  if(weekly)[clues[0],clues[1]]=weeklyHints(p,fact,theme);
   hintPanel.hidden=!hints;
   hintText.textContent=clues.slice(0,hints).join("\n");
-  hintButton.disabled=hints===3;
-  hintButton.textContent=hints===3?"All clues used":"Hint "+(hints+1)+"/3 · −25";
+  hintButton.disabled=hints*25+portraitCosts[portraitStage]>50;
+  paintPortrait(portraitStage,hints);
+  hintButton.textContent=hintButton.disabled?"Hint limit reached":"Hint "+(hints+1)+"/3 · −25";
 }
 async function startRound() {
   if (currentRound > roundCount) return showGameOver();
   roundFinished = true;
   setControls(false);
   hideResult();
-  worldMap.scene.querySelector(".journey")?.remove();
+  worldMap.scene.querySelectorAll(".journey").forEach(n=>n.remove());
   el("game-map").classList.remove("pulse");
+  if(reverse){
+    el("target-turn").textContent="Person "+currentRound+" of 5";
+    await pinGame.start(rounds[currentRound-1]);
+    roundFinished=false;
+    if(el("game-map").getBoundingClientRect().top<0)el("game-map").scrollIntoView();
+    return;
+  }
   const saved=read(hintKey);
+  portraitStage=saved.id===rounds[currentRound-1].id?saved.stage||0:0;
+  loadPortrait(rounds[currentRound-1],()=>{if(!roundFinished)paintPortrait(portraitStage,hints)});
   hints=saved.id===rounds[currentRound-1].id?saved.count:0;
   renderHints();
   collectionDescription.textContent="Use the two locations and dates to identify this person.";
@@ -268,18 +296,19 @@ async function startRound() {
   await renderClue(rounds[currentRound - 1]);
   roundFinished = false;
   setControls(true);
+  paintPortrait(portraitStage,hints);
   if(matchMedia("(pointer:fine)").matches) guessInput.focus({preventScroll:true});
   if(el("game-map").getBoundingClientRect().top<0) el("game-map").scrollIntoView({block:"start"});
 }
 
-async function finish(correct) {
+async function finish(correct,pinResult={}) {
   if (roundFinished) return;
   roundFinished = true;
   setControls(false);
   const person = rounds[currentRound - 1];
   const before=profile();
   if(correct)celebrate();
-  results.push({id: person.id, correct, hints});
+  results.push({id: person.id, correct,hints,portraitStage,portraitCost:portraitCosts[portraitStage],...pinResult,...version});
   try {
     localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
   } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
@@ -291,6 +320,12 @@ async function finish(correct) {
   showRoundResult({person_name: person.name, occupations: person.occupations, outcome: correct ? "correct" : "revealed"});
   const row=results.at(-1),earned=reward(row,mode);
   resultOverlay.classList.toggle("gold-frame",earned.grade===3&&!practice);
+  if(reverse){
+    nextButton.disabled=true;
+    await pinGame.reveal(row);
+    nextButton.disabled=false;
+    return;
+  }
   if(!correct)return;
   connect(worldMap,worldMap.markers.map(m=>m.position),"#b07626");
   el("game-map").classList.add("pulse");
@@ -309,10 +344,10 @@ async function finish(correct) {
 
 function showGameOver() {
   gameFinished = true;
-  if(!weekly)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+  if(!weekly&&!reverse)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
   resultOverlay.hidden = true;
   const correctAnswers = results.filter(r => r.correct).length;
-  const hintsUsed = results.reduce((n,r)=>n+(r.hints??Number(!!r.hint)),0);
+  const hintsUsed = results.reduce((n,r)=>n+(r.portraitStage||0)+(r.hints??Number(!!r.hint)),0);
   const accuracy = correctAnswers * 20;
   gameSummaryCollection.textContent = date + " · " + label + " · Life & Death Map";
   gameSummaryMessage.textContent = endMessage(accuracy);
@@ -335,16 +370,58 @@ function showGameOver() {
   }
   el("back-today").hidden=!practice;
   if(practice)gameSummaryMainDetail.textContent="Practice · daily stats unchanged";
+  if(reverse){
+    gameSummaryCorrect.previousElementSibling.textContent="Pins ≤ 50 km";
+    gameSummaryCorrect.textContent=results.flatMap(r=>r.km).filter(k=>k<=50).length+" / 10";
+    gameSummaryAccuracy.previousElementSibling.textContent="Score";
+    gameSummaryAccuracy.textContent=Math.round(total(results)/5)+"%";
+    gameSummaryHints.previousElementSibling.textContent="Best pin";
+    gameSummaryHints.textContent=Math.round(Math.min(...results.flatMap(r=>r.km)))+" km";
+    gameSummaryMessage.textContent="Explore the five lives below to compare your distances.";
+  }
   gameSummaryModal.hidden = false;
   document.body.classList.add("game-summary-open");
-  const p=profile();
-  el("earned").textContent=practice?"Practice · no XP or medals":"+"+results.reduce((n,r)=>n+reward(r,mode).xp,0)+" XP · "+results.filter(r=>points(r)===100).length+" gold";
-  meter(el("summary-progress"),p);
+  renderRewards();
+  if(!practice)showConnection();
   recap(rounds,results,formatYear);
   document.querySelectorAll(".mast,.game-shell,.site-footer").forEach(n=>n.inert=true);
   el("game-summary-title").tabIndex=-1;
   el("game-summary-title").focus({preventScroll:true});
   document.querySelector(".game-summary-card").scrollTop=0;
+}
+function renderRewards(){
+  const p=profile();
+  el("earned").textContent=practice?"Practice · no XP or medals":"+"+results.reduce((n,r)=>n+reward(r,mode).xp+(r.bonus||0),0)+" XP · "+results.filter(r=>points(r)===100).length+" gold";
+  meter(el("summary-progress"),p);
+}
+function showConnection(){
+  const quiz=connection(rounds,date);
+  if(!quiz)return;
+  const panel=el("connection"),last=results.at(-1);
+  panel.hidden=false;
+  panel.replaceChildren();
+  if(last.connection){
+    panel.textContent=(last.bonus?"★ +100 bonus XP · ":"Answer · ")+quiz.answer;
+    return;
+  }
+  panel.innerHTML="<strong>Historical Connections · +100 XP</strong><p>What connects all five people? One attempt.</p>";
+  for(const choice of quiz.choices){
+    const button=document.createElement("button");
+    button.textContent=choice;
+    button.onclick=()=>{
+      const log=read(storageKey);
+      if(log[date]?.at(-1)?.connection){
+        Object.assign(last,log[date].at(-1));
+      }else{
+        last.connection=choice;
+        last.bonus=choice===quiz.answer?100:0;
+        try{localStorage.setItem(storageKey,JSON.stringify({...log,[date]:results}))}catch{}
+        if(last.bonus)celebrate();
+      }
+      refresh();renderRewards();showConnection();
+    };
+    panel.append(button);
+  }
 }
 
 playAgainButton.onclick = async () => {
@@ -360,10 +437,18 @@ guessForm.onsubmit = event => {
   guessInput.select();
 };
 hintButton.onclick=()=>{
-  if(roundFinished||hints>=3)return;
+  if(roundFinished||reverse||hintButton.disabled)return;
   hints++;
-  try{localStorage.setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints}))}catch{}
+  saveClues();
+};
+function saveClues(){
+  try{localStorage.setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints,stage:portraitStage,...version}))}catch{}
   renderHints();
+}
+el("portrait-hint").onclick=()=>{
+  if(roundFinished||reverse||el("portrait-hint").disabled)return;
+  portraitStage++;
+  saveClues();
 };
 revealButton.onclick = () => finish(false);
 nextButton.onclick = () => {
@@ -393,12 +478,12 @@ el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 el("back-today").href="?level="+mode;
 document.querySelectorAll(".switch").forEach(a=>a.href=practice?"?date="+date:"./");
-if(weekly){
+if(weekly||reverse){
   document.querySelectorAll("[data-archive]").forEach(b=>b.remove());
   document.querySelector(".atlas-heading .switch").textContent="← Back to home";
 }
 collectionBreadcrumb.textContent=weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-if(!weekly)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+if(!weekly&&!reverse)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);
 watchDay(weekly?theme.start:now,()=>location.replace("./"),weekly?d=>week(d).start:undefined);

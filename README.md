@@ -59,7 +59,7 @@ See https://supabase.com/pricing for current terms.
 
 ## Daily scoring and archive
 
-Five correct answers without help earn 500 points. Each hint costs 25 points
+Five correct answers without help earn 500 points. Each text hint costs 25 points
 on that person. Older Boolean hint flags count as one hint. Practice uses
 histoglyph.practice.v2.<level> and never changes daily streaks. The archive covers
 today and the prior 34 local dates. Accuracy groups use birth year.
@@ -89,3 +89,12 @@ The ten themes rotate automatically. Weekly picks exclude the entire week's
 daily lineups. Weekly play earns 1.5× XP and portraits without affecting daily
 streaks. The twelve achievements are derived from saved results on this device.
 Practice is excluded. Run node --test tools/*.test.mjs to verify scheduling.
+
+## Reverse, connections and portraits
+
+Reverse uses histoglyph.reverse.v1 by local date. Each of five scores averages
+two great-circle distance scores. Themed Reverse selections run every third
+day. A shared-lifetime question can also appear on eligible days. Store the
+single answer and XP award on the final result so reloads never add more XP.
+Portrait stages cost 15/15/20/25 and share a 75-point cap with text clues.
+Music weeks use curated pairings. Retain the legacy algorithm for saved games.

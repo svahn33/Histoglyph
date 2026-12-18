@@ -96,3 +96,38 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #weekly:not([hidden]){flex-direction:column;align-items:stretch;text-align:center;padding:15px}
 #game-summary-modal .home-action{width:100%;box-sizing:border-box}
 }
+#reverse:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 26px;background:linear-gradient(110deg,#fffaf0,#f4e3bf);border:1px solid #c29d61;border-radius:16px;margin-top:18px;text-decoration:none;text-align:left;color:#163d3b}
+#reverse span{display:grid;gap:5px}
+#reverse small:first-child,#target-turn{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:#815123}
+#reverse strong{font:500 28px var(--serif)}
+#reverse b,#check-pins{padding:12px 17px;border-radius:10px;font-size:14px;background:#154843;color:white}
+#reverse:hover b,#check-pins:hover{background:#21655c}
+.reverse-mode :is(#guess-form,#hint-panel,#hint-button,#reveal-button,#portrait-hint,#mystery-photo),.answer-card:has(#round-result:not([hidden])) :is(#reverse-play,#portrait-hint,#mystery-photo){display:none!important}
+#target-header{display:flex;align-items:center;gap:16px}
+#target-photo{width:37%;max-width:145px;height:156px;object-fit:contain;background:#f4efe4;border-radius:9px}
+#target-header h2{font:600 clamp(24px,2.4vw,36px)/1.08 var(--serif);overflow-wrap:anywhere}
+#reverse-play details{font-size:12px;margin:6px 0;overflow-wrap:anywhere}
+#reverse-play summary{cursor:pointer}
+#pin-tip{line-height:1.45;margin:14px 0;font-weight:600}
+#pin-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pin-controls button{border:2px solid #137351;background:#f7faf6;color:#10563f}
+#pin-controls button:last-child{border-color:#b23c31;color:#922f25}
+#pin-controls button[aria-pressed=true]{color:white;background:#137351}
+#pin-controls button:last-child[aria-pressed=true]{background:#b23c31}
+#check-pins{margin:12px 0;width:100%;border:0}
+#reverse-play>small{font-size:12px;line-height:1.4;color:#516560}
+#game-map .guess-pin{width:24px;height:24px;display:grid;place-items:center;pointer-events:none;color:white;font:700 12px Arial;z-index:3}
+.reverse-mode #game-map{cursor:crosshair}
+.reverse-mode #result-metric{white-space:pre-line;font-size:14px}
+#portrait-hint{width:100%;border:1px solid #c49c59;background:#fbf0d7;color:#714415;margin-top:12px}
+#mystery-photo:not([hidden]){display:block;width:145px;height:174px;background:#e8dfcd;border-radius:8px;margin:12px auto 0}
+#connection:not([hidden]){max-width:680px;margin:12px auto;padding:14px;background:#f8eed8;border:1px solid #c5a367;border-radius:12px;color:#664118}
+#connection p{margin:6px auto}
+#connection button{color:#143d39;background:#fffdf6;padding:10px 12px;margin:4px;border:1px solid #bda781;border-radius:9px;cursor:pointer}
+#connection button:hover{background:#174a46;color:white}
+@media(max-width:600px){
+#reverse:not([hidden]){flex-direction:column;align-items:stretch;text-align:center;padding:15px}
+#target-photo{height:94px;width:78px}
+#target-header h2{font-size:23px}
+#pin-tip{font-size:14px;margin:8px 0}
+}
