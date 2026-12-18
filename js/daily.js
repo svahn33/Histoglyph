@@ -1,5 +1,21 @@
 export function today(now = new Date()) {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(now);
+  const pad = n => String(n).padStart(2, "0");
+  return [now.getFullYear(), pad(now.getMonth()+1), pad(now.getDate())].join("-");
+}
+
+// A local calendar day can be shorter or longer than 24 hours.
+export function watchDay(date, reset) {
+  let timer;
+  function check() {
+    clearTimeout(timer);
+    const now = new Date();
+    if (today(now) !== date) return reset();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+    timer = setTimeout(check, Math.min(60000, midnight-now));
+  }
+  for (const event of ["pageshow","focus"]) window.addEventListener(event,check);
+  document.addEventListener("visibilitychange",check);
+  check();
 }
 
 function shuffled(deck) {

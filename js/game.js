@@ -1,6 +1,9 @@
+import {profile,refresh,meter,celebrate} from "./gallery.js";
+import {reward,medals} from "./progress.js";
+import {connect,recap} from "./recap.js";
 import { DetailedWorldMap } from "./offline-world-map.js";
 import people from "../data/people.js";
-import {today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
+import {watchDay, today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
 import facts from "../data/facts.js";
 import {setupArchive} from "./archive.js";
 const now=today();
@@ -247,6 +250,8 @@ async function startRound() {
   roundFinished = true;
   setControls(false);
   hideResult();
+  worldMap.scene.querySelector(".journey")?.remove();
+  el("game-map").classList.remove("pulse");
   const saved=read(hintKey);
   hints=saved.id===rounds[currentRound-1].id?saved.count:0;
   renderHints();
@@ -268,15 +273,34 @@ async function finish(correct) {
   roundFinished = true;
   setControls(false);
   const person = rounds[currentRound - 1];
+  const before=profile();
+  if(correct)celebrate();
   results.push({id: person.id, correct, hints});
   try {
     localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
   } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
   updateScore();
+  refresh();
   await renderClue(person, true);
   setFeedback("");
   nextButton.disabled = false;
   showRoundResult({person_name: person.name, occupations: person.occupations, outcome: correct ? "correct" : "revealed"});
+  const row=results.at(-1),earned=reward(row,mode);
+  resultOverlay.classList.toggle("gold-frame",earned.grade===3&&!practice);
+  if(!correct)return;
+  connect(worldMap,worldMap.markers.map(m=>m.position),"#b07626");
+  el("game-map").classList.add("pulse");
+  const old=before.cards.get(person.id)||0;
+  const change=old<earned.grade?(old?" upgraded":" unlocked"):"";
+  const suffix=practice?"":" · +"+earned.xp+" XP · "+medals[earned.grade]+change;
+  const start=performance.now(),duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:450;
+  function count(){
+    if(results.at(-1)!==row||resultOverlay.hidden)return;
+    const fraction=duration?Math.min(1,(performance.now()-start)/duration):1;
+    resultStatusElement.textContent="Correct · +"+Math.round(points(row)*fraction)+" pts"+suffix;
+    if(fraction<1)requestAnimationFrame(count);
+  }
+  count();
 }
 
 function showGameOver() {
@@ -295,12 +319,19 @@ function showGameOver() {
   gameSummaryMainLabel.textContent = total(results) + " / 500 points";
   gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
-  gameSummaryMainDetail.textContent = "Next challenge at midnight in Stockholm";
+  gameSummaryMainDetail.textContent = "Next challenge at your local midnight";
   el("back-today").hidden=!practice;
   if(practice)gameSummaryMainDetail.textContent="Practice · daily stats unchanged";
   gameSummaryModal.hidden = false;
   document.body.classList.add("game-summary-open");
-  playAgainButton.focus();
+  const p=profile();
+  el("earned").textContent=practice?"Practice · no XP or medals":"+"+results.reduce((n,r)=>n+reward(r,mode).xp,0)+" XP · "+results.filter(r=>points(r)===100).length+" gold";
+  meter(el("summary-progress"),p);
+  recap(rounds,results,formatYear);
+  document.querySelectorAll(".mast,.game-shell,.site-footer").forEach(n=>n.inert=true);
+  el("game-summary-title").tabIndex=-1;
+  el("game-summary-title").focus({preventScroll:true});
+  document.querySelector(".game-summary-card").scrollTop=0;
 }
 
 playAgainButton.onclick = async () => {
@@ -328,7 +359,7 @@ nextButton.onclick = () => {
   startRound().catch(handleError);
 };
 document.addEventListener("keydown", event => {
-  if (!el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
+  if (!el("gallery").open && !el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
     nextButton.click();
   }
@@ -353,4 +384,4 @@ collectionBreadcrumb.textContent=label+" · "+(practice?"Practice ":"Daily ")+"#
 setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);
-setInterval(()=>{if(today()!==now)location.replace("./")},30000);
+watchDay(now,()=>location.replace("./"));

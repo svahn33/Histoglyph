@@ -19,8 +19,23 @@ for (let i=0; i<3000; i++) {
   assert.equal(ids.size,15);
 }
 assert.equal(seen.size,people.length);
-assert.equal(today(new Date("2026-06-30T22:00Z")),"2026-07-01");
-assert.equal(today(new Date("2026-12-31T22:59Z")),"2026-12-31");
+const originalTZ = process.env.TZ;
+try {
+  for(const [zone,instant,expected] of [
+    ["Europe/Stockholm","2026-06-30T22:00Z","2026-07-01"],
+    ["America/New_York","2026-07-01T03:59:59Z","2026-06-30"],
+    ["America/New_York","2026-07-01T04:00Z","2026-07-01"],
+    ["Asia/Kathmandu","2026-12-31T18:15Z","2027-01-01"],
+    ["Pacific/Auckland","2026-12-31T11:00Z","2027-01-01"],
+    ["America/Los_Angeles","2026-03-09T07:00Z","2026-03-09"]
+  ]){
+    process.env.TZ=zone;
+    assert.equal(today(new Date(instant)),expected,zone);
+  }
+} finally {
+  if(originalTZ===undefined)delete process.env.TZ;
+  else process.env.TZ=originalTZ;
+}
 assert.equal(streak({"2026-12-31":Array(5),"2027-01-01":Array(5)},"2027-01-01"),2);
 const portraits = people.filter(p => p.portrait);
 assert.ok(portraits.length>=1152);

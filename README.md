@@ -3,20 +3,24 @@
 Serve the repository root as static files. No build, scheduled job, API key,
 environment variables or database are needed for play. Run locally with
 `python3 -m http.server 8000` and open http://localhost:8000/.
-Run `node --test tools/daily.test.mjs` with Node 24.
+Run `node --test tools/*.test.mjs` with Node 24.
 
 ## Deployment
 
 Deploy the root with the existing static host. Preserve _redirects or configure
 equivalent redirects for old game URLs. Revalidate index.html, js/ and data/
-on deploy. For a minimal public deployment include only index.html, about.html,
-editorial.html, privacy.html, how-it-works.html, styles.css, atlas.css, assets/, js/game.js,
-js/start.js, js/daily.js, js/archive.js, js/offline-world-map.js, data/facts.js, data/people.js, _redirects, robots.txt,
-ads.txt and sitemap.xml. Revert to 423d960 to restore the previous client.
+on deploy. Include all public HTML and CSS files, assets/, js/, data/, _redirects, robots.txt,
+ads.txt and sitemap.xml. The hosting provider redirects .html URLs to clean URLs.
+
+## Advertising
+The account meta tag and ads.txt identify the publisher for AdSense review.
+No ad requests are enabled. Verify the domain, request review, configure and test a
+certified CMP, update the privacy notice and check image rights before enabling ads.
+Keep ads away from game controls, dialogs and navigation.
 
 ## Daily rules
 
-The device clock determines the Europe/Stockholm date. Each person has a manually estimated recognition level for a broad Western
+The device clock determines the local date at midnight, including daylight saving changes. Each person has a manually estimated recognition level for a broad Western
 audience, independent of birthplace or historical importance. Edit
 `data/difficulty.json` by stable person ID before regenerating the catalog.
 Assign a level to any new ID. Levels run from 1 (widely recognized) to 5
@@ -58,7 +62,7 @@ See https://supabase.com/pricing for current terms.
 Five correct answers without help earn 500 points. Each hint costs 25 points
 on that person. Older Boolean hint flags count as one hint. Practice uses
 histoglyph.practice.v2.<level> and never changes daily streaks. The archive covers
-today and the prior 34 Stockholm dates. Accuracy groups use birth year.
+today and the prior 34 local dates. Accuracy groups use birth year.
 All 1,704 people have a role and short biographical note in data/facts.js.
 The first 155 were written for levels 1 and 2. Additional notes use structured
 Wikidata statements (CC0), with source links on the answer cards. The Te
@@ -66,11 +70,11 @@ Weherua account uses Te Ara. Historical depictions may be later interpretations.
 The 1,654 local illustrations include 94 Supabase images and Wikimedia Commons
 files with source, credit and licence information in data/people.js. Preserve
 these credits and links on redistribution. No live image API is used.
-Run node --test tools/daily.test.mjs after catalog changes.
+Run node --test tools/*.test.mjs after catalog changes.
 
 ## December 2026 expansion
 
-From 18 December (Stockholm time), Easy has 329 people and Medium has 529.
+From 18 December (local time), Easy has 329 people and Medium has 529.
 The new group of 502 people is marked with its introduction date in the catalog.
 Within each rank the new group plays first, followed by the old lineup at its
 next scheduled position. Earlier dates retain the old daily schedule. Minimum

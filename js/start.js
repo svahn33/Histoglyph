@@ -1,4 +1,5 @@
-import {levels, shift, today, total} from "./daily.js";
+import "./gallery.js";
+import {watchDay, levels, shift, today, total} from "./daily.js";
 
 const params = new URLSearchParams(location.search);
 const now = today();
@@ -42,5 +43,5 @@ if (Object.hasOwn(levels,params.get("level"))) {
     legacy.querySelector("div").append(line);
     legacy.hidden=false;
   }
-  setInterval(()=>{if(today()!==now)location.reload()},30000);
+  watchDay(now,()=>location.replace("./"));
 }

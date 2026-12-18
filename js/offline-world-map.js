@@ -87,7 +87,7 @@ function getRobinsonFactors(absoluteLatitude) {
   };
 }
 
-function projectRobinson(latitude, longitude) {
+export function projectRobinson(latitude, longitude) {
   const lat = clamp(Number(latitude), -90, 90);
   const lon = normaliseLongitude(longitude);
   const factors = getRobinsonFactors(Math.abs(lat));
@@ -364,6 +364,7 @@ export class DetailedWorldMap {
     this.markerLayer.querySelectorAll('.offline-map-marker').forEach(marker => {
       marker.style.setProperty('--marker-inverse-scale', inverseScale);
     });
+    this.onViewChange?.();
     this.updateLabelAnchors();
     this.scheduleLabelLayout();
   }
