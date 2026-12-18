@@ -98,3 +98,13 @@ day. A shared-lifetime question can also appear on eligible days. Store the
 single answer and XP award on the final result so reloads never add more XP.
 Portrait stages cost 15/15/20/25 and share a 75-point cap with text clues.
 Music weeks use curated pairings. Retain the legacy algorithm for saved games.
+
+## Zoom detail
+
+At 3× zoom the map loads assets/physical-map.svg, generated from Natural Earth
+1:10m v5.1.2 land, minor islands, lakes, rivers and land borders. The original
+map remains visible until the second image loads and on connection failure.
+Run node tools/detail-map.mjs with Node 24 and network access to regenerate,
+or supply a folder containing the five cached layer JSON files. Run
+node tools/validate-projection.cjs to check the shared Robinson coordinates.
+Data source: https://www.naturalearthdata.com/downloads/10m-physical-vectors/

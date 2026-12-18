@@ -12,6 +12,7 @@ const cases = [
 const fs = require("fs");
 const vm = require("vm");
 const source = fs.readFileSync(require("path").join(__dirname, "../js/offline-world-map.js"), "utf8")
+  .replace("export function projectRobinson", "function projectRobinson")
   .replace(/export class DetailedWorldMap[\s\S]*/, "");
 const context = {};
 vm.createContext(context);

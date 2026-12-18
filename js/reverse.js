@@ -20,7 +20,6 @@ export function reverseControls(map,submit){
       pin.className="offline-map-marker guess-pin";
       pin.textContent=i?"D":"B";
       pin.style.cssText="left:"+pos.x+"%;top:"+pos.y+"%;background:"+colors[i];
-      pin.style.setProperty("--marker-inverse-scale",1/map.scale);
       map.markerLayer.append(pin);
     });
     check.disabled=!pins[0]||!pins[1];

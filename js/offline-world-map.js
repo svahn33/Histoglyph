@@ -237,7 +237,11 @@ export class DetailedWorldMap {
     });
 
     this.setupInteractions();
-    this.resizeObserver = new ResizeObserver(() => this.applyTransform());
+    this.resizeObserver = new ResizeObserver(([entry]) => {
+      // Fractional viewport pixels otherwise accumulate into visible drift at 18×.
+      this.viewport = entry.contentRect;
+      this.applyTransform();
+    });
     this.resizeObserver.observe(this.container);
     this.scene.addEventListener("transitionend", () => this.scheduleLabelLayout());
     this.applyTransform();
@@ -347,8 +351,8 @@ export class DetailedWorldMap {
   }
 
   getTransformPixels() {
-    const width = Math.max(1, this.container.clientWidth);
-    const height = Math.max(1, this.container.clientHeight);
+    const width = Math.max(1, this.viewport?.width ?? this.container.clientWidth);
+    const height = Math.max(1, this.viewport?.height ?? this.container.clientHeight);
     let translateX = width / 2 - this.centerX * width * this.scale;
     let translateY = height / 2 - this.centerY * height * this.scale;
 
@@ -361,13 +365,36 @@ export class DetailedWorldMap {
     return { width, height, translateX, translateY };
   }
 
+  updateDetailMap() {
+    // Keep the overview available during loading and on slow or offline connections.
+    const detailed = this.scale >= 3;
+    if (detailed && !this.detailImage) {
+      const detail = this.detailImage = new Image();
+      detail.className = "physical-map";
+      detail.alt = "";
+      detail.draggable = false;
+      detail.decoding = "async";
+      detail.hidden = true;
+      detail.onload = () => this.updateDetailMap();
+      this.image.after(detail);
+      detail.src = new URL("assets/physical-map.svg", document.baseURI).href;
+    }
+    if (!this.detailImage) return;
+    const show = detailed && this.detailImage.naturalWidth > 0;
+    this.detailImage.hidden = !show;
+    this.image.style.visibility = show ? "hidden" : "";
+  }
+
   applyTransform() {
-    const { translateX, translateY } = this.getTransformPixels();
-    this.scene.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${this.scale})`;
-    const inverseScale = 1 / this.scale;
-    this.markerLayer.querySelectorAll('.offline-map-marker').forEach(marker => {
-      marker.style.setProperty('--marker-inverse-scale', inverseScale);
-    });
+    const { width, height, translateX, translateY } = this.getTransformPixels();
+    // Give the SVG its final paint size. Scaling a composited image layer
+    // can stretch cached pixels, especially at high zoom on mobile.
+    const style = this.scene.style;
+    style.width = width * this.scale + "px";
+    style.height = height * this.scale + "px";
+    style.left = translateX + "px";
+    style.top = translateY + "px";
+    this.updateDetailMap();
     this.onViewChange?.();
     this.updateLabelAnchors();
     this.scheduleLabelLayout();
@@ -556,7 +583,6 @@ export class DetailedWorldMap {
       const label = makeMarkerLabel(location.type);
       marker.style.left = `${position.x}%`;
       marker.style.top = `${position.y}%`;
-      marker.style.setProperty('--marker-inverse-scale', 1 / this.scale);
       marker.title = location.label || '';
 
       label.dataset.labelPosition = location.type === "death"
@@ -662,7 +688,6 @@ export class DetailedWorldMap {
 
     if (!this.editableMarker) {
       this.editableMarker = makeMarker('admin');
-      this.editableMarker.style.setProperty('--marker-inverse-scale', 1 / this.scale);
       this.markerLayer.append(this.editableMarker);
 
       this.editableMarker.addEventListener('pointerdown', event => {
@@ -691,7 +716,6 @@ export class DetailedWorldMap {
 
     this.editableMarker.style.left = `${position.x}%`;
     this.editableMarker.style.top = `${position.y}%`;
-    this.editableMarker.style.setProperty('--marker-inverse-scale', 1 / this.scale);
 
     if (notify && typeof this.options.onLocationChange === 'function') {
       this.options.onLocationChange(this.lastEditableLocation);
