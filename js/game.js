@@ -1,4 +1,6 @@
-import {profile,refresh,meter,celebrate} from "./gallery.js";
+import {week,weeklyChallenge} from "./weekly.js";
+import {badges} from "./badges.js";
+import {logs,profile,refresh,meter,celebrate} from "./gallery.js";
 import {reward,medals} from "./progress.js";
 import {connect,recap} from "./recap.js";
 import { DetailedWorldMap } from "./offline-world-map.js";
@@ -7,15 +9,17 @@ import {watchDay, today, challenge, matches, streak, shift, points, total, tile}
 import facts from "../data/facts.js";
 import {setupArchive} from "./archive.js";
 const now=today();
-const requested=new URLSearchParams(location.search).get("date");
-const date=Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
-const practice=date!==now;
-const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
 const mode=new URLSearchParams(location.search).get("level");
-const label=mode[0].toUpperCase()+mode.slice(1);
-const rounds=challenge(people,date,mode);
+const weekly=mode==="weekly";
+const theme=week(now);
+const requested=new URLSearchParams(location.search).get("date");
+const date=weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
+const practice=!weekly&&date!==now;
+const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
+const label=weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
+const rounds=weekly?weeklyChallenge(people,date):challenge(people,date,mode);
 const roundCount=rounds.length;
-const dailyKey="histoglyph.daily.v2."+mode;
+const dailyKey=weekly?"histoglyph.weekly.v1":"histoglyph.daily.v2."+mode;
 const practiceKey="histoglyph.practice.v2."+mode;
 const storageKey=practice?practiceKey:dailyKey;
 const hintKey=storageKey+".clues."+date;
@@ -305,7 +309,7 @@ async function finish(correct) {
 
 function showGameOver() {
   gameFinished = true;
-  setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+  if(!weekly)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
   resultOverlay.hidden = true;
   const correctAnswers = results.filter(r => r.correct).length;
   const hintsUsed = results.reduce((n,r)=>n+(r.hints??Number(!!r.hint)),0);
@@ -315,11 +319,20 @@ function showGameOver() {
   gameSummaryCorrect.textContent = correctAnswers + " / 5";
   gameSummaryAccuracy.textContent = accuracy + "%";
   gameSummaryHints.textContent = hintsUsed;
-  gameSummaryMode.textContent = practice ? "Practice" : streak(historyLog, date) + " d";
+  gameSummaryMode.textContent = weekly?"×1.5":practice ? "Practice" : streak(historyLog, date) + " d";
   gameSummaryMainLabel.textContent = total(results) + " / 500 points";
   gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
-  gameSummaryMainDetail.textContent = "Next challenge at your local midnight";
+  gameSummaryMainDetail.textContent = weekly?"New theme on Monday at local midnight":"Next challenge at local midnight";
+  if(weekly)gameSummaryMode.previousElementSibling.textContent="XP rate";
+  if(!practice){
+    const records=logs();
+    const current=badges(records,people,now);
+    delete records[mode][date];
+    const earlier=badges(records,people,now);
+    const earned=current.filter((a,i)=>a.earned&&!earlier[i].earned);
+    if(earned.length)el("round-awards").textContent="★ Earned this round · "+earned.map(a=>a.name).join(" · ");
+  }
   el("back-today").hidden=!practice;
   if(practice)gameSummaryMainDetail.textContent="Practice · daily stats unchanged";
   gameSummaryModal.hidden = false;
@@ -335,7 +348,7 @@ function showGameOver() {
 }
 
 playAgainButton.onclick = async () => {
-  const text = ["🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/?level="+mode+(practice?"&date="+date:"")].join("\n");
+  const text = [weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice||weekly?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/?level="+mode+(practice?"&date="+date:"")].join("\n");
   try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
   catch { gameSummaryMessage.textContent = text; }
 };
@@ -359,7 +372,7 @@ nextButton.onclick = () => {
   startRound().catch(handleError);
 };
 document.addEventListener("keydown", event => {
-  if (!el("gallery").open && !el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
+  if (!el("achievements").open && !el("gallery").open && !el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
     nextButton.click();
   }
@@ -380,8 +393,12 @@ el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 el("back-today").href="?level="+mode;
 document.querySelectorAll(".switch").forEach(a=>a.href=practice?"?date="+date:"./");
-collectionBreadcrumb.textContent=label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+if(weekly){
+  document.querySelectorAll("[data-archive]").forEach(b=>b.remove());
+  document.querySelector(".atlas-heading .switch").textContent="← Back to home";
+}
+collectionBreadcrumb.textContent=weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+if(!weekly)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);
-watchDay(now,()=>location.replace("./"));
+watchDay(weekly?theme.start:now,()=>location.replace("./"),weekly?d=>week(d).start:undefined);

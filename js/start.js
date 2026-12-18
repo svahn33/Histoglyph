@@ -1,3 +1,4 @@
+import {week} from "./weekly.js";
 import "./gallery.js";
 import {watchDay, levels, shift, today, total} from "./daily.js";
 
@@ -11,7 +12,7 @@ function saved(key) {
   catch { return {}; }
 }
 
-if (Object.hasOwn(levels,params.get("level"))) {
+if (params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level"))) {
   document.body.classList.remove("choosing");
   await import("./game.js");
 } else {
@@ -34,6 +35,14 @@ if (Object.hasOwn(levels,params.get("level"))) {
       '<b>'+status+' →</b>';
     link.dataset.rank=index+1;
     document.querySelector("#levels").append(link);
+  }
+  if(!practice){
+    const {start,title}=week(now);
+    const rows=saved("histoglyph.weekly.v1")[start]||[];
+    const link=document.querySelector("#weekly");
+    link.hidden=false;
+    link.querySelector("strong").textContent=title;
+    link.querySelector("b").textContent=rows.length===5?total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play weekly →";
   }
   const legacy=document.querySelector("#legacy");
   for(const [day,rows] of Object.entries(saved("histoglyph.daily.v1")).sort().reverse()){

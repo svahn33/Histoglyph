@@ -29,6 +29,8 @@
       <p>Five lives, two places each. Can you name the person from their birthplace, place of death and dates?</p>
       <h2 id="choose-heading">Choose your difficulty</h2>
       <div id="levels"></div>
+      <a id="weekly" href="?level=weekly" hidden><span><small>Weekly challenge · 1.5× XP</small><strong></strong><small>Five lives · New theme every Monday</small></span><b></b></a>
+      <button data-badges class="trophy">★ Achievements</button>
       <noscript>Turn on JavaScript to play. You can still explore the <a href="field-guide.html">field guide</a>.</noscript>
       <div class="meter" id="home-progress"></div><p class="note">Each level has its own five people, score and streak. New challenges at midnight in your time zone.</p>
       <p class="guide-links"><a href="how-it-works.html">How to play</a> · <a href="field-guide.html">Explore three lives on the map</a></p>
@@ -129,11 +131,16 @@
     </div>
   </main>
   <dialog id="artwork"><button aria-label="Close image" onclick="this.parentElement.close()">×</button><img alt=""><p></p><small></small></dialog>
+  <dialog id="achievements" aria-labelledby="award-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="award-title">Achievements</h2><p id="badge-count"></p>
+    <div id="badge-list"></div>
+  </dialog>
   <dialog id="gallery" aria-label="Portrait collection">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2>Portrait collection</h2>
     <div class="meter" id="gallery-progress"></div><small id="rank-next"></small>
-    <p>Daily points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
+    <p>Weekly challenges earn ×1.5 XP. Daily points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
     <p>Earn gold without hints, silver with one or bronze with two or three. Your best medal stays. Select a portrait for its story.</p>
     <strong id="counts"></strong>
     <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>
@@ -154,7 +161,7 @@
       <div class="game-summary-confetti" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
-      <span class="game-summary-kicker">Game complete</span>
+      <a class="home-action" href="/">← Back to home</a>
       <h2 id="game-summary-title">That’s history!</h2>
       <p id="game-summary-collection" class="game-summary-collection">Life &amp; Death Map · 5 rounds</p>
       <p id="game-summary-message" class="game-summary-message">A fine run through history.</p>
@@ -165,7 +172,7 @@
         <small id="game-summary-main-detail"></small>
       </div>
 
-      <div id="earned"></div><div class="meter" id="summary-progress"></div>
+      <button class="trophy" data-badges id="round-awards">★ Achievements</button><div id="earned"></div><div class="meter" id="summary-progress"></div>
       <section id="journeys"><div class="map-key"><b>● Born</b><b>● Died</b><button id="all-lives">Show all five</button></div>
       <div id="recap-map" class="offline-vector-map" aria-label="Birth and death locations"></div>
       <div id="lives"></div></section>
@@ -191,7 +198,7 @@
       <div class="game-summary-actions">
         <button data-gallery>Collection</button><button id="play-again-button" class="primary-button game-summary-play-again" type="button">Copy result</button>
         <button data-archive class="secondary-button">Stats &amp; archive</button>
-        <a class="switch" href="./">Change level</a>
+        <a class="home-action" href="/">← Back to home</a>
         <a id="back-today" href="./" hidden>Play today</a>
       </div>
     </section>

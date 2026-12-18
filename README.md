@@ -81,3 +81,11 @@ next scheduled position. Earlier dates retain the old daily schedule. Minimum
 repeat intervals are 65 days on Easy and 105 on Medium. Hard is unchanged.
 The additional entries use Wikidata place coordinates, roles and biographical
 facts, with locally stored Wikimedia Commons illustrations and source links.
+
+## Weekly themes and achievements
+
+The local Monday date keys the five weekly rounds in histoglyph.weekly.v1.
+The ten themes rotate automatically. Weekly picks exclude the entire week's
+daily lineups. Weekly play earns 1.5× XP and portraits without affecting daily
+streaks. The twelve achievements are derived from saved results on this device.
+Practice is excluded. Run node --test tools/*.test.mjs to verify scheduling.

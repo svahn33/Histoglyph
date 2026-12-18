@@ -70,3 +70,29 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #recap-map .life-pin:after{pointer-events:none}
 #gallery #cards:has(details:only-child){grid-template-columns:1fr;max-width:320px;margin:auto}
 #rules #sound{width:auto;accent-color:#17423f}
+#weekly:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;text-align:left;background:linear-gradient(115deg,#113a3b,#215a52);color:#fffaf0;border:1px solid #be9557;box-shadow:0 4px 14px #14363518;border-radius:16px;margin:18px auto;padding:18px 26px}
+#weekly span{display:grid;gap:5px}
+#weekly small:first-child{color:#f4d296;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:bold}
+#weekly strong{font:500 28px var(--serif)}
+#weekly b{color:#173e3c;background:#f8e6bf;padding:12px 17px;border-radius:10px;font-size:14px}
+#weekly:hover b{background:#fffaf0}
+.trophy,#achievements form button{border:1px solid #bc9557;color:#714415;background:#fff3d9;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer}
+.trophy:hover,#achievements form button:hover{background:#f6dfa9}
+#achievements{width:min(810px,94vw);max-height:90dvh;padding:22px;border:1px solid #be9557;border-radius:18px;background:#fffdf6;color:#153a38;text-align:center;box-sizing:border-box}
+#achievements::backdrop{background:#092b30bc}
+#achievements form{float:right;position:sticky;top:0;z-index:2}
+#achievements h2{font:500 30px var(--serif);margin:8px 0}
+#badge-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px;margin-top:18px}
+#badge-list article{background:#f3f1e9;border:1px solid #dad7cc;padding:14px;border-radius:12px;display:grid;justify-items:center;align-content:start;gap:7px}
+#badge-list .unlocked{background:linear-gradient(145deg,#fff8e4,#f6e5bb);border-color:#bd9049}
+#badge-list span{font-size:25px;color:#84601c}
+#badge-list p{font-size:14px;margin:0;min-height:3em}
+#badge-list progress{width:90%;accent-color:#a0732a;height:8px}
+#game-summary-modal .home-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 25px;border-radius:10px;background:#134b46;color:white;font:700 16px Arial,sans-serif;text-decoration:none;box-shadow:0 3px 7px #11333322;margin:0 0 8px}
+#game-summary-modal .home-action:hover{background:#23665a}
+#game-summary-modal .game-summary-actions .home-action{flex-basis:100%;margin:6px 0}
+#round-awards{margin-bottom:8px}
+@media(max-width:600px){
+#weekly:not([hidden]){flex-direction:column;align-items:stretch;text-align:center;padding:15px}
+#game-summary-modal .home-action{width:100%;box-sizing:border-box}
+}

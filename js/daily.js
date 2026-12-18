@@ -4,12 +4,12 @@ export function today(now = new Date()) {
 }
 
 // A local calendar day can be shorter or longer than 24 hours.
-export function watchDay(date, reset) {
+export function watchDay(date, reset, period = day => day) {
   let timer;
   function check() {
     clearTimeout(timer);
     const now = new Date();
-    if (today(now) !== date) return reset();
+    if (period(today(now)) !== date) return reset();
     const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
     timer = setTimeout(check, Math.min(60000, midnight-now));
   }

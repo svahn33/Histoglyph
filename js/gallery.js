@@ -1,11 +1,14 @@
+import {badges} from "./badges.js";
+import {today} from "./daily.js";
 import {progress,medals} from "./progress.js";
 const get=id=>document.getElementById(id);
 function read(key){
   try{return JSON.parse(localStorage.getItem("histoglyph."+key))||{}}catch{return {}}
 }
-export function profile(){
-  return progress({legacy:read("daily.v1"),...Object.fromEntries(["easy","medium","hard"].map(m=>[m,read("daily.v2."+m)]))});
+export function logs(){
+  return {weekly:read("weekly.v1"),legacy:read("daily.v1"),...Object.fromEntries(["easy","medium","hard"].map(m=>[m,read("daily.v2."+m)]))};
 }
+export function profile(){return progress(logs())}
 export function meter(node,p){
   node.innerHTML='<strong></strong><span></span><progress max="1000"></progress>';
   node.children[0].textContent="Level "+p.level+" · "+p.title;
@@ -40,7 +43,7 @@ async function openGallery(){
   function render(){
     grid.replaceChildren();
     const list=owned.filter(a=>(!filter.value||a.occupations.includes(filter.value))&&(!get("grade").value||medals[p.cards.get(a.id)]===get("grade").value));
-    if(!list.length)grid.textContent=owned.length?"No matching portraits.":"Guess a person correctly in a daily challenge to unlock your first portrait.";
+    if(!list.length)grid.textContent=owned.length?"No matching portraits.":"Guess a person correctly in a daily or weekly challenge to unlock your first portrait.";
     for(const a of list){
       const card=document.createElement("details");
       const grade=medals[p.cards.get(a.id)];
@@ -86,3 +89,25 @@ function ring(){
 }
 sound.onchange=()=>{try{localStorage.setItem("histoglyph.sound",JSON.stringify(sound.checked));ring()}catch{}};
 export function celebrate(){try{ring()}catch{}}
+
+document.querySelectorAll("[data-badges]").forEach(button=>button.onclick=async()=>{
+  const {default:people}=await import("../data/people.js");
+  const awards=badges(logs(),people,today());
+  get("badge-count").textContent=awards.filter(a=>a.earned).length+" of "+awards.length+" unlocked";
+  const grid=get("badge-list");
+  grid.replaceChildren();
+  for(const a of awards){
+    const item=document.createElement("article");
+    item.classList.toggle("unlocked",a.earned);
+    item.innerHTML="<span aria-hidden='true'></span><strong></strong><p></p><progress></progress><small></small>";
+    item.firstChild.textContent=a.earned?"★":"☆";
+    item.querySelector("strong").textContent=a.name;
+    item.querySelector("p").textContent=a.description;
+    const bar=item.querySelector("progress");
+    bar.max=a.target;bar.value=a.value;bar.setAttribute("aria-label",a.name);
+    item.lastChild.textContent=a.earned?"Unlocked":a.value+" / "+a.target;
+    grid.append(item);
+  }
+  get("achievements").showModal();
+  get("achievements").scrollTop=0;
+});

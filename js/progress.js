@@ -3,7 +3,7 @@ export const medals=["Locked","Bronze","Silver","Gold"];
 const ranks=[[1,"Curious Traveller"],[5,"History Enthusiast"],[10,"Apprentice Historian"],[20,"Chronicler"],[30,"Scholar"],[40,"Historian"],[50,"Professor of History"],[75,"Grand Historian"],[100,"Keeper of Time"]];
 export function reward(row,mode){
   const score=points(row);
-  return {xp:Math.round(score*({easy:1,medium:1.5,hard:2}[mode]??1)),grade:score===100?3:score===75?2:score?1:0};
+  return {xp:Math.round(score*({easy:1,weekly:1.5,medium:1.5,hard:2}[mode]??1)),grade:score===100?3:score===75?2:score?1:0};
 }
 export function progress(logs){
   const cards=new Map();
