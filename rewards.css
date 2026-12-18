@@ -131,3 +131,14 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #target-header h2{font-size:23px}
 #pin-tip{font-size:14px;margin:8px 0}
 }
+#training{margin:18px auto 0;border:1px solid #aebfb1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:#eaf1e9;border-radius:16px;padding:18px 26px;color:#163d3b}
+#choose #training h2{font:500 28px var(--serif);margin:0}
+#choose #training p{margin:4px 0 0;font-size:14px}
+nav[aria-label="Training difficulty"]{display:flex;gap:7px;flex-wrap:wrap}
+nav[aria-label="Training difficulty"] a{display:grid;place-items:center;min-height:44px;padding:0 18px;font-size:14px;font-weight:650;text-decoration:none;color:#16483f;border:1px solid #98b3a5;background:#fffdf6;border-radius:10px}
+nav[aria-label="Training difficulty"] a:is(:hover,[aria-current]){background:#154843;color:white}
+@media(max-width:740px){
+#training{flex-direction:column;text-align:center;padding:15px}
+nav[aria-label="Training difficulty"]{width:100%}
+nav[aria-label="Training difficulty"] a{flex:1;padding:0 7px}
+}

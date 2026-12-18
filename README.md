@@ -96,12 +96,16 @@ Reverse uses histoglyph.reverse.v1 by local date. Each of five scores averages
 two great-circle distance scores. Themed Reverse selections run every third
 day. A shared-lifetime question can also appear on eligible days. Store the
 single answer and XP award on the final result so reloads never add more XP.
-Portrait stages cost 15/15/20/25 and share a 75-point cap with text clues.
+Portrait stages cost 25/25/25 and share a 75-point cap with text clues.
 Music weeks use curated pairings. Retain the legacy algorithm for saved games.
+
+## Training
+
+Use ?level=easy&training=1 (or medium or hard) for a shuffled session without scoring or storage writes.
 
 ## Zoom detail
 
-At 3× zoom the map loads assets/physical-map.svg, generated from Natural Earth
+At 6× zoom the map loads assets/physical-map.svg, generated from Natural Earth
 1:10m v5.1.2 land, minor islands, lakes, rivers and land borders. The original
 map remains visible until the second image loads and on connection failure.
 Run node tools/detail-map.mjs with Node 24 and network access to regenerate,

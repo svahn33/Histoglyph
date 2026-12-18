@@ -1,7 +1,13 @@
 import {challenge,levels} from "./daily.js";
 import {weeklyChallenge} from "./weekly.js";
 const dayNumber=date=>Date.parse(date)/86400000;
-export const portraitCosts=[0,15,30,50,75];
+export const portraitCosts=[0,25,50,75];
+// Preserve what players already spent in the old four-stage portrait system.
+export function restorePortrait(saved){
+  const stage=saved.stage||0;
+  if(saved.portraitVersion===2)return {stage,spent:saved.spent??portraitCosts[stage]};
+  return {stage:[0,1,1,2,3][stage],spent:[0,15,30,50,75][stage]};
+}
 export function distance(a,b){
   const rad=Math.PI/180;
   const h=Math.sin((a.latitude-b.latitude)*rad/2)**2+

@@ -24,7 +24,7 @@ test("daily selection and single-answer connections",()=>{
  }
 });
 test("image costs, combined hints and bonus without double counting",()=>{
- assert.deepEqual(portraitCosts.map(portraitCost=>points({correct:true,hints:0,portraitCost})),[100,85,70,50,25]);
+ assert.deepEqual(portraitCosts.map(portraitCost=>points({correct:true,hints:0,portraitCost})),[100,75,50,25]);
  assert.equal(points({correct:true,hints:1,portraitCost:50}),25);
  const log={reverse:{day:[{id:"a",correct:true,km:[0,0],score:100},{correct:false,km:[4000,4000],score:0,bonus:100}]}};
  assert.equal(progress(log).xp,200);

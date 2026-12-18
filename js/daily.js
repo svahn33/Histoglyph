@@ -95,3 +95,14 @@ export function stats(log, now) {
     average:days.length?Math.round(scores.reduce((a,b)=>a+b,0)/days.length):0,
     perfect:scores.filter(x=>x===500).length};
 }
+
+// A training session uses the full difficulty pool, independent of the daily schedule.
+export function trainingDeck(people,mode,lastId){
+  const deck=people.filter(p=>levels[mode].includes(p.difficulty));
+  for(let i=deck.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  if(deck.length>1&&deck[0].id===lastId)deck.push(deck.shift());
+  return deck;
+}

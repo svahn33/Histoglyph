@@ -367,7 +367,7 @@ export class DetailedWorldMap {
 
   updateDetailMap() {
     // Keep the overview available during loading and on slow or offline connections.
-    const detailed = this.scale >= 3;
+    const detailed = this.scale >= 6;
     if (detailed && !this.detailImage) {
       const detail = this.detailImage = new Image();
       detail.className = "physical-map";

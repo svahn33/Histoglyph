@@ -29,6 +29,14 @@
       <p>Five lives, two places each. Can you name the person from their birthplace, place of death and dates?</p>
       <h2 id="choose-heading">Choose your difficulty</h2>
       <div id="levels"></div>
+      <section id="training" aria-labelledby="training-title">
+        <div><h2 id="training-title">Training mode</h2><p>Unlimited practice · Free hints · No scores</p></div>
+        <nav aria-label="Training difficulty">
+          <a href="?level=easy&amp;training=1">Easy</a>
+          <a href="?level=medium&amp;training=1">Medium</a>
+          <a href="?level=hard&amp;training=1">Hard</a>
+        </nav>
+      </section>
       <a id="reverse" href="?level=reverse" hidden><span><small>Daily · Reverse Histoglyph</small><strong>Where did they live?</strong><small>Five portraits · Pin each birthplace and place of death</small></span><b></b></a>
       <a id="weekly" href="?level=weekly" hidden><span><small>Weekly challenge · 1.5× XP</small><strong></strong><small>Five lives · New theme every Monday</small></span><b></b></a>
       <button data-badges class="trophy">★ Achievements</button>
@@ -157,7 +165,7 @@
     <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>
     <div id="cards"></div>
   </dialog>
-  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>In Reverse, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In the original game, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a portrait in four steps for 15, 15, 20 and 25 points. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
+  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. In Reverse, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In the original game, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
 
   <footer class="site-footer journal-footer"><a href="/">© 2026 Histoglyph</a><nav aria-label="Site information"><a href="how-it-works.html">How to play</a>
 <a href="field-guide.html">Field guide</a>

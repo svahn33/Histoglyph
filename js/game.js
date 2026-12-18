@@ -1,4 +1,4 @@
-import {reverseRound,connection,portraitCosts} from "./discovery.js";
+import {reverseRound,connection,portraitCosts,restorePortrait} from "./discovery.js";
 import {reverseControls} from "./reverse.js";
 import {loadPortrait,paintPortrait} from "./mystery.js";
 import {week,weeklyChallenge,weeklyHints} from "./weekly.js";
@@ -8,20 +8,21 @@ import {reward,medals} from "./progress.js";
 import {connect,recap} from "./recap.js";
 import { DetailedWorldMap } from "./offline-world-map.js";
 import people from "../data/people.js";
-import {watchDay, today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
+import {trainingDeck,watchDay, today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
 import facts from "../data/facts.js";
 import {setupArchive} from "./archive.js";
 const now=today();
 const mode=new URLSearchParams(location.search).get("level");
 const reverse=mode==="reverse";
 const weekly=mode==="weekly";
+const drill=!reverse&&!weekly&&new URLSearchParams(location.search).get("training")==="1";
 const theme=week(now);
 const requested=new URLSearchParams(location.search).get("date");
-const date=reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
+const date=drill||reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
 const practice=!weekly&&date!==now;
 const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
 const label=weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
-let rounds=reverse?reverseRound(people,date):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
+let rounds=drill?trainingDeck(people,mode):reverse?reverseRound(people,date):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
 const roundCount=rounds.length;
 const dailyKey=reverse?"histoglyph.reverse.v1":weekly?"histoglyph.weekly.v1":"histoglyph.daily.v2."+mode;
 const practiceKey="histoglyph.practice.v2."+mode;
@@ -31,12 +32,12 @@ function read(key) { try{return JSON.parse(localStorage.getItem(key))||{}}catch{
 const daily=read(dailyKey);
 const training=read(practiceKey);
 let historyLog = {};
-try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+if(!drill)try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
 const previous = historyLog[date];
 // Keep old music rounds intact when a player has answered or spent a hint.
 const musicWeek=weekly && theme.roles.includes("composer");
-const savedEntry=previous?.[0] || read(hintKey);
+const savedEntry=previous?.[0] || (musicWeek?read(hintKey):{});
 const legacyMusic=musicWeek && savedEntry.id && !savedEntry.musicVersion;
 if(legacyMusic)rounds=weeklyChallenge(people,date,{legacy:true});
 const version=musicWeek&&!legacyMusic?{musicVersion:2}:{};
@@ -48,7 +49,7 @@ if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
 }
 const results = historyLog[date] ||= [];
 let currentRound = results.length + 1;
-let hints=0,portraitStage=0;
+let hints=0,portraitStage=0,spent=0;
 let roundFinished = true;
 let gameFinished = false;
 const showPlacesInitially = false;
@@ -109,7 +110,7 @@ function setControls(enabled) {
   guessInput.disabled = !enabled;
   guessButton.disabled = !enabled;
   revealButton.disabled = !enabled;
-  hintButton.disabled = !enabled || hints*25+portraitCosts[portraitStage]>=51;
+  hintButton.disabled = !enabled || (drill?hints===3:hints*25+spent>50);
 }
 guessForm.before(resultOverlay);
 function clearResultPortrait() {
@@ -188,7 +189,7 @@ function statusFromOutcome(outcome) {
 }
 function showRoundResult(result) {
   const [status, statusClass] = statusFromOutcome(result.outcome);
-  resultStatusElement.textContent = status + " · +" + points(results.at(-1)) + " pts";
+  resultStatusElement.textContent = drill?status:status + " · +" + points(results.at(-1)) + " pts";
   resultPersonNameElement.textContent = result.person_name;
   showResultOccupations({...result, occupations: result.occupations.filter(o => o !== "historical-figure")});
   const person = rounds[currentRound - 1];
@@ -222,7 +223,7 @@ function showRoundResult(result) {
     }
     resultPortraitImage.src = "assets/portraits/" + person.portrait;
   }
-  const isFinalRound = currentRound >= roundCount;
+  const isFinalRound = !drill && currentRound >= roundCount;
   resultInstructionElement.textContent = isFinalRound
     ? "Press Enter or choose See results"
     : "Press Enter for the next round";
@@ -242,6 +243,7 @@ function endMessage(accuracy) {
 }
 
 function updateScore() {
+  if(drill)return;
   const tiles=el("tiles");
   tiles.replaceChildren();
   rounds.forEach((_,i)=>{
@@ -264,11 +266,15 @@ function renderHints(){
   if(weekly)[clues[0],clues[1]]=weeklyHints(p,fact,theme);
   hintPanel.hidden=!hints;
   hintText.textContent=clues.slice(0,hints).join("\n");
-  hintButton.disabled=hints*25+portraitCosts[portraitStage]>50;
-  paintPortrait(portraitStage,hints);
-  hintButton.textContent=hintButton.disabled?"Hint limit reached":"Hint "+(hints+1)+"/3 · −25";
+  hintButton.disabled=drill?hints===3:hints*25+spent>50;
+  paintPortrait(portraitStage,hints,drill,spent);
+  hintButton.textContent=hintButton.disabled?"Hint limit reached":"Hint "+(hints+1)+"/3"+(drill?"":" · −25");
 }
 async function startRound() {
+  if(drill && currentRound>roundCount){
+    rounds=trainingDeck(people,mode,rounds.at(-1).id);
+    currentRound=1;
+  }
   if (currentRound > roundCount) return showGameOver();
   roundFinished = true;
   setControls(false);
@@ -282,14 +288,14 @@ async function startRound() {
     if(el("game-map").getBoundingClientRect().top<0)el("game-map").scrollIntoView();
     return;
   }
-  const saved=read(hintKey);
-  portraitStage=saved.id===rounds[currentRound-1].id?saved.stage||0:0;
-  loadPortrait(rounds[currentRound-1],()=>{if(!roundFinished)paintPortrait(portraitStage,hints)});
+  const saved=drill?{}:read(hintKey);
+  ({stage:portraitStage,spent}=restorePortrait(saved.id===rounds[currentRound-1].id?saved:{}));
+  loadPortrait(rounds[currentRound-1],()=>{if(!roundFinished)paintPortrait(portraitStage,hints,drill,spent)},drill?Math.random():date+mode);
   hints=saved.id===rounds[currentRound-1].id?saved.count:0;
   el("portrait-hint").hidden=true;
   hintPanel.hidden=true;
   collectionDescription.textContent="Use the two locations and dates to identify this person.";
-  el("turn").textContent="Person "+currentRound+" of 5";
+  el("turn").textContent=drill?label+" · Training":"Person "+currentRound+" of 5";
   el("born").textContent=formatYear(rounds[currentRound-1].birth_year);
   el("died").textContent=formatYear(rounds[currentRound-1].death_year);
   guessInput.value = "";
@@ -307,18 +313,27 @@ async function finish(correct,pinResult={}) {
   roundFinished = true;
   setControls(false);
   const person = rounds[currentRound - 1];
-  const before=profile();
+  const before=drill?null:profile();
   if(correct)celebrate();
-  results.push({id: person.id, correct,hints,portraitStage,portraitCost:portraitCosts[portraitStage],...pinResult,...version});
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
-  } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
-  updateScore();
-  refresh();
+  if(!drill){
+    results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version});
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
+    } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
+    updateScore();
+    refresh();
+  }
   await renderClue(person, true);
   setFeedback("");
   nextButton.disabled = false;
   showRoundResult({person_name: person.name, occupations: person.occupations, outcome: correct ? "correct" : "revealed"});
+  if(drill){
+    if(correct){
+      connect(worldMap,worldMap.markers.map(m=>m.position),"#b07626");
+      el("game-map").classList.add("pulse");
+    }
+    return;
+  }
   const row=results.at(-1),earned=reward(row,mode);
   resultOverlay.classList.toggle("gold-frame",earned.grade===3&&!practice);
   if(reverse){
@@ -345,7 +360,7 @@ async function finish(correct,pinResult={}) {
 
 function showGameOver() {
   gameFinished = true;
-  if(!weekly&&!reverse)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+  if(!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
   resultOverlay.hidden = true;
   const correctAnswers = results.filter(r => r.correct).length;
   const hintsUsed = results.reduce((n,r)=>n+(r.portraitStage||0)+(r.hints??Number(!!r.hint)),0);
@@ -443,12 +458,13 @@ hintButton.onclick=()=>{
   saveClues();
 };
 function saveClues(){
-  try{localStorage.setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints,stage:portraitStage,...version}))}catch{}
+  if(!drill)try{localStorage.setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints,stage:portraitStage,spent,portraitVersion:2,...version}))}catch{}
   renderHints();
 }
 el("portrait-hint").onclick=()=>{
   if(roundFinished||reverse||el("portrait-hint").disabled)return;
   portraitStage++;
+  spent=portraitCosts[portraitStage];
   saveClues();
 };
 revealButton.onclick = () => finish(false);
@@ -479,12 +495,22 @@ el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 el("back-today").href="?level="+mode;
 document.querySelectorAll(".switch").forEach(a=>a.href=practice?"?date="+date:"./");
-if(weekly||reverse){
+if(weekly||reverse||drill){
   document.querySelectorAll("[data-archive]").forEach(b=>b.remove());
   document.querySelector(".atlas-heading .switch").textContent="← Back to home";
 }
-collectionBreadcrumb.textContent=weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-if(!weekly&&!reverse)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+if(drill){
+  document.body.classList.add("drill");
+  el("gallery-open").textContent="Collection";
+  const nav=document.querySelector("#training nav");
+  nav.querySelector('[href*="level='+mode+'&"]').setAttribute("aria-current","page");
+  document.querySelector(".daily-bar").replaceWith(nav);
+  document.querySelector(".atlas-heading .switch").href="./";
+  document.querySelector("#rules p").textContent="Identify people from the map and dates. Use as many clues as you like or reveal the answer. Each person appears once before the deck reshuffles. Change difficulty or return home at any time.";
+  document.querySelectorAll("#rules p:not(:first-of-type)").forEach(p=>p.remove());
+}
+collectionBreadcrumb.textContent=drill?"Training · "+label:weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+if(!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);
-watchDay(weekly?theme.start:now,()=>location.replace("./"),weekly?d=>week(d).start:undefined);
+if(!drill)watchDay(weekly?theme.start:now,()=>location.replace("./"),weekly?d=>week(d).start:undefined);
