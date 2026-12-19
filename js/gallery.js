@@ -116,5 +116,7 @@ document.querySelectorAll("[data-badges]").forEach(button=>button.onclick=async(
     grid.append(item);
   }
   get("achievements").showModal();
+  try{localStorage.removeItem("histoglyph.newAward")}catch{}
+  document.querySelectorAll(".new-award").forEach(el=>el.classList.remove("new-award"));
   get("achievements").scrollTop=0;
 });

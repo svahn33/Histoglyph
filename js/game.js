@@ -44,6 +44,7 @@ let historyLog = {};
 if(!drill)historyLog=practice||category?read(storageKey):daily;
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
 const previous = historyLog[recordKey];
+const alreadyComplete=previous?.length===5;
 // Keep old music rounds intact when a player has answered or spent a hint.
 const musicWeek=weekly && theme.roles.includes("composer");
 const savedEntry=previous?.[0] || (musicWeek?read(hintKey):{});
@@ -402,6 +403,9 @@ function showGameOver() {
     delete records[recordMode][date];
     const earlier=badges(records,people,now);
     const earned=current.filter((a,i)=>a.earned&&!earlier[i].earned);
+    if(earned.length && !alreadyComplete){
+      try{localStorage.setItem("histoglyph.newAward","true")}catch{}
+    }
     if(earned.length)el("round-awards").textContent="★ Earned this round · "+earned.map(a=>a.name).join(" · ");
   }
   el("back-today").hidden=!practice;

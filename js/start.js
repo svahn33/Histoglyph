@@ -1,9 +1,9 @@
-import {reverseKey,dailyKeyFor,previousKey,readLog} from "./records.js";
+import {reverseKey,dailyKeyFor,previousKey,readLog,combinedLog,calendarLog} from "./records.js";
 import {eraStart} from "./eras.js";
 import {categories} from "./categories.js";
 import {week} from "./weekly.js";
 import "./gallery.js";
-import {watchDay, levels, shift, today, total} from "./daily.js";
+import {stats,watchDay, levels, shift, today, total} from "./daily.js";
 
 const params = new URLSearchParams(location.search);
 const now = today();
@@ -19,18 +19,18 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
   document.body.classList.remove("choosing");
   await import("./game.js");
 } else {
-  import("./almanac.js").then(({showHistory})=>showHistory(now)).catch(console.error);
+
   const practice = date !== now;
   const descriptions = {
     easy: "Famous figures",
     medium: "History enthusiasts",
     hard: "Specialist knowledge"
   };
-  document.querySelector("#rules-button").onclick=()=>document.querySelector("#rules").showModal();
+  document.querySelector("#show-rules").onclick=()=>document.querySelector("#rules").showModal();
   if(practice){
     document.querySelector("#daily-title").textContent="Archive practice";
     document.querySelector("#daily-copy").textContent="Choose a difficulty to play this date without changing your daily record.";
-    document.querySelector("#other-games").hidden=true;
+    document.querySelector(".play-tabs").hidden=true;
     document.querySelector("#choose .note").innerHTML='<a href="./">Back to today’s games →</a>';
   }
   document.querySelector("#start-date").textContent=
@@ -39,7 +39,7 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
     const link=document.createElement("a");
     link.href="?level="+mode+(practice?"&date="+date:"");
     const rows=readLog(practice?"histoglyph.practice.v2."+mode:dailyKeyFor(mode))[date]||[];
-    const status=rows.length===5?total(rows)+" / 500 · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
+    const status=rows.length===5?"✓ "+total(rows)+" / 500 · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
     link.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>'+
       '<strong>'+mode[0].toUpperCase()+mode.slice(1)+'</strong><span>'+descriptions[mode]+'</span>'+
       '<b>'+status+' →</b>';
@@ -55,8 +55,8 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
       list.append(link);
     }
 
-    const reverse=document.querySelector("#reverse");
-    reverse.hidden=false;
+    const reverse=document.querySelector('[data-view="reverse"]');
+
     for(const level of Object.keys(levels)){
       const pins=readLog(reverseKey(level))[now]||[];
       const link=document.createElement("a");
@@ -64,26 +64,73 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
       const name=document.createElement("b");
       name.textContent=level[0].toUpperCase()+level.slice(1);
       const status=document.createElement("small");
-      status.textContent=pins.length===5?total(pins)+"/500":pins.length?"Resume "+pins.length+"/5":"Play →";
+      status.textContent=pins.length===5?"✓ "+total(pins)+"/500":pins.length?"Resume "+pins.length+"/5":"Play →";
       link.append(name,status);
       reverse.querySelector("nav").append(link);
     }
     const {start,title}=week(now);
     const rows=saved("histoglyph.weekly.v1")[start]||[];
-    const link=document.querySelector("#weekly");
-    link.hidden=false;
-    link.querySelector("small").textContent=title+" · 1.5× XP";
-    link.querySelector("b").textContent=rows.length===5?total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play →";
+    const weekly=document.querySelector('[data-view="weekly"]');
+    weekly.querySelector("h1").textContent=title;
+    weekly.querySelector("a").textContent=rows.length===5?"✓ "+total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play weekly →";
   }
-  function openMode(){
-    const panel=Array.from(document.querySelectorAll(".mode-list details")).find(el=>"#"+el.id===location.hash);
-    if(panel&&!practice){
-      panel.open=true;
-      panel.scrollIntoView({block:"nearest"});
+  let historyLoaded=false;
+  const tabs=document.querySelector(".play-tabs");
+  const timer=document.querySelector("#countdown");
+  const routes={categories:"free",training:"free",almanac:"explore",daily:"play"};
+  function navigate(){
+    const hash=location.hash.slice(1);
+    const views=[...document.querySelectorAll("[data-view]")];
+    const page=practice?"play":views.find(v=>v.dataset.view===(routes[hash]||hash))?.dataset.view||"play";
+    const playing=["play","reverse","weekly","free"].includes(page);
+    for(const view of views)view.hidden=view.dataset.view!==page;
+    tabs.hidden=!playing||practice;
+    timer.hidden=practice||!["play","reverse"].includes(page);
+    for(const link of document.querySelectorAll(".main-links a,.play-tabs a,.help-link")){
+      const active=link.closest(".main-links")&&playing?"play":page;
+      if(link.hash==="#"+active)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
     }
+    const heading=document.querySelector("[data-view]:not([hidden]) h1");
+    document.querySelector("#choose").setAttribute("aria-label",heading.textContent);
+    document.querySelector("#choose").removeAttribute("aria-labelledby");
+    document.title=heading.textContent+" · Histoglyph";
+    if(page==="explore"&&!historyLoaded){
+      historyLoaded=true;
+      import("./almanac.js").then(({showHistory})=>showHistory(now)).then(()=>{
+        historyLoaded=!document.querySelector("#almanac").hidden;
+      }).catch(()=>{historyLoaded=false});
+    }
+    window.scrollTo(0,0);
+    if(!practice&&["categories","training"].includes(hash))document.getElementById(hash).scrollIntoView();
   }
-  openMode();
-  window.addEventListener("hashchange",openMode);
+  navigate();
+  window.addEventListener("hashchange",navigate);
+  function tick(){
+    if(timer.hidden)return;
+    const time=new Date(),midnight=new Date(time);
+    midnight.setHours(24,0,0,0);
+    const seconds=Math.ceil((midnight-time)/1000);
+    timer.textContent="Next challenge in "+[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
+  }
+  tick();
+  window.addEventListener("hashchange",tick);
+  setInterval(tick,1000);
+  for(const mode of Object.keys(levels)){
+    const log=combinedLog(mode,dailyKeyFor(mode));
+    const s=stats(calendarLog(mode,log),now);
+    const button=document.createElement("button");
+    button.innerHTML="<strong>"+mode[0].toUpperCase()+mode.slice(1)+" →</strong><span>"+s.days+" days played · "+s.current+" day streak</span>";
+    button.onclick=async()=>{
+      const {setupArchive}=await import("./archive.js");
+      setupArchive(log,readLog("histoglyph.practice.v2."+mode),now,now,mode);
+      document.querySelector("#archive").showModal();
+    };
+    document.querySelector("#records").append(button);
+  }
+  if(saved("histoglyph.newAward")===true){
+    document.querySelectorAll('.main-links a[href$="#profile"],.progress-home [data-badges]').forEach(el=>el.classList.add("new-award"));
+  }
   const legacy=document.querySelector("#legacy");
   for(const mode of [...Object.keys(levels),"reverse"]){
     for(const [day,rows] of Object.entries(readLog(previousKey(mode)))){
@@ -101,5 +148,5 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
     legacy.querySelector("div").append(line);
     legacy.hidden=false;
   }
-  watchDay(now,()=>location.replace("./"));
+  watchDay(now,()=>location.reload());
 }
