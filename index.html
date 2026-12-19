@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" type="image/png" href="assets/Histoglyph_image.png">
   <link rel="apple-touch-icon" href="assets/Histoglyph_image.png">
-  <meta name="description" content="A historical person guessing game with a detailed interactive world map.">
+  <meta name="description" content="Guess five people from their birthplaces, places of death and dates. Play the daily history quiz, place pins in Reverse or practise with free hints.">
   <meta name="google-adsense-account" content="ca-pub-9513558430855383">
   <link rel="canonical" href="https://histoglyph.com/">
   <link rel="stylesheet" href="journal.css">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="rewards.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 
 <body class="choosing">
@@ -24,24 +25,45 @@
   </header>
   <main class="game-shell">
     <section id="choose" aria-labelledby="choose-heading">
-      <div class="turn" id="start-date"></div>
-      <h1>Life <em>&amp;</em> Death Map</h1>
-      <p>Five lives, two places each. Can you name the person from their birthplace, place of death and dates?</p>
-      <h2 id="choose-heading">Choose your difficulty</h2>
-      <div id="levels"></div>
+      <div class="home-intro">
+        <div>
+          <div class="turn">Life &amp; Death Map</div>
+          <h1 id="choose-heading">Who <em>lived</em> here?</h1>
+          <p>Use two map pins and two dates to guess a person’s name. <strong class="born-key">Green</strong> marks where they were born and <strong class="died-key">red</strong> where they died.</p>
+          <p>Meet scientists, artists, musicians, rulers, athletes and film stars from ancient times to today.</p>
+        </div>
+        <div class="faces" role="group" aria-label="Examples from the collection">
+          <figure><img src="assets/portraits/6cd40a9e-768a-41bd-9ad1-a349ebfaa705.webp" alt="" title="Oren Jack Turner · Public domain"><figcaption>Albert Einstein<small>Physicist</small></figcaption></figure>
+          <figure><img src="assets/portraits/730abaa1-883b-41b4-970d-e3ce825e18cc.webp" alt="" title="Guillermo Kahlo · Public domain"><figcaption>Frida Kahlo<small>Painter</small></figcaption></figure>
+          <figure><img src="assets/portraits/person-charlie-chaplin-q882.jpg" alt="" title="Wikimedia Commons · Public domain"><figcaption>Charlie Chaplin<small>Actor</small></figcaption></figure>
+        </div>
+      </div>
+      <section class="daily-choice" aria-labelledby="daily-title">
+        <div class="section-title"><h2 id="daily-title">Daily challenge</h2><span class="turn" id="start-date"></span></div>
+        <p id="daily-copy">Choose a difficulty to start. Each level has five people and its own streak. New to Histoglyph? Try Easy.</p>
+        <div id="levels"></div>
+      </section>
+      <section id="other-games" aria-labelledby="other-title">
+        <div class="section-title"><h2 id="other-title">More ways to play</h2></div>
+        <div class="specials">
+          <a id="reverse" href="?level=reverse" hidden><span><small>Reverse · Daily</small><strong>Place the pins</strong><small>See five names and portraits. Mark where each person was born and died. Closer guesses earn more points.</small></span><b></b></a>
+          <a id="weekly" href="?level=weekly" hidden><span><small>Weekly challenge · 1.5× XP</small><strong></strong><small>Guess five people who share a theme from their dates and map pins. A new theme arrives every Monday.</small></span><b></b></a>
+        </div>
       <section id="training" aria-labelledby="training-title">
-        <div><h2 id="training-title">Training mode</h2><p>Unlimited practice · Free hints · No scores</p></div>
+        <div><h2 id="training-title">Training mode</h2><p>Guess as many names as you like. All hints are free and your score and streak stay unchanged.</p></div>
         <nav aria-label="Training difficulty">
           <a href="?level=easy&amp;training=1">Easy</a>
           <a href="?level=medium&amp;training=1">Medium</a>
           <a href="?level=hard&amp;training=1">Hard</a>
         </nav>
       </section>
-      <a id="reverse" href="?level=reverse" hidden><span><small>Daily · Reverse Histoglyph</small><strong>Where did they live?</strong><small>Five portraits · Pin each birthplace and place of death</small></span><b></b></a>
-      <a id="weekly" href="?level=weekly" hidden><span><small>Weekly challenge · 1.5× XP</small><strong></strong><small>Five lives · New theme every Monday</small></span><b></b></a>
-      <button data-badges class="trophy">★ Achievements</button>
+      </section>
+      <section class="progress-home" aria-label="Your progress">
+        <div class="meter" id="home-progress"></div>
+        <button data-badges class="trophy">★ Achievements</button>
+      </section>
       <noscript>Turn on JavaScript to play. You can still explore the <a href="field-guide.html">field guide</a>.</noscript>
-      <div class="meter" id="home-progress"></div><p class="note">Each level has its own five people, score and streak. New challenges at midnight in your time zone.</p>
+      <p class="note">Daily challenges refresh at midnight in your time zone.</p>
       <p class="guide-links"><a href="how-it-works.html">How to play</a> · <a href="field-guide.html">Explore three lives on the map</a></p>
       <details id="legacy" hidden><summary>Previous results</summary><div></div></details>
     </section>

@@ -18,12 +18,18 @@ if (params.get("level")==="reverse" || params.get("level")==="weekly" || Object.
 } else {
   const practice = date !== now;
   const descriptions = {
-    easy: "Famous faces from history and popular culture.",
-    medium: "Familiar names for history enthusiasts.",
-    hard: "Lesser-known figures and specialist knowledge."
+    easy: "Famous names like Cleopatra and Elvis Presley.",
+    medium: "History and culture fans may know Adam Smith or Akira Kurosawa.",
+    hard: "Specialist picks like Al-Biruni and Afonso I of Kongo."
   };
   document.querySelector("#rules-button").onclick=()=>document.querySelector("#rules").showModal();
-  document.querySelector("#start-date").textContent=(practice?"Practice":"Daily challenge")+" · "+
+  if(practice){
+    document.querySelector("#daily-title").textContent="Archive practice";
+    document.querySelector("#daily-copy").textContent="Choose a difficulty to play this date without changing your daily record.";
+    document.querySelector("#other-games").hidden=true;
+    document.querySelector("#choose .note").innerHTML='<a href="./">Back to today’s games →</a>';
+  }
+  document.querySelector("#start-date").textContent=
     new Date(date).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"});
   for(const [index,mode] of Object.keys(levels).entries()){
     const link=document.createElement("a");
