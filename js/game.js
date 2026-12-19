@@ -1,3 +1,4 @@
+import {categories,categoryRound} from "./categories.js";
 import {reverseRound,connection,portraitCosts,restorePortrait} from "./discovery.js";
 import {reverseControls} from "./reverse.js";
 import {loadPortrait,paintPortrait} from "./mystery.js";
@@ -12,29 +13,33 @@ import {trainingDeck,watchDay, today, challenge, matches, streak, shift, points,
 import facts from "../data/facts.js";
 import {setupArchive} from "./archive.js";
 const now=today();
-const mode=new URLSearchParams(location.search).get("level");
+const key=new URLSearchParams(location.search).get("category");
+const category=Object.hasOwn(categories,key)?categoryRound(people,facts,key):null;
+const mode=category?"category":new URLSearchParams(location.search).get("level");
 const reverse=mode==="reverse";
 const weekly=mode==="weekly";
-const drill=!reverse&&!weekly&&new URLSearchParams(location.search).get("training")==="1";
+const drill=!category&&!reverse&&!weekly&&new URLSearchParams(location.search).get("training")==="1";
 const theme=week(now);
 const requested=new URLSearchParams(location.search).get("date");
-const date=drill||reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
+const date=category||drill||reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
 const practice=!weekly&&date!==now;
 const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
-const label=weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
-let rounds=drill?trainingDeck(people,mode):reverse?reverseRound(people,date):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
+const label=category?categories[key][0]:weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
+let rounds=category?category.people:drill?trainingDeck(people,mode):reverse?reverseRound(people,date):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
 const roundCount=rounds.length;
 const dailyKey=reverse?"histoglyph.reverse.v1":weekly?"histoglyph.weekly.v1":"histoglyph.daily.v2."+mode;
 const practiceKey="histoglyph.practice.v2."+mode;
-const storageKey=practice?practiceKey:dailyKey;
-const hintKey=storageKey+".clues."+date;
-function read(key) { try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}} }
+const storageKey=category?"histoglyph.category."+category.id:practice?practiceKey:dailyKey;
+const recordKey=category?"round":date;
+const hintKey=storageKey+".clues."+recordKey;
+function storage(){return category?sessionStorage:localStorage}
+function read(key) { try{return JSON.parse(storage().getItem(key))||{}}catch{return {}} }
 const daily=read(dailyKey);
 const training=read(practiceKey);
 let historyLog = {};
-if(!drill)try { historyLog = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+if(!drill)try { historyLog = JSON.parse(storage().getItem(storageKey)) || {}; } catch {}
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
-const previous = historyLog[date];
+const previous = historyLog[recordKey];
 // Keep old music rounds intact when a player has answered or spent a hint.
 const musicWeek=weekly && theme.roles.includes("composer");
 const savedEntry=previous?.[0] || (musicWeek?read(hintKey):{});
@@ -43,11 +48,11 @@ if(legacyMusic)rounds=weeklyChallenge(people,date,{legacy:true});
 const version=musicWeek&&!legacyMusic?{musicVersion:2}:{};
 if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
   try {
-    localStorage.setItem(storageKey + ".archive." + date, JSON.stringify(previous));
+    storage().setItem(storageKey + ".archive." + date, JSON.stringify(previous));
   } catch {}
-  delete historyLog[date];
+  delete historyLog[recordKey];
 }
-const results = historyLog[date] ||= [];
+const results = historyLog[recordKey] ||= [];
 let currentRound = results.length + 1;
 let hints=0,portraitStage=0,spent=0;
 let roundFinished = true;
@@ -263,7 +268,7 @@ function renderHints(){
   const clues=[role || "Born in "+(p.birth_place.country || p.birth_place.name),
     (!revealsName && fact?.[1]) || "From "+p.birth_place.name+" to "+p.death_place.name,
     p.name.replace(/(\p{L})(\p{L}+)/gu,(_,first,rest)=>first+"·".repeat(rest.length))];
-  if(weekly)[clues[0],clues[1]]=weeklyHints(p,fact,theme);
+  if(weekly||category)[clues[0],clues[1]]=weeklyHints(p,fact,category?{roles:key==="musicians"?["composer"]:[]}:theme);
   hintPanel.hidden=!hints;
   hintText.textContent=clues.slice(0,hints).join("\n");
   hintButton.disabled=drill?hints===3:hints*25+spent>50;
@@ -318,7 +323,7 @@ async function finish(correct,pinResult={}) {
   if(!drill){
     results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version});
     try {
-      localStorage.setItem(storageKey, JSON.stringify({...JSON.parse(localStorage.getItem(storageKey) || "{}"), [date]: results}));
+      storage().setItem(storageKey, JSON.stringify({...JSON.parse(storage().getItem(storageKey) || "{}"), [recordKey]: results}));
     } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
     updateScore();
     refresh();
@@ -335,7 +340,7 @@ async function finish(correct,pinResult={}) {
     return;
   }
   const row=results.at(-1),earned=reward(row,mode);
-  resultOverlay.classList.toggle("gold-frame",earned.grade===3&&!practice);
+  resultOverlay.classList.toggle("gold-frame",earned.grade===3&&!practice&&!category);
   if(reverse){
     nextButton.disabled=true;
     await pinGame.reveal(row);
@@ -347,7 +352,7 @@ async function finish(correct,pinResult={}) {
   el("game-map").classList.add("pulse");
   const old=before.cards.get(person.id)||0;
   const change=old<earned.grade?(old?" upgraded":" unlocked"):"";
-  const suffix=practice?"":" · +"+earned.xp+" XP · "+medals[earned.grade]+change;
+  const suffix=category||practice?"":" · +"+earned.xp+" XP · "+medals[earned.grade]+change;
   const start=performance.now(),duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:450;
   function count(){
     if(results.at(-1)!==row||resultOverlay.hidden)return;
@@ -360,7 +365,7 @@ async function finish(correct,pinResult={}) {
 
 function showGameOver() {
   gameFinished = true;
-  if(!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+  if(!category&&!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
   resultOverlay.hidden = true;
   const correctAnswers = results.filter(r => r.correct).length;
   const hintsUsed = results.reduce((n,r)=>n+(r.portraitStage||0)+(r.hints??Number(!!r.hint)),0);
@@ -376,7 +381,7 @@ function showGameOver() {
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
   gameSummaryMainDetail.textContent = weekly?"New theme on Monday at local midnight":"Next challenge at local midnight";
   if(weekly)gameSummaryMode.previousElementSibling.textContent="XP rate";
-  if(!practice){
+  if(!practice&&!category){
     const records=logs();
     const current=badges(records,people,now);
     delete records[mode][date];
@@ -397,8 +402,17 @@ function showGameOver() {
   }
   gameSummaryModal.hidden = false;
   document.body.classList.add("game-summary-open");
-  renderRewards();
-  if(!practice)showConnection();
+  if(category){
+    gameSummaryCollection.textContent="Category challenge · "+label;
+    gameSummaryMainDetail.textContent="Standalone score · Daily progress unchanged";
+    gameSummaryMode.previousElementSibling.textContent="Mode";
+    gameSummaryMode.textContent="Category";
+    el("round-awards").hidden=true;
+    el("summary-progress").remove();
+    el("category-actions").hidden=false;
+    el("next-category").href=category.next;
+  }else renderRewards();
+  if(!practice&&!category)showConnection();
   recap(rounds,results,formatYear);
   document.querySelectorAll(".mast,.game-shell,.site-footer").forEach(n=>n.inert=true);
   el("game-summary-title").tabIndex=-1;
@@ -431,7 +445,7 @@ function showConnection(){
       }else{
         last.connection=choice;
         last.bonus=choice===quiz.answer?100:0;
-        try{localStorage.setItem(storageKey,JSON.stringify({...log,[date]:results}))}catch{}
+        try{storage().setItem(storageKey,JSON.stringify({...log,[date]:results}))}catch{}
         if(last.bonus)celebrate();
       }
       refresh();renderRewards();showConnection();
@@ -441,7 +455,7 @@ function showConnection(){
 }
 
 playAgainButton.onclick = async () => {
-  const text = [weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice||weekly?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/?level="+mode+(practice?"&date="+date:"")].join("\n");
+  const text = category?["Histoglyph · "+label,gameSummaryMainValue.textContent,total(results)+"/500",location.href].join("\n"):[weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice||weekly?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/?level="+mode+(practice?"&date="+date:"")].join("\n");
   try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
   catch { gameSummaryMessage.textContent = text; }
 };
@@ -458,7 +472,7 @@ hintButton.onclick=()=>{
   saveClues();
 };
 function saveClues(){
-  if(!drill)try{localStorage.setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints,stage:portraitStage,spent,portraitVersion:2,...version}))}catch{}
+  if(!drill)try{storage().setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,count:hints,stage:portraitStage,spent,portraitVersion:2,...version}))}catch{}
   renderHints();
 }
 el("portrait-hint").onclick=()=>{
@@ -495,7 +509,7 @@ el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 el("back-today").href="?level="+mode;
 document.querySelectorAll(".switch").forEach(a=>a.href=practice?"?date="+date:"./");
-if(weekly||reverse||drill){
+if(category||weekly||reverse||drill){
   document.querySelectorAll("[data-archive]").forEach(b=>b.remove());
   document.querySelector(".atlas-heading .switch").textContent="← Back to home";
 }
@@ -509,8 +523,16 @@ if(drill){
   document.querySelector("#rules p").textContent="Identify people from the map and dates. Use as many clues as you like or reveal the answer. Each person appears once before the deck reshuffles. Change difficulty or return home at any time.";
   document.querySelectorAll("#rules p:not(:first-of-type)").forEach(p=>p.remove());
 }
-collectionBreadcrumb.textContent=drill?"Training · "+label:weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-if(!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
+if(category){
+  const change=document.querySelector(".atlas-heading .switch");
+  change.href="./#categories";
+  change.textContent="Change category";
+  document.querySelector(".atlas-heading h1").textContent=label;
+  document.querySelector("#rules p").textContent="Guess five "+label.toLowerCase()+" from the dates and map pins. Your score is separate from daily play. No XP, streaks or collection rewards are awarded.";
+  document.querySelector("#rules p:last-child").textContent="Choose Play five more for another round or switch categories after the results.";
+}
+collectionBreadcrumb.textContent=category?"Category challenge":drill?"Training · "+label:weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+if(!category&&!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);
-if(!drill)watchDay(weekly?theme.start:now,()=>location.replace("./"),weekly?d=>week(d).start:undefined);
+if(!category&&!drill)watchDay(weekly?theme.start:now,()=>location.replace("./"),weekly?d=>week(d).start:undefined);

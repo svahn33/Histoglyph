@@ -61,3 +61,17 @@
 #choose #home-progress{width:100%}
 }
 .born-key,.died-key{white-space:nowrap}
+#categories{background:#fffcf4;border:1px solid #d5c8ae;border-radius:16px;text-align:left;padding:22px 26px;margin-top:18px;scroll-margin-top:16px}
+#choose #categories h2{margin:6px 0;font-size:28px}
+#choose #categories p{max-width:none;margin:0 0 16px;font-size:15px}
+#category-list{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#category-list a,#category-actions a{background:#f3f5eb;border:1px solid #bdcabb;color:#16483f;border-radius:9px;min-height:44px;font-size:15px;font-weight:650;text-decoration:none;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+#category-list a:after{content:"→";color:#92591c}
+#category-actions:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;margin:10px 0;gap:8px}
+#category-actions #next-category,#category-list a:is(:hover,:focus-visible){background:#154843;color:white}
+#category-list a:is(:hover,:focus-visible):after{color:#ffe0a2}
+@media(max-width:740px){
+#categories{padding:16px}
+#category-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#category-list a{font-size:14px;padding:8px}
+}

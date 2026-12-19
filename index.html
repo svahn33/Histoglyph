@@ -28,7 +28,7 @@
       <div class="home-intro">
         <div>
           <div class="turn">Life &amp; Death Map</div>
-          <h1 id="choose-heading">Who <em>lived</em> here?</h1>
+          <h1 id="choose-heading">Who <em>is it?</em></h1>
           <p>Use two map pins and two dates to guess a person’s name. <strong class="born-key">Green</strong> marks where they were born and <strong class="died-key">red</strong> where they died.</p>
           <p>Meet scientists, artists, musicians, rulers, athletes and film stars from ancient times to today.</p>
         </div>
@@ -49,6 +49,12 @@
           <a id="reverse" href="?level=reverse" hidden><span><small>Reverse · Daily</small><strong>Place the pins</strong><small>See five names and portraits. Mark where each person was born and died. Closer guesses earn more points.</small></span><b></b></a>
           <a id="weekly" href="?level=weekly" hidden><span><small>Weekly challenge · 1.5× XP</small><strong></strong><small>Guess five people who share a theme from their dates and map pins. A new theme arrives every Monday.</small></span><b></b></a>
         </div>
+        <section id="categories" aria-labelledby="categories-title">
+          <div class="turn">Standalone challenge</div>
+          <h2 id="categories-title">Play by category</h2>
+          <p>Pick a subject and guess five people for up to 500 points. Play again anytime without changing your daily streak or XP.</p>
+          <nav id="category-list" aria-label="Choose a category"></nav>
+        </section>
       <section id="training" aria-labelledby="training-title">
         <div><h2 id="training-title">Training mode</h2><p>Guess as many names as you like. All hints are free and your score and streak stay unchanged.</p></div>
         <nav aria-label="Training difficulty">
@@ -120,7 +126,7 @@
       </section>
       <form id="guess-form">
         <div class="turn" id="turn"></div>
-        <h2>Who lived here?</h2>
+        <h2>Who is it?</h2>
         <p id="collection-description"></p>
         <div class="years"><div><span>Born</span><strong id="born"></strong></div><i></i><div><span>Died</span><strong id="died"></strong></div></div>
         <label for="guess-input">Your guess</label>
@@ -214,6 +220,7 @@
       </div>
 
       <section id="connection" hidden aria-live="polite"></section>
+      <div id="category-actions" hidden><a id="next-category">Play five more →</a><a href="./#categories">Choose another category</a></div>
       <button class="trophy" data-badges id="round-awards">★ Achievements</button><div id="earned"></div><div class="meter" id="summary-progress"></div>
       <section id="journeys"><div class="map-key"><b>● Born</b><b>● Died</b><button id="all-lives">Show all five</button></div>
       <div id="recap-map" class="offline-vector-map" aria-label="Birth and death locations"></div>

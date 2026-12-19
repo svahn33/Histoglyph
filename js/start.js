@@ -1,3 +1,4 @@
+import {categories} from "./categories.js";
 import {week} from "./weekly.js";
 import "./gallery.js";
 import {watchDay, levels, shift, today, total} from "./daily.js";
@@ -12,7 +13,7 @@ function saved(key) {
   catch { return {}; }
 }
 
-if (params.get("level")==="reverse" || params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level"))) {
+if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="reverse" || params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level"))) {
   document.body.classList.remove("choosing");
   await import("./game.js");
 } else {
@@ -43,6 +44,14 @@ if (params.get("level")==="reverse" || params.get("level")==="weekly" || Object.
     document.querySelector("#levels").append(link);
   }
   if(!practice){
+    const list=document.querySelector("#category-list");
+    for(const [key,[title]] of Object.entries(categories)){
+      const link=document.createElement("a");
+      link.href="?category="+key;
+      link.textContent=title;
+      list.append(link);
+    }
+    if(location.hash==="#categories")document.querySelector("#categories").scrollIntoView();
     const reverse=document.querySelector("#reverse");
     reverse.hidden=false;
     const pins=saved("histoglyph.reverse.v1")[now]||[];
