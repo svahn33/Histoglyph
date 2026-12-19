@@ -1,3 +1,4 @@
+import {eraStart,rankOf,publicFigure} from "../js/eras.js";
 import assert from "node:assert/strict";
 import {today, challenge, matches, streak} from "../js/daily.js";
 import people from "../data/people.js";
@@ -8,7 +9,17 @@ for (let i=0; i<3000; i++) {
   for(const [mode,pattern] of Object.entries({easy:[1,1,2,2,2],medium:[3,3,3,3,3],hard:[4,4,4,5,5]})){
     const group=challenge(people,date,mode);
     assert.deepEqual(group,challenge(people,date,mode));
-    assert.deepEqual(group.map(p=>p.difficulty),pattern);
+    if(date>=eraStart&&mode==="easy"){
+      assert(group.every(p=>rankOf(p)<=2));
+      assert(group.some(publicFigure));
+      assert(group.some(p=>rankOf(p)===1));
+    }else assert.deepEqual(group.map(p=>date<eraStart?p.difficulty:rankOf(p)).sort(),pattern);
+    if(date>=eraStart){
+      assert.ok(group.filter(p=>p.birth_year<1900).length>=3);
+      assert.ok(group.some(p=>p.birth_year<1800));
+      assert.ok(group.some(p=>p.birth_year>=1800&&p.birth_year<1900));
+      assert.ok(group.some(p=>p.birth_year>=1900));
+    }
     for(const person of group){
       assert.ok(matches(person,person.name));
       assert.ok(!matches(person,"  "));
@@ -86,6 +97,6 @@ for(const [mode,min] of [['easy',65],['medium',105]]){
       last.set(person.id,i);
     }
   }
-  assert.equal(shortest,min);
+  assert.ok(shortest>=min);
   console.log(mode, last.size, "people, minimum interval", shortest, "days");
 }

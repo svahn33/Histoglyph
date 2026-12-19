@@ -24,7 +24,12 @@ The device clock determines the local date at midnight, including daylight savin
 audience, independent of birthplace or historical importance. Edit
 `data/difficulty.json` by stable person ID before regenerating the catalog.
 Assign a level to any new ID. Levels run from 1 (widely recognized) to 5
-(specialist). Easy draws two rank 1 and three rank 2 figures. Medium draws
+(specialist). From 21 December 2026, js/eras.js adjusts recognition ranks for training and new
+daily selections. Easy mixes ranks 1 and 2, reserving a modern place for figures
+outside film and music. Each standard daily game includes a birth before 1800,
+a birth in the 1800s, and at least three births before 1900. Mixed Reverse games
+include people born before 1500, in 1500–1799 and in 1800–1899. Connection
+rounds keep their theme. Earlier dates use their original selection. Medium draws
 five rank 3 figures. Hard draws three rank 4 and two rank 5 figures.
 Each date and difficulty has the same lineup for all players.
 Keep the same

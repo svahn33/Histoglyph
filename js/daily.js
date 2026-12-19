@@ -1,3 +1,4 @@
+import {eraStart,eraChallenge,rankOf} from "./eras.js";
 export function today(now = new Date()) {
   const pad = n => String(n).padStart(2, "0");
   return [now.getFullYear(), pad(now.getMonth()+1), pad(now.getDate())].join("-");
@@ -56,10 +57,11 @@ export function challenge(people, date, mode) {
   if (!Object.hasOwn(levels, mode)) throw new Error("Choose a difficulty");
   const day = Date.parse(date) / 86400000;
   const pattern = levels[mode];
-  return [...new Set(pattern)].flatMap(rank => {
+  const legacy=day=>[...new Set(pattern)].flatMap(rank => {
     const count = pattern.filter(n => n === rank).length;
     return draw(people, rank, count, day);
   });
+  return date<eraStart?legacy(day):eraChallenge(people,date,mode,legacy,shuffled);
 }
 
 function normalize(value) {
@@ -98,7 +100,7 @@ export function stats(log, now) {
 
 // A training session uses the full difficulty pool, independent of the daily schedule.
 export function trainingDeck(people,mode,lastId){
-  const deck=people.filter(p=>levels[mode].includes(p.difficulty));
+  const deck=people.filter(p=>levels[mode].includes(rankOf(p)));
   for(let i=deck.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [deck[i],deck[j]]=[deck[j],deck[i]];

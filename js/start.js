@@ -19,8 +19,8 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
 } else {
   const practice = date !== now;
   const descriptions = {
-    easy: "Famous names like Cleopatra and Elvis Presley.",
-    medium: "History and culture fans may know Adam Smith or Akira Kurosawa.",
+    easy: "Famous names like Cleopatra and Napoleon.",
+    medium: "Explore the lives of figures like Akhenaten and Alexander Pushkin.",
     hard: "Specialist picks like Al-Biruni and Afonso I of Kongo."
   };
   document.querySelector("#rules-button").onclick=()=>document.querySelector("#rules").showModal();

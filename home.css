@@ -8,7 +8,7 @@
 .born-key:before,.died-key:before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:4px;background:currentColor;border-radius:50%}
 .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
 .faces figure{margin:0}
-.faces img{width:88%;max-width:136px;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:3px solid #fffdf6;outline:1px solid #b68b50;box-shadow:0 6px 15px #472e121c;filter:sepia(.14)}
+.faces img,.faces .royal-frame{width:88%;max-width:136px;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%;border:3px solid #fffdf6;outline:1px solid #b68b50;box-shadow:0 6px 15px #472e121c;filter:sepia(.14)}
 .faces figcaption{font:600 clamp(14px,1.43vw,18px) var(--serif);margin-top:10px}
 .faces small{display:block;color:var(--muted);font:13px Arial,sans-serif;margin-top:4px}
 .section-title{display:flex;align-items:center;gap:16px;margin:30px 0 12px}
@@ -42,7 +42,7 @@
 #choose .home-intro p{margin:6px auto;max-width:500px}
 #choose h1{margin:4px 0 7px}
 .faces{width:min(100%,390px);margin:auto;gap:3px}
-.faces img{width:68px;border-width:2px}
+.faces img,.faces .royal-frame{width:68px;border-width:2px}
 .faces figcaption{font-size:14px;margin-top:4px}
 .faces small{font-size:12px}
 .section-title{margin:24px 0 8px;gap:9px;justify-content:space-between}
@@ -75,3 +75,8 @@
 #category-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #category-list a{font-size:14px;padding:8px}
 }
+
+.faces .royal-frame{display:inline-block;overflow:hidden;vertical-align:bottom;filter:none}
+.faces .royal-frame img{display:block;width:100%;max-width:none;object-position:50% 0;transform-origin:50% 18%;transform:scale(2.15);border:0;outline:0}
+.faces figcaption small{line-height:1.4}
+.faces figure{display:flex;flex-direction:column;align-items:center}

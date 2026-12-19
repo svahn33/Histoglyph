@@ -1,3 +1,4 @@
+import {rankOf} from "../js/eras.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import people from "../data/people.js";
@@ -6,7 +7,7 @@ import {restorePortrait} from "../js/discovery.js";
 
 test("training covers each difficulty exactly once per cycle",()=>{
   for(const [mode,ranks] of Object.entries(levels)){
-    const eligible=people.filter(p=>ranks.includes(p.difficulty));
+    const eligible=people.filter(p=>ranks.includes(rankOf(p)));
     const deck=trainingDeck(people,mode);
     assert.equal(deck.length,eligible.length);
     assert.deepEqual(new Set(deck),new Set(eligible));
