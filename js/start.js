@@ -22,9 +22,9 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
   import("./almanac.js").then(({showHistory})=>showHistory(now)).catch(console.error);
   const practice = date !== now;
   const descriptions = {
-    easy: "Famous names like Cleopatra and Napoleon.",
-    medium: "Explore the lives of figures like Akhenaten and Alexander Pushkin.",
-    hard: "Specialist picks like Al-Biruni and Afonso I of Kongo."
+    easy: "Famous figures",
+    medium: "History enthusiasts",
+    hard: "Specialist knowledge"
   };
   document.querySelector("#rules-button").onclick=()=>document.querySelector("#rules").showModal();
   if(practice){
@@ -54,7 +54,7 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
       link.textContent=title;
       list.append(link);
     }
-    if(location.hash==="#categories")document.querySelector("#categories").scrollIntoView();
+
     const reverse=document.querySelector("#reverse");
     reverse.hidden=false;
     for(const level of Object.keys(levels)){
@@ -72,9 +72,18 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
     const rows=saved("histoglyph.weekly.v1")[start]||[];
     const link=document.querySelector("#weekly");
     link.hidden=false;
-    link.querySelector("strong").textContent=title;
-    link.querySelector("b").textContent=rows.length===5?total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play weekly →";
+    link.querySelector("small").textContent=title+" · 1.5× XP";
+    link.querySelector("b").textContent=rows.length===5?total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play →";
   }
+  function openMode(){
+    const panel=Array.from(document.querySelectorAll(".mode-list details")).find(el=>"#"+el.id===location.hash);
+    if(panel&&!practice){
+      panel.open=true;
+      panel.scrollIntoView({block:"nearest"});
+    }
+  }
+  openMode();
+  window.addEventListener("hashchange",openMode);
   const legacy=document.querySelector("#legacy");
   for(const mode of [...Object.keys(levels),"reverse"]){
     for(const [day,rows] of Object.entries(readLog(previousKey(mode)))){

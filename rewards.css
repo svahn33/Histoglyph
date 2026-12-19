@@ -70,12 +70,6 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #recap-map .life-pin:after{pointer-events:none}
 #gallery #cards:has(details:only-child){grid-template-columns:1fr;max-width:320px;margin:auto}
 #rules #sound{width:auto;accent-color:#17423f}
-#weekly:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;text-align:left;background:linear-gradient(115deg,#113a3b,#215a52);color:#fffaf0;border:1px solid #be9557;box-shadow:0 4px 14px #14363518;border-radius:16px;margin:18px auto;padding:18px 26px}
-#weekly span{display:grid;gap:5px}
-#weekly small:first-child{color:#f4d296;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:bold}
-#weekly strong{font:500 28px var(--serif)}
-#weekly b{color:#173e3c;background:#f8e6bf;padding:12px 17px;border-radius:10px;font-size:14px}
-#weekly:hover b{background:#fffaf0}
 .trophy,#achievements form button{border:1px solid #bc9557;color:#714415;background:#fff3d9;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer}
 .trophy:hover,#achievements form button:hover{background:#f6dfa9}
 #achievements{width:min(810px,94vw);max-height:90dvh;padding:22px;border:1px solid #be9557;border-radius:18px;background:#fffdf6;color:#153a38;text-align:center;box-sizing:border-box}
@@ -93,13 +87,9 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #game-summary-modal .game-summary-actions .home-action{flex-basis:100%;margin:6px 0}
 #round-awards{margin-bottom:8px}
 @media(max-width:600px){
-#weekly:not([hidden]){flex-direction:column;align-items:stretch;text-align:center;padding:15px}
 #game-summary-modal .home-action{width:100%;box-sizing:border-box}
 }
-#reverse:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 26px;background:linear-gradient(110deg,#fffaf0,#f4e3bf);border:1px solid #c29d61;border-radius:16px;margin-top:18px;text-decoration:none;text-align:left;color:#163d3b}
-#reverse span{display:grid;gap:5px}
-#reverse small:first-child,#target-turn{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:#815123}
-#reverse strong{font:500 28px var(--serif)}
+#target-turn{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:#815123}
 #check-pins{padding:12px 17px;border-radius:10px;font-size:14px;background:#154843;color:white}
 #check-pins:hover{background:#21655c}
 .reverse-mode :is(#guess-form,#hint-panel,#hint-button,#reveal-button,#portrait-hint,#mystery-photo),.answer-card:has(#round-result:not([hidden])) :is(#reverse-play,#portrait-hint,#mystery-photo){display:none!important}
@@ -126,19 +116,14 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #connection button{color:#143d39;background:#fffdf6;padding:10px 12px;margin:4px;border:1px solid #bda781;border-radius:9px;cursor:pointer}
 #connection button:hover{background:#174a46;color:white}
 @media(max-width:600px){
-#reverse:not([hidden]){flex-direction:column;align-items:stretch;text-align:center;padding:15px}
 #target-photo{height:94px;width:78px}
 #target-header h2{font-size:23px}
 #pin-tip{font-size:14px;margin:8px 0}
 }
-#training{margin:18px auto 0;border:1px solid #aebfb1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:#eaf1e9;border-radius:16px;padding:18px 26px;color:#163d3b}
-#choose #training h2{font:500 28px var(--serif);margin:0}
-#choose #training p{margin:4px 0 0;font-size:14px}
 nav[aria-label="Training difficulty"]{display:flex;gap:7px;flex-wrap:wrap}
 nav[aria-label="Training difficulty"] a{display:grid;place-items:center;min-height:44px;padding:0 18px;font-size:14px;font-weight:650;text-decoration:none;color:#16483f;border:1px solid #98b3a5;background:#fffdf6;border-radius:10px}
 nav[aria-label="Training difficulty"] a:is(:hover,[aria-current]){background:#154843;color:white}
 @media(max-width:740px){
-#training{flex-direction:column;text-align:center;padding:15px}
 nav[aria-label="Training difficulty"]{width:100%}
 nav[aria-label="Training difficulty"] a{flex:1;padding:0 7px}
 }
