@@ -116,3 +116,17 @@ Run node tools/detail-map.mjs with Node 24 and network access to regenerate,
 or supply a folder containing the five cached layer JSON files. Run
 node tools/validate-projection.cjs to check the shared Robinson coordinates.
 Data source: https://www.naturalearthdata.com/downloads/10m-physical-vectors/
+
+## This Day in History
+
+The home page loads one local month from data/history at a time. Each day
+has three featured events and three additional entries. Browsing dates
+does not change game progress. The calendar repeats annually, including
+February 29 in leap years. Keep the two groups in chronological order.
+
+The event texts are adapted from English Wikipedia contributors,
+[Selected anniversaries](https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries)
+via the Wikimedia On This Day selected feed. Selection, ordering, spacing
+and references to absent illustrations have been edited. Event texts
+remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Preserve the per-date source and license links when redistributing.

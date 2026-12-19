@@ -87,3 +87,26 @@
 .reverse-options a:is([aria-current],:hover,:focus-visible){background:#154843;color:white;border-color:#154843}
 .reverse-options small{font-size:12px;font-weight:500}
 @media(max-width:600px){.reverse-options a{flex:1;padding:8px}}
+
+#almanac{text-align:left;margin:32px 0 24px}
+#almanac .section-title:after{order:1}
+#almanac .day-picker{order:2;display:flex;align-items:center;gap:4px}
+#almanac time{min-width:118px;text-align:center;font:600 16px var(--serif)}
+#almanac button{cursor:pointer;border:1px solid #c8c7b5;border-radius:50%;background:transparent;color:var(--jade);width:38px;height:38px;padding:0;font:24px/1 var(--serif)}
+#almanac button:hover{background:#e2e9df}
+#almanac .events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+#almanac article{border-top:2px solid #bb9159;position:relative;padding:14px 0 4px}
+#almanac article:before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:#975d21}
+#almanac h3{margin:0;color:var(--jade);font:500 32px var(--serif);letter-spacing:-.03em}
+#choose #almanac p{margin:6px 0 0;font:15px/1.55 "Avenir Next",Arial,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+#almanac summary{cursor:pointer;color:var(--jade);font-weight:600;font-size:14px;padding:12px 0;width:fit-content}
+#choose #almanac footer{display:block;color:var(--muted);font:12px/1.6 Arial,sans-serif;text-align:left;padding:8px 0;margin:0;border:0}
+#almanac footer a{color:inherit;text-decoration:underline}
+@media(max-width:720px){
+ #almanac .section-title{flex-wrap:wrap;justify-content:space-between}
+ #almanac .section-title:after{display:none}
+ #almanac .events{grid-template-columns:1fr;gap:12px}
+ #almanac article{display:grid;grid-template-columns:68px 1fr;gap:8px}
+ #almanac h3{font-size:24px}
+ #choose #almanac p{margin:0}
+}

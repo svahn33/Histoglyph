@@ -19,6 +19,7 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
   document.body.classList.remove("choosing");
   await import("./game.js");
 } else {
+  import("./almanac.js").then(({showHistory})=>showHistory(now)).catch(console.error);
   const practice = date !== now;
   const descriptions = {
     easy: "Famous names like Cleopatra and Napoleon.",
