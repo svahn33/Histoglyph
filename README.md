@@ -24,18 +24,17 @@ The device clock determines the local date at midnight, including daylight savin
 audience, independent of birthplace or historical importance. Edit
 `data/difficulty.json` by stable person ID before regenerating the catalog.
 Assign a level to any new ID. Levels run from 1 (widely recognized) to 5
-(specialist). From 21 December 2026, js/eras.js adjusts recognition ranks for training and new
-daily selections. Easy mixes ranks 1 and 2, reserving a modern place for figures
-outside film and music. Each standard daily game includes a birth before 1800,
-a birth in the 1800s, and at least three births before 1900. Mixed Reverse games
-include people born before 1500, in 1500–1799 and in 1800–1899. Connection
-rounds keep their theme. Earlier dates use their original selection. Medium draws
-five rank 3 figures. Hard draws three rank 4 and two rank 5 figures.
+(specialist). From 19 December 2026, js/eras.js assigns ranks for history players.
+Daily and Reverse rounds exclude modern screen and music performers listed
+in js/daily-exclusions.js. Training, categories and weekly themes remain open.
+Standard rounds cover one birth before 1500, one in 1500–1799, two in
+1800–1899 and one since 1900. Archive dates retain their original selection.
+Reverse uses difficulty=easy, medium or hard and defaults to Easy.
 Each date and difficulty has the same lineup for all players.
 Keep the same
 catalog across clients. Changing the catalog changes the schedule, so release
 updates at a date boundary. Answers are public and scoring is casual.
-Browser storage separates results and hints by level under histoglyph.daily.v2.<level>. Older v1 scores are available on the selection screen.
+Browser storage separates results and hints by level under histoglyph.daily.v3.<level>. Older v1 scores are available on the selection screen.
 Finishing five rounds counts toward the streak. No cross-device synchronization.
 
 ## Data and legacy administration
@@ -97,7 +96,7 @@ Practice is excluded. Run node --test tools/*.test.mjs to verify scheduling.
 
 ## Reverse, connections and portraits
 
-Reverse uses histoglyph.reverse.v1 by local date. Each of five scores averages
+Reverse uses histoglyph.reverse.v2.<level> by local date. Each of five scores averages
 two great-circle distance scores. Themed Reverse selections run every third
 day. A shared-lifetime question can also appear on eligible days. Store the
 single answer and XP award on the final result so reloads never add more XP.

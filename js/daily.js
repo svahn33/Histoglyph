@@ -53,7 +53,7 @@ function draw(people, rank, count, day) {
   return take(deck, (day - firstDay) * count);
 }
 
-export function challenge(people, date, mode) {
+export function challenge(people, date, mode, original=false) {
   if (!Object.hasOwn(levels, mode)) throw new Error("Choose a difficulty");
   const day = Date.parse(date) / 86400000;
   const pattern = levels[mode];
@@ -61,7 +61,7 @@ export function challenge(people, date, mode) {
     const count = pattern.filter(n => n === rank).length;
     return draw(people, rank, count, day);
   });
-  return date<eraStart?legacy(day):eraChallenge(people,date,mode,legacy,shuffled);
+  return original||date<eraStart?legacy(day):eraChallenge(people,date,mode,legacy,shuffled);
 }
 
 function normalize(value) {

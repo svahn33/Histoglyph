@@ -1,3 +1,4 @@
+import {reverseKey,dailyKeyFor,rewardLog} from "./records.js";
 import {badges} from "./badges.js";
 import {today} from "./daily.js";
 import {progress,medals} from "./progress.js";
@@ -6,7 +7,13 @@ function read(key){
   try{return JSON.parse(localStorage.getItem("histoglyph."+key))||{}}catch{return {}}
 }
 export function logs(){
-  return {reverse:read("reverse.v1"),weekly:read("weekly.v1"),legacy:read("daily.v1"),...Object.fromEntries(["easy","medium","hard"].map(m=>[m,read("daily.v2."+m)]))};
+  const all={weekly:read("weekly.v1"),legacy:read("daily.v1")};
+  for(const level of ["easy","medium","hard"]){
+    all[level]=rewardLog(level,dailyKeyFor(level));
+    const key=level==="easy"?"reverse":"reverse-"+level;
+    all[key]=rewardLog(key,reverseKey(level));
+  }
+  return all;
 }
 export function profile(){return progress(logs())}
 export function meter(node,p){

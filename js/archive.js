@@ -1,10 +1,11 @@
+import {calendarLog} from "./records.js";
 import people from "../data/people.js";
 import {stats,shift,total} from './daily.js';
 
 export function setupArchive(log,practice,now,date,mode) {
   const dialog=document.querySelector('#archive');
   dialog.querySelector("h2").textContent=mode[0].toUpperCase()+mode.slice(1)+" · Daily record";
-  const s=stats(log,now);
+  const s=stats(calendarLog(mode,log),now);
   const metrics=document.querySelector('#metrics');
   metrics.replaceChildren();
   for(const [label,value] of Object.entries({'Days played':s.days,'Current streak':s.current,'Best streak':s.best,'Avg. points':s.average,'Perfect days':s.perfect})){

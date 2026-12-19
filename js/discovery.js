@@ -1,4 +1,4 @@
-import {eraStart,rankOf} from "./eras.js";
+import {eraStart,historyLevel,dailyEligible} from "./eras.js";
 import {challenge,levels} from "./daily.js";
 import {weeklyChallenge} from "./weekly.js";
 const dayNumber=date=>Date.parse(date)/86400000;
@@ -34,23 +34,48 @@ function shuffle(list,seed){
   }
   return list;
 }
-export function reverseRound(people,date){
+export function reverseRound(people,date,difficulty="easy"){
   const day=dayNumber(date);
   const blocked=new Set([...Object.keys(levels).flatMap(m=>challenge(people,date,m)),...weeklyChallenge(people,date)].map(p=>p.id));
-  const pool=people.filter(p=>p.portrait&&(date<eraStart?p.difficulty:rankOf(p))<=2&&!blocked.has(p.id));
+  const available=people.filter(p=>p.portrait&&!blocked.has(p.id));
   const offset=day-dayNumber("2026-12-18");
-  if(offset%3===0){
-    const index=((offset/3)%groups.length+groups.length)%groups.length;
-    const matches=pool.filter(p=>groups[index][1].has(p.name));
-    if(matches.length>=5)return shuffle(matches,day).slice(0,5);
+  if(date<eraStart){
+    const pool=available.filter(p=>p.difficulty<=2);
+    if(offset%3===0){
+      const index=((offset/3)%groups.length+groups.length)%groups.length;
+      const matches=pool.filter(p=>groups[index][1].has(p.name));
+      if(matches.length>=5)return shuffle(matches,day).slice(0,5);
+    }
+    return shuffle(pool,day).slice(0,5);
   }
-  if(date<eraStart)return shuffle(pool,day).slice(0,5);
-  const candidates=shuffle(pool,day);
-  const take=(from,to)=>candidates.splice(candidates.findIndex(p=>p.birth_year>=from&&p.birth_year<to),1)[0];
-  const picks=[take(-Infinity,1500),take(1500,1800),take(1800,1900),take(1900,Infinity),candidates[0]];
-  return shuffle(picks,day+13);
+  const pool=available.filter(p=>dailyEligible(p)&&historyLevel(p)===difficulty);
+  const candidates=shuffle(pool,day+Object.keys(levels).indexOf(difficulty)*7919);
+  // On connection days, draw contemporaries around a historical event.
+  if(offset%3===0){
+    const year=sharedYear(candidates,day);
+    if(year)return candidates.filter(p=>p.birth_year<year&&p.death_year>year).slice(0,5);
+  }
+  const take=(from,to)=>{
+    const index=candidates.findIndex(p=>p.birth_year>=from&&p.birth_year<to);
+    return candidates.splice(index<0?0:index,1)[0];
+  };
+  return shuffle([take(-Infinity,1500),take(1500,1800),take(1800,1900),take(1900,Infinity),take(-Infinity,1800)],day+13);
+}
+function sharedYear(people,day){
+  const years=[1066,1215,1453,1492,1517,1588,1648,1689,1776,1789,1815,1848,1865,1889,1914,1939,1945,1969];
+  return shuffle(years,day+33).find(year=>people.filter(p=>p.birth_year<year&&year<p.death_year).length>=5);
 }
 export function connection(rounds,date){
+  if(date>=eraStart && (dayNumber(date)-dayNumber("2026-12-18"))%3===0){
+    const year=sharedYear(rounds,dayNumber(date));
+    if(year){
+      const before=Math.min(...rounds.map(p=>p.birth_year))-1;
+      const first=Math.max(...rounds.map(p=>p.birth_year))-1;
+      const last=Math.min(...rounds.map(p=>p.death_year))+1;
+      const choices=[year,Math.floor(before/10)*10,Math.floor(first/10)*10+1,last].map(y=>"All five were alive in "+(y<0?-y+" BC":y));
+      return {answer:choices[0],choices:shuffle(choices,dayNumber(date)+77)};
+    }
+  }
   const match=groups.find(([,names])=>rounds.every(p=>names.has(p.name)));
   if(!match){
     // Use whole years strictly inside every lifespan to avoid guessing birthdays.

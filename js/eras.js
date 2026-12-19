@@ -1,6 +1,7 @@
+import {excluded} from "./daily-exclusions.js";
 // Recognition adjustments for mixed-era rounds. Keep the original ranks in the
 // source catalogue so earlier daily, weekly and Reverse games remain playable.
-export const eraStart="2026-12-21";
+export const eraStart="2026-12-19";
 const changes=new Map();
 function promote(rank,names){
   for(const name of names.split("|"))changes.set(name,rank);
@@ -10,10 +11,11 @@ promote(2,"Aesop|Hammurabi|Caligula|Hippocrates|Herodotus|Vasco da Gama|Richard 
 promote(3,"Alfred the Great|Aeschylus|Akbar|Ashoka|Avicenna|Averroes|Aristophanes|Benedict Arnold|Benedictus de Spinoza|Claudius|Democritus|Denis Diderot|Diego Velázquez|Edward I of England|Epicurus|Eratosthenes|Euripides|Francisco Pizarro|Frederick Barbarossa|Geoffrey Chaucer|Giordano Bruno|Giotto|Gottfried Wilhelm Leibniz|Hadrian|Hildegard of Bingen|Horace|Ibn Battuta|Isabella I of Castile|Jacques Cartier|James Monroe|Jan Hus|John Calvin|John Milton|John Quincy Adams|Justinian I|Katsushika Hokusai|Mary Wollstonecraft|Mehmed II|Michel de Montaigne|Nebuchadnezzar II|Paul Revere|Petrarch|Qin Shi Huang|Rumi|Samuel Adams|Suleiman the Magnificent|Thomas Hobbes|Thomas More|Thomas Paine|Thucydides|Tiberius|Antoine Lavoisier|Benedict of Nursia|John, King of England|John Hancock|Arthur Wellesley, 1st Duke of Wellington|Friedrich Schiller|Heraclitus|Demosthenes|Solon|Thales|Thomas the Apostle");
 export function rankOf(person){return changes.get(person.name)??person.difficulty}
 
-// Some public figures have incidental film credits. Reserve a modern slot
-// for people known chiefly for politics, science, exploration or public life.
-const publicLife=new Set("Alan Turing|Andy Warhol|Anne Frank|Che Guevara|Diego Maradona|Elizabeth II|Fidel Castro|Frida Kahlo|George Orwell|J. Robert Oppenheimer|Jimmy Carter|John F. Kennedy|Malcolm X|Margaret Thatcher|Martin Luther King Jr.|Mikhail Gorbachev|Mother Teresa|Muhammad Ali|Neil Armstrong|Nelson Mandela|Osama bin Laden|Oskar Schindler|Pablo Escobar|Pelé|Pope Francis|John Paul II|Raoul Wallenberg|Richard Nixon|Ronald Reagan|Rosa Parks|Saddam Hussein|Salvador Dalí|Stephen Hawking|Steve Irwin|Yuri Gagarin|Astrid Lindgren|Bob Ross|Christian Dior|Diana, Princess of Wales|Franz Beckenbauer|Hugh Hefner|Ian Fleming|Jackie Robinson|Johan Cruyff|Karl Lagerfeld|Kobe Bryant|O. J. Simpson|Olof Palme|Queen Elizabeth the Queen Mother|Roald Dahl|Stan Lee|Steve Jobs|Sven-Göran Eriksson|Terry Pratchett|Adolf Eichmann|Anthony Bourdain|Charles Lindbergh|Dag Hammarskjöld|Douglas Adams|Dr. Seuss|Eva Braun|Harper Lee|Heinrich Himmler|Henning Mankell|Henry Kissinger|Howard Hughes|Ingvar Kamprad|Jacqueline Kennedy Onassis|Jacques Cousteau|John Glenn|Josef Mengele|Prince Philip, Duke of Edinburgh|Robert F. Kennedy|Sally Ride|Sylvia Plath|Tove Jansson|Truman Capote".split("|"));
-export const publicFigure=p=>publicLife.has(p.name);
+// Recognition for history players, including ancient, medieval and modern history.
+promote(2,"Aeschylus|Akhenaten|Albrecht Dürer|Alfred the Great|Andrew Jackson|Blaise Pascal|Claudius|Cyrus the Great|Daniel Defoe|Donatello|Erasmus|Francis Bacon|Francisco Goya|Frederick Barbarossa|Hadrian|Horatio Nelson|Isabella I of Castile|Jean-Jacques Rousseau|Johann Wolfgang von Goethe|John Calvin|Justinian I|Lord Byron|Michael Faraday|Miguel de Cervantes|Moctezuma II|Molière|Saint Nicholas|Saint Peter|Suleiman the Magnificent|Thomas Aquinas|Thomas More|Tiberius|Giacomo Casanova|Anders Celsius|Charles II of England|Charles V, Holy Roman Emperor|Ada Lovelace|Douglas MacArthur|Erwin Rommel|Fyodor Dostoyevsky|George VI|George S. Patton|Gregor Mendel|H. G. Wells|Helen Keller|Hermann Göring|Ho Chi Minh|James Joyce|Leon Trotsky|Louis Braille|Neville Chamberlain|Niels Bohr|Nikita Khrushchev|Robert E. Lee|T. E. Lawrence|Virginia Woolf|Wilhelm II|Woodrow Wilson|Fridtjof Nansen|Robert Falcon Scott|Edwin Hubble|Francisco Franco|Gavrilo Princip|Gustave Eiffel|Giuseppe Garibaldi|Napoleon III|Frederick Douglass|Ivan Pavlov|Max Planck|Mata Hari");
+promote(3,"Abbas the Great|Abdul Hamid II|Abu Bakr|Al-Biruni|Alexander VI|Alī ibn Abī Ṭālib|Atahualpa|Aurangzeb|Babur|B. R. Ambedkar|Bernard Montgomery|Calvin Coolidge|Cato the Elder|Catullus|Chandragupta Maurya|Charles Baudelaire|Charles I of Austria|Chester W. Nimitz|Clement Attlee|David Lloyd George|Douglas Haig|Emmeline Pankhurst|Epictetus|Erich Ludendorff|Erich von Manstein|Ernest Rutherford|Ferdinand Foch|François Rabelais|Frederick II, Holy Roman Emperor|Friedrich Paulus|Fritz Haber|George C. Marshall|Georges Clemenceau|Georgy Zhukov|Giovanni Boccaccio|Grover Cleveland|Haile Selassie I|Heinz Guderian|Henry David Thoreau|Herbert Hoover|Herbert Kitchener|Hideki Tojo|Honoré de Balzac|Ibn Khaldun|Imhotep|Isoroku Yamamoto|James A. Garfield|James Buchanan|James Clerk Maxwell|James K. Polk|Jean de La Fontaine|John J. Pershing|Jorge Luis Borges|José de San Martín|Joseph Smith|Josephus|Josip Broz Tito|Juan Perón|Kangxi Emperor|Karl Dönitz|Li Bai|Louisa May Alcott|Ludwig Wittgenstein|Martha Washington|Max Weber|Maxim Gorky|Millard Fillmore|Mohammad Ali Jinnah|Nathaniel Hawthorne|Ned Kelly|Omar Bradley|Omar Khayyám|Osman I|Otto I the Great|Patrick Henry|Paul von Hindenburg|Philippe Pétain|Ralph Waldo Emerson|Robert Frost|Roger Bacon|Samuel Johnson|Septimius Severus|Shah Jahan|Sun Yat-sen|Susan B. Anthony|Thomas Mann|Timur|Tokugawa Ieyasu|Toussaint Louverture|Trajan|Vespasian|Wilfred Owen|William Faulkner|William Howard Taft|William McKinley|Xenophon|Xerxes I|Zheng He|Zhou Enlai|Innocent III|Julius II|Louis IX of France|Martin Van Buren|John Tyler|Gregory VII|Anselm of Canterbury|John Chrysostom|George Mason|Ahmed I|Constantine the African|Anaxagoras|Anaximander|Boethius|Chaim Weizmann|Du Fu|Gustave Flaubert|Harriet Beecher Stowe|Heinrich Heine|Hermann Hesse|John McCrae|José Rizal|Lucretius|Omar al-Mukhtar|Plotinus|Protagoras|Seti I|Toyotomi Hideyoshi|Urban II|Washington Irving|Wilhelmina of the Netherlands|William James|William of Ockham|Yuan Shikai|Andrew Johnson|David Hilbert|Edith Cavell|Catherine of Alexandria|Ferdowsi|Hipparchus|Ibn al-Haytham|Mimar Sinan|Shah Jahan|Srinivasa Ramanujan|Vladimir Mayakovsky|William Makepeace Thackeray|Ismail I|Abdul Hamid I|Afonso I of Kongo|Anacreon|Aryabhata|Bayezid I|Brahmagupta|Francisco de Miranda|Ibn Arabi|Jahangir I|Leon Battista Alberti|Macrinus|Nader Shah");
+export function dailyEligible(p){return !excluded.has(p.name)}
+
 const cache=new WeakMap();
 export function eraChallenge(people,date,mode,oldDraw,shuffle){
   const day=(Date.parse(date)-Date.parse(eraStart))/86400000;
@@ -23,25 +25,18 @@ export function eraChallenge(people,date,mode,oldDraw,shuffle){
     const gap={easy:65,medium:105,hard:64}[mode];
     const last=new Map();
     for(let i=1;i<gap;i++){
-      const past=Date.parse(eraStart)/86400000-i;
-      for(const p of oldDraw(past))if(!last.has(p.id))last.set(p.id,gap-i);
+      for(const p of oldDraw(Date.parse(eraStart)/86400000-i)){
+        if(!last.has(p.id))last.set(p.id,gap-i);
+      }
     }
-    const group=(rank,from,to)=>shuffle(people.filter(p=>rankOf(p)===rank&&p.birth_year>=from&&p.birth_year<to));
-    const build={
-      easy:()=>{
-        const modern=shuffle(people.filter(p=>rankOf(p)<=2&&p.birth_year>=1900));
-        return [group(1,-Infinity,1900),modern.filter(publicFigure),group(2,-Infinity,1800),
-          group(2,1800,1900),modern.filter(p=>!publicFigure(p))];
-      },
-      medium:()=>{
-        const early=group(3,-Infinity,1800),industrial=group(3,1800,1900),modern=group(3,1900,Infinity);
-        const mix=shuffle([...early.splice(106),...industrial.splice(106)]);
-        return [early,industrial,mix.splice(0,108),modern,shuffle([...mix,...modern.splice(112)])];
-      },
-      hard:()=>[group(4,-Infinity,1800),group(4,1800,1900),group(4,1900,Infinity),group(5,-Infinity,1800),group(5,1800,Infinity)]
-    };
-    // Place a returning person no earlier than the end of their old cooldown.
-    decks[mode]=build[mode]().map(deck=>{
+    const pool=people.filter(p=>dailyEligible(p)&&historyLevel(p)===mode);
+    const group=(a,b)=>shuffle(pool.filter(p=>p.birth_year>=a&&p.birth_year<b));
+    // Four chronological bands and one modern figure. Split the populous
+    // nineteenth century evenly so that earlier periods always get two seats.
+    const industrial=group(1800,1900).sort((a,b)=>(last.get(a.id)||0)-(last.get(b.id)||0));
+    const bands=[group(-Infinity,1500),group(1500,1800),industrial.filter((_,i)=>!(i%2)),
+      industrial.filter((_,i)=>i%2),group(1900,Infinity)];
+    decks[mode]=bands.map(deck=>{
       const slots=Array(deck.length);
       const waiting=deck.filter(p=>last.has(p.id)).sort((a,b)=>last.get(b.id)-last.get(a.id));
       for(const p of waiting){
@@ -49,17 +44,20 @@ export function eraChallenge(people,date,mode,oldDraw,shuffle){
         while(slots[index])index++;
         slots[index]=p;
       }
-      if(slots.length!==deck.length)throw Error("Insufficient people for the repeat interval");
-      const fresh=deck.filter(p=>!last.has(p.id));
+      if(slots.length!==deck.length)throw Error("Insufficient people for "+mode+" repeat interval "+deck.length+" / "+slots.length);
+      const fresh=shuffle(deck.filter(p=>!last.has(p.id)));
       for(let i=0;i<slots.length;i++)if(!slots[i])slots[i]=fresh.pop();
       return slots;
     });
   }
   const picks=decks[mode].map(deck=>deck[day%deck.length]);
-  // Vary the order so a slot never gives away the century.
   for(let i=picks.length-1;i>0;i--){
     const j=((day+1)*31+i*17)%(i+1);
     [picks[i],picks[j]]=[picks[j],picks[i]];
   }
   return picks;
+}
+export function historyLevel(p){
+  const rank=rankOf(p);
+  return rank<=2?"easy":rank===3?"medium":"hard";
 }

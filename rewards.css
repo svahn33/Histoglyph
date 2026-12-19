@@ -100,8 +100,8 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #reverse span{display:grid;gap:5px}
 #reverse small:first-child,#target-turn{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:#815123}
 #reverse strong{font:500 28px var(--serif)}
-#reverse b,#check-pins{padding:12px 17px;border-radius:10px;font-size:14px;background:#154843;color:white}
-#reverse:hover b,#check-pins:hover{background:#21655c}
+#check-pins{padding:12px 17px;border-radius:10px;font-size:14px;background:#154843;color:white}
+#check-pins:hover{background:#21655c}
 .reverse-mode :is(#guess-form,#hint-panel,#hint-button,#reveal-button,#portrait-hint,#mystery-photo),.answer-card:has(#round-result:not([hidden])) :is(#reverse-play,#portrait-hint,#mystery-photo){display:none!important}
 #target-header{display:flex;align-items:center;gap:16px}
 #target-photo{width:37%;max-width:145px;height:156px;object-fit:contain;background:#f4efe4;border-radius:9px}

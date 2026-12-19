@@ -1,4 +1,4 @@
-import {eraStart,rankOf,publicFigure} from "../js/eras.js";
+import {eraStart,historyLevel,dailyEligible} from "../js/eras.js";
 import assert from "node:assert/strict";
 import {today, challenge, matches, streak} from "../js/daily.js";
 import people from "../data/people.js";
@@ -9,27 +9,24 @@ for (let i=0; i<3000; i++) {
   for(const [mode,pattern] of Object.entries({easy:[1,1,2,2,2],medium:[3,3,3,3,3],hard:[4,4,4,5,5]})){
     const group=challenge(people,date,mode);
     assert.deepEqual(group,challenge(people,date,mode));
-    if(date>=eraStart&&mode==="easy"){
-      assert(group.every(p=>rankOf(p)<=2));
-      assert(group.some(publicFigure));
-      assert(group.some(p=>rankOf(p)===1));
-    }else assert.deepEqual(group.map(p=>date<eraStart?p.difficulty:rankOf(p)).sort(),pattern);
-    if(date>=eraStart){
-      assert.ok(group.filter(p=>p.birth_year<1900).length>=3);
-      assert.ok(group.some(p=>p.birth_year<1800));
-      assert.ok(group.some(p=>p.birth_year>=1800&&p.birth_year<1900));
-      assert.ok(group.some(p=>p.birth_year>=1900));
+    if(date<eraStart)assert.deepEqual(group.map(p=>p.difficulty),pattern);
+    else{
+      assert(group.every(p=>historyLevel(p)===mode&&dailyEligible(p)));
+      assert.equal(group.filter(p=>p.birth_year<1900).length,4);
+      assert(group.some(p=>p.birth_year<1500));
+      assert(group.some(p=>p.birth_year>=1500&&p.birth_year<1800));
+      assert.equal(group.filter(p=>p.birth_year>=1800&&p.birth_year<1900).length,2);
     }
     for(const person of group){
       assert.ok(matches(person,person.name));
       assert.ok(!matches(person,"  "));
       ids.add(person.id);
-      seen.add(person.id);
+      if(date>=eraStart)seen.add(person.id);
     }
   }
   assert.equal(ids.size,15);
 }
-assert.equal(seen.size,people.length);
+assert.equal(seen.size,people.filter(dailyEligible).length);
 const originalTZ = process.env.TZ;
 try {
   for(const [zone,instant,expected] of [

@@ -1,3 +1,5 @@
+import {reverseKey,dailyKeyFor,previousKey,readLog} from "./records.js";
+import {eraStart} from "./eras.js";
 import {categories} from "./categories.js";
 import {week} from "./weekly.js";
 import "./gallery.js";
@@ -35,7 +37,7 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
   for(const [index,mode] of Object.keys(levels).entries()){
     const link=document.createElement("a");
     link.href="?level="+mode+(practice?"&date="+date:"");
-    const rows=saved("histoglyph."+(practice?"practice":"daily")+".v2."+mode)[date]||[];
+    const rows=readLog(practice?"histoglyph.practice.v2."+mode:dailyKeyFor(mode))[date]||[];
     const status=rows.length===5?total(rows)+" / 500 · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
     link.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>'+
       '<strong>'+mode[0].toUpperCase()+mode.slice(1)+'</strong><span>'+descriptions[mode]+'</span>'+
@@ -54,8 +56,17 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
     if(location.hash==="#categories")document.querySelector("#categories").scrollIntoView();
     const reverse=document.querySelector("#reverse");
     reverse.hidden=false;
-    const pins=saved("histoglyph.reverse.v1")[now]||[];
-    reverse.querySelector("b").textContent=pins.length===5?total(pins)+" / 500 · Results →":pins.length?"Resume "+pins.length+"/5 →":"Play Reverse →";
+    for(const level of Object.keys(levels)){
+      const pins=readLog(reverseKey(level))[now]||[];
+      const link=document.createElement("a");
+      link.href="?level=reverse&difficulty="+level;
+      const name=document.createElement("b");
+      name.textContent=level[0].toUpperCase()+level.slice(1);
+      const status=document.createElement("small");
+      status.textContent=pins.length===5?total(pins)+"/500":pins.length?"Resume "+pins.length+"/5":"Play →";
+      link.append(name,status);
+      reverse.querySelector("nav").append(link);
+    }
     const {start,title}=week(now);
     const rows=saved("histoglyph.weekly.v1")[start]||[];
     const link=document.querySelector("#weekly");
@@ -64,6 +75,15 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
     link.querySelector("b").textContent=rows.length===5?total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play weekly →";
   }
   const legacy=document.querySelector("#legacy");
+  for(const mode of [...Object.keys(levels),"reverse"]){
+    for(const [day,rows] of Object.entries(readLog(previousKey(mode)))){
+      if(day<eraStart||!rows?.length)continue;
+      const line=document.createElement("p");
+      line.textContent=day+" · "+mode+" · "+total(rows)+" pts · "+rows.length+"/5";
+      legacy.querySelector("div").append(line);
+      legacy.hidden=false;
+    }
+  }
   for(const [day,rows] of Object.entries(saved("histoglyph.daily.v1")).sort().reverse()){
     if(!Array.isArray(rows)||!rows.length)continue;
     const line=document.createElement("p");

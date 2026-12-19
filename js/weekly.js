@@ -23,7 +23,7 @@ export function weeklyChallenge(people,date,{legacy=false}={}){
   const {start,roles,n}=week(date);
   const blocked=new Set();
   for(let i=0;i<7;i++)for(const mode of Object.keys(levels)){
-    for(const person of challenge(people,shift(start,i),mode))blocked.add(person.id);
+    for(const person of challenge(people,shift(start,i),mode,start==="2026-12-14"))blocked.add(person.id);
   }
   const pool=people.filter(p=>!blocked.has(p.id)&&p.occupations.some(o=>roles.includes(o)));
   let seed=n+23971;

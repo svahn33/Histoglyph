@@ -1,3 +1,4 @@
+import {reverseKey,dailyKeyFor,combinedLog,calendarLog} from "./records.js";
 import {categories,categoryRound} from "./categories.js";
 import {reverseRound,connection,portraitCosts,restorePortrait} from "./discovery.js";
 import {reverseControls} from "./reverse.js";
@@ -17,6 +18,9 @@ const key=new URLSearchParams(location.search).get("category");
 const category=Object.hasOwn(categories,key)?categoryRound(people,facts,key):null;
 const mode=category?"category":new URLSearchParams(location.search).get("level");
 const reverse=mode==="reverse";
+const requestedLevel=new URLSearchParams(location.search).get("difficulty");
+const reverseLevel=["medium","hard"].includes(requestedLevel)?requestedLevel:"easy";
+const recordMode=reverse&&reverseLevel!=="easy"?"reverse-"+reverseLevel:mode;
 const weekly=mode==="weekly";
 const drill=!category&&!reverse&&!weekly&&new URLSearchParams(location.search).get("training")==="1";
 const theme=week(now);
@@ -24,20 +28,20 @@ const requested=new URLSearchParams(location.search).get("date");
 const date=category||drill||reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
 const practice=!weekly&&date!==now;
 const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
-const label=category?categories[key][0]:weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
-let rounds=category?category.people:drill?trainingDeck(people,mode):reverse?reverseRound(people,date):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
+const label=reverse?"Reverse · "+reverseLevel[0].toUpperCase()+reverseLevel.slice(1):category?categories[key][0]:weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
+let rounds=category?category.people:drill?trainingDeck(people,mode):reverse?reverseRound(people,date,reverseLevel):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
 const roundCount=rounds.length;
-const dailyKey=reverse?"histoglyph.reverse.v1":weekly?"histoglyph.weekly.v1":"histoglyph.daily.v2."+mode;
+const dailyKey=reverse?reverseKey(reverseLevel):weekly?"histoglyph.weekly.v1":dailyKeyFor(mode);
 const practiceKey="histoglyph.practice.v2."+mode;
 const storageKey=category?"histoglyph.category."+category.id:practice?practiceKey:dailyKey;
 const recordKey=category?"round":date;
 const hintKey=storageKey+".clues."+recordKey;
 function storage(){return category?sessionStorage:localStorage}
 function read(key) { try{return JSON.parse(storage().getItem(key))||{}}catch{return {}} }
-const daily=read(dailyKey);
+const daily=weekly||category||drill?read(dailyKey):combinedLog(recordMode,dailyKey);
 const training=read(practiceKey);
 let historyLog = {};
-if(!drill)try { historyLog = JSON.parse(storage().getItem(storageKey)) || {}; } catch {}
+if(!drill)historyLog=practice||category?read(storageKey):daily;
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
 const previous = historyLog[recordKey];
 // Keep old music rounds intact when a player has answered or spent a hint.
@@ -103,6 +107,17 @@ if(reverse){
   document.querySelector(".atlas-heading h1").textContent="Reverse Histoglyph";
   el("reverse-play").hidden=false;
   worldMap.maximumScale=18;
+  const chooser=document.createElement("nav");
+  chooser.className="reverse-options";
+  chooser.setAttribute("aria-label","Reverse difficulty");
+  for(const level of ["easy","medium","hard"]){
+    const link=document.createElement("a");
+    link.href="?level=reverse&difficulty="+level;
+    link.textContent=level[0].toUpperCase()+level.slice(1);
+    if(level===reverseLevel)link.setAttribute("aria-current","page");
+    chooser.append(link);
+  }
+  document.querySelector(".atlas-heading h1").after(chooser);
 }
 function formatYear(year) {
   return Number(year) < 0 ? `${Math.abs(Number(year))} BC` : String(year);
@@ -375,7 +390,7 @@ function showGameOver() {
   gameSummaryCorrect.textContent = correctAnswers + " / 5";
   gameSummaryAccuracy.textContent = accuracy + "%";
   gameSummaryHints.textContent = hintsUsed;
-  gameSummaryMode.textContent = weekly?"×1.5":practice ? "Practice" : streak(historyLog, date) + " d";
+  gameSummaryMode.textContent = weekly?"×1.5":practice ? "Practice" : streak(calendarLog(recordMode,historyLog), date) + " d";
   gameSummaryMainLabel.textContent = total(results) + " / 500 points";
   gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
@@ -384,7 +399,7 @@ function showGameOver() {
   if(!practice&&!category){
     const records=logs();
     const current=badges(records,people,now);
-    delete records[mode][date];
+    delete records[recordMode][date];
     const earlier=badges(records,people,now);
     const earned=current.filter((a,i)=>a.earned&&!earlier[i].earned);
     if(earned.length)el("round-awards").textContent="★ Earned this round · "+earned.map(a=>a.name).join(" · ");
@@ -455,7 +470,7 @@ function showConnection(){
 }
 
 playAgainButton.onclick = async () => {
-  const text = category?["Histoglyph · "+label,gameSummaryMainValue.textContent,total(results)+"/500",location.href].join("\n"):[weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice||weekly?"":" · 🔥 "+streak(historyLog,date)+" days"),"https://histoglyph.com/?level="+mode+(practice?"&date="+date:"")].join("\n");
+  const text = category?["Histoglyph · "+label,gameSummaryMainValue.textContent,total(results)+"/500",location.href].join("\n"):[weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice||weekly?"":" · 🔥 "+streak(calendarLog(recordMode,historyLog),date)+" days"),"https://histoglyph.com/?level="+mode+(reverse?"&difficulty="+reverseLevel:"")+(practice?"&date="+date:"")].join("\n");
   try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
   catch { gameSummaryMessage.textContent = text; }
 };
