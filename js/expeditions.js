@@ -4,7 +4,7 @@ import {shift} from "./daily.js";
 // background and optional latitude/longitude for the revealed stop.
 export const editions={
   "2026-12-14":{
-    title:"Cook’s last voyage",
+    topic:"cook",title:"Cook’s last voyage",
     intro:"Follow James Cook from an English harbour to the Arctic and back to Hawaiʻi. Can you retrace his route?",
     source:["Captain Cook Society · Third voyage chronology","https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage"],
     questions:[
@@ -21,7 +21,7 @@ export const editions={
     ]
   },
   "2026-12-21":{
-    title:"Apollo 11",
+    topic:"moon",title:"Apollo 11",
     intro:"Travel from the launch pad to the lunar surface and back with Armstrong, Aldrin and Collins.",
     source:["NASA · Apollo 11 mission overview","https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview/"],
     questions:[
@@ -38,7 +38,7 @@ export const editions={
     ]
   },
   "2026-12-28":{
-    title:"Titanic’s maiden voyage",
+    topic:"ship",title:"Titanic’s maiden voyage",
     intro:"Trace the ocean liner’s route from the Belfast shipyard to the North Atlantic, then follow the search for the wreck.",
     source:["HISTORY · Titanic by the numbers","https://www.history.com/articles/titanic-facts-construction-passengers-sinking-discovery"],
     questions:[

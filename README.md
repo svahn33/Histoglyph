@@ -133,3 +133,16 @@ via the Wikimedia On This Day selected feed. Selection, ordering, spacing
 and references to absent illustrations have been edited. Event texts
 remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Preserve the per-date source and license links when redistributing.
+
+### Illustrated weekly journeys
+
+The three curated quizzes use local images in assets/weekly. js/weekly-art.js
+pairs each image with its caption, source file and licence. Click an image for
+the full view and source. The John Webber house engraving (cook9.jpg) is
+credited to the John Carter Brown Library, after John Webber, CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). The other images are public
+domain according to their Wikimedia Commons file pages. Keep the image order,
+questions and js/voyage.js legs in sync. Lines are approximate links through
+selected waypoints, not exact tracks. Null waypoints break a path, including
+at the international date line. The Apollo diagram is schematic. The automatic
+calendar quiz has no expedition route or image set.

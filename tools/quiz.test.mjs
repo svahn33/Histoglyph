@@ -37,3 +37,22 @@ test("weekly quiz XP and badges work alongside legacy scores without portrait re
   quiz.pop();
   assert(!earned().includes("Theme explorer"));
 });
+
+import {illustration} from "../js/weekly-art.js";
+import {lineFor} from "../js/voyage.js";
+test("each voyage has ten distinct local images with a caption and provenance",()=>{
+  for(const edition of Object.values(editions)){
+    const images=edition.questions.map((_,i)=>illustration(edition.topic,i));
+    assert.equal(new Set(images.map(image=>image.src)).size,10);
+    for(const image of images){
+      assert(image.caption&&image.attribution);
+      assert(image.url.startsWith("https://commons.wikimedia.org/wiki/File:"));
+      assert(readFileSync(new URL("../"+image.src,import.meta.url)).length>1000);
+    }
+  }
+});
+test("crossing the antimeridian starts a separate line on the other side",()=>{
+  const path=lineFor([["A",[-35,177],[-31,180],null,[-31,-180]],["B",[-21,-175]]]);
+  assert.equal(path.replace(/[^ML]/g,""),"MLML");
+  assert.doesNotMatch(path,/NaN/);
+});
