@@ -127,3 +127,9 @@ nav[aria-label="Training difficulty"] a:is(:hover,[aria-current]){background:#15
 nav[aria-label="Training difficulty"]{width:100%}
 nav[aria-label="Training difficulty"] a{flex:1;padding:0 7px}
 }
+#finish-training[hidden]{display:none}
+.answer-card #finish-training:not([hidden]){display:block;width:100%;margin-bottom:8px;background:#fff9ea;border:1px solid #bc9557;color:#614115;font-weight:650}
+.drill #lives{max-height:420px;overflow:auto}
+#game-summary-modal .game-summary-stats{margin:12px auto;width:100%}
+#game-summary-modal .game-summary-stats>div{background:#f4efe4;border:1px solid #dfd6c5;border-radius:12px}
+#game-summary-modal .game-summary-stats strong{color:#15554f}

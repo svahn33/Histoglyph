@@ -58,6 +58,7 @@ if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
   delete historyLog[recordKey];
 }
 const results = historyLog[recordKey] ||= [];
+const practised=[];
 let currentRound = results.length + 1;
 let hints=0,portraitStage=0,spent=0;
 let roundFinished = true;
@@ -292,6 +293,7 @@ function renderHints(){
   hintButton.textContent=hintButton.disabled?"Hint limit reached":"Hint "+(hints+1)+"/3"+(drill?"":" · −25");
 }
 async function startRound() {
+  el("finish-training").hidden=true;
   if(drill && currentRound>roundCount){
     rounds=trainingDeck(people,mode,rounds.at(-1).id);
     currentRound=1;
@@ -336,8 +338,10 @@ async function finish(correct,pinResult={}) {
   const person = rounds[currentRound - 1];
   const before=drill?null:profile();
   if(correct)celebrate();
-  if(!drill){
-    results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version});
+  results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version});
+  if(drill){
+    practised.push(person);
+  }else{
     try {
       storage().setItem(storageKey, JSON.stringify({...JSON.parse(storage().getItem(storageKey) || "{}"), [recordKey]: results}));
     } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
@@ -349,6 +353,7 @@ async function finish(correct,pinResult={}) {
   nextButton.disabled = false;
   showRoundResult({person_name: person.name, occupations: person.occupations, outcome: correct ? "correct" : "revealed"});
   if(drill){
+    el("finish-training").hidden=false;
     if(correct){
       connect(worldMap,worldMap.markers.map(m=>m.position),"#b07626");
       el("game-map").classList.add("pulse");
@@ -379,6 +384,36 @@ async function finish(correct,pinResult={}) {
   count();
 }
 
+function trainingReview(){
+  if(!drill||gameFinished||!results.length||resultOverlay.hidden)return;
+  gameFinished=true;
+  resultOverlay.hidden=true;
+  const found=results.filter(row=>row.correct).length;
+  const count=results.length;
+  const clues=results.reduce((sum,row)=>sum+row.hints+row.portraitStage,0);
+  el("game-summary-title").textContent="Training review";
+  gameSummaryCollection.textContent="Free Play · "+label+" · "+date;
+  gameSummaryMessage.textContent="Select a name to revisit both places on the map.";
+  gameSummaryMainLabel.textContent="People studied";
+  gameSummaryMainValue.textContent=count;
+  gameSummaryMainDetail.textContent="Practice only · Your daily record is unchanged";
+  gameSummaryCorrect.textContent=found;
+  gameSummaryAccuracy.previousElementSibling.textContent="Revealed";
+  gameSummaryAccuracy.textContent=count-found;
+  gameSummaryHints.textContent=clues;
+  gameSummaryMode.previousElementSibling.textContent="Without clues";
+  gameSummaryMode.textContent=results.filter(row=>row.correct&&!row.hints&&!row.portraitStage).length;
+  for(const id of ["round-awards","summary-progress","earned","back-today"])el(id).remove();
+  el("all-lives").textContent="Show all";
+  playAgainButton.textContent="Train again";
+  playAgainButton.onclick=()=>location.reload();
+  gameSummaryModal.hidden=false;
+  document.body.classList.add("game-summary-open");
+  recap(practised,results,formatYear,true);
+  focusSummary();
+}
+el("finish-training").onclick=trainingReview;
+
 function showGameOver() {
   gameFinished = true;
   if(!category&&!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
@@ -386,7 +421,9 @@ function showGameOver() {
   const correctAnswers = results.filter(r => r.correct).length;
   const hintsUsed = results.reduce((n,r)=>n+(r.portraitStage||0)+(r.hints??Number(!!r.hint)),0);
   const accuracy = correctAnswers * 20;
-  gameSummaryCollection.textContent = date + " · " + label + " · Life & Death Map";
+  const kind=weekly?"Weekly":category?"Category":reverse?"Reverse":"Classic";
+  el("game-summary-title").textContent=weekly?label:category?label+" · Results":kind+" · Results";
+  gameSummaryCollection.textContent=weekly?"Week of "+date+" · Weekly challenge":date+" · "+(reverse?label:"Classic · "+label);
   gameSummaryMessage.textContent = endMessage(accuracy);
   gameSummaryCorrect.textContent = correctAnswers + " / 5";
   gameSummaryAccuracy.textContent = accuracy + "%";
@@ -396,7 +433,10 @@ function showGameOver() {
   gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
   gameSummaryMainDetail.textContent = weekly?"New theme on Monday at local midnight":"Next challenge at local midnight";
-  if(weekly)gameSummaryMode.previousElementSibling.textContent="XP rate";
+  if(weekly){
+    gameSummaryMode.previousElementSibling.textContent="XP rate";
+    gameSummaryMessage.textContent="You identified "+correctAnswers+" of 5 people in this week’s theme. Select a name to trace their life on the map.";
+  }
   if(!practice&&!category){
     const records=logs();
     const current=badges(records,people,now);
@@ -417,15 +457,17 @@ function showGameOver() {
     gameSummaryAccuracy.textContent=Math.round(total(results)/5)+"%";
     gameSummaryHints.previousElementSibling.textContent="Best pin";
     gameSummaryHints.textContent=Math.round(Math.min(...results.flatMap(r=>r.km)))+" km";
-    gameSummaryMessage.textContent="Explore the five lives below to compare your distances.";
+    const distances=results.flatMap(r=>r.km);
+    const mean=Math.round(distances.reduce((sum,km)=>sum+km,0)/distances.length);
+    gameSummaryMessage.textContent="Your ten pins were "+mean.toLocaleString("en-US")+" km away on average. Select a person to compare both distances.";
   }
   gameSummaryModal.hidden = false;
   document.body.classList.add("game-summary-open");
   if(category){
-    gameSummaryCollection.textContent="Category challenge · "+label;
+    gameSummaryCollection.textContent="Free Play · Category challenge";
     gameSummaryMainDetail.textContent="Standalone score · Daily progress unchanged";
-    gameSummaryMode.previousElementSibling.textContent="Mode";
-    gameSummaryMode.textContent="Category";
+    gameSummaryMode.previousElementSibling.textContent="Without clues";
+    gameSummaryMode.textContent=results.filter(row=>row.correct&&!row.hints&&!row.portraitStage).length+" / 5";
     el("round-awards").hidden=true;
     el("summary-progress").remove();
     el("category-actions").hidden=false;
@@ -433,6 +475,9 @@ function showGameOver() {
   }else renderRewards();
   if(!practice&&!category)showConnection();
   recap(rounds,results,formatYear);
+  focusSummary();
+}
+function focusSummary(){
   document.querySelectorAll(".mast,.game-shell,.site-footer").forEach(n=>n.inert=true);
   el("game-summary-title").tabIndex=-1;
   el("game-summary-title").focus({preventScroll:true});
@@ -550,7 +595,7 @@ if(category){
   document.querySelector("#rules p").textContent="Guess five "+label.toLowerCase()+" from the dates and map pins. Your score is separate from daily play. No XP, streaks or collection rewards are awarded.";
   document.querySelector("#rules p:last-child").textContent="Choose Play five more for another round or switch categories after the results.";
 }
-collectionBreadcrumb.textContent=category?"Category challenge":drill?"Training · "+label:weekly?"Weekly · "+label:label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+collectionBreadcrumb.textContent=category?"Category challenge":drill?"Training · "+label:weekly?"Weekly · "+label:(reverse?"":"Classic · ")+label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
 if(!category&&!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);

@@ -35,16 +35,25 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
   }
   document.querySelector("#start-date").textContent=
     new Date(date).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"});
-  for(const [index,mode] of Object.keys(levels).entries()){
+  document.querySelector("#reverse-date").textContent=document.querySelector("#start-date").textContent;
+  function levelCard(mode,index,href,rows=[]){
     const link=document.createElement("a");
-    link.href="?level="+mode+(practice?"&date="+date:"");
-    const rows=readLog(practice?"histoglyph.practice.v2."+mode:dailyKeyFor(mode))[date]||[];
+    link.href=href;
     const status=rows.length===5?"✓ "+total(rows)+" / 500 · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
     link.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>'+
       '<strong>'+mode[0].toUpperCase()+mode.slice(1)+'</strong><span>'+descriptions[mode]+'</span>'+
       '<b>'+status+' →</b>';
     link.dataset.rank=index+1;
-    document.querySelector("#levels").append(link);
+    return link;
+  }
+  for(const [index,mode] of Object.keys(levels).entries()){
+    const href="?level="+mode+(practice?"&date="+date:"");
+    const rows=readLog(practice?"histoglyph.practice.v2."+mode:dailyKeyFor(mode))[date];
+    document.querySelector("#levels").append(levelCard(mode,index,href,rows));
+    if(!practice){
+      const pins=readLog(reverseKey(mode))[now];
+      document.querySelector("#reverse-levels").append(levelCard(mode,index,"?level=reverse&difficulty="+mode,pins));
+    }
   }
   if(!practice){
     const list=document.querySelector("#category-list");
@@ -55,23 +64,25 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
       list.append(link);
     }
 
-    const reverse=document.querySelector('[data-view="reverse"]');
-
-    for(const level of Object.keys(levels)){
-      const pins=readLog(reverseKey(level))[now]||[];
-      const link=document.createElement("a");
-      link.href="?level=reverse&difficulty="+level;
-      const name=document.createElement("b");
-      name.textContent=level[0].toUpperCase()+level.slice(1);
-      const status=document.createElement("small");
-      status.textContent=pins.length===5?"✓ "+total(pins)+"/500":pins.length?"Resume "+pins.length+"/5":"Play →";
-      link.append(name,status);
-      reverse.querySelector("nav").append(link);
-    }
     const {start,title}=week(now);
     const rows=saved("histoglyph.weekly.v1")[start]||[];
     const weekly=document.querySelector('[data-view="weekly"]');
     weekly.querySelector("h1").textContent=title;
+    const shortDate=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+    weekly.querySelector(".week-print strong").textContent=shortDate(start)+" – "+shortDate(shift(start,6));
+    for(let i=0;i<7;i++){
+      const d=shift(start,i);
+      const cell=document.createElement("span");
+      cell.textContent=["M","T","W","T","F","S","S"][i];
+      const day=document.createElement("b");
+      day.textContent=Number(d.slice(-2));
+      if(d===now)day.setAttribute("aria-current","date");
+      cell.append(day);
+      weekly.querySelector("#week-days").append(cell);
+    }
+    document.querySelector("#week-status").textContent=rows.length===5?"Challenge complete":rows.length?rows.length+" of 5 answered":"Five people · 500 points";
+    document.querySelector("#week-detail").textContent=rows.length?rows.map(r=>r.correct?"✓":"×").join("  ")+" · "+total(rows)+" points":"Play until Sunday at midnight.";
+
     weekly.querySelector("a").textContent=rows.length===5?"✓ "+total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play weekly →";
   }
   let historyLoaded=false;

@@ -162,14 +162,14 @@ body:not(.choosing) #choose,.choosing :is(.play-layout,.atlas-heading,.mast [dat
 #choose em {color:var(--brass)}
 #choose p {max-width:520px;margin:12px auto;color:var(--muted);line-height:1.55}
 #choose h2 {margin:36px 0 17px;font:500 25px var(--serif)}
-#levels {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-#levels a {--tone:#166753;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;text-align:left;background:#fffef9;color:var(--ink);border:1px solid var(--hair);border-top:4px solid var(--tone);border-radius:16px;padding:26px;box-shadow:0 6px 21px #1e43300d;text-decoration:none}
-#levels [data-rank="2"] {--tone:#99601b}
-#levels [data-rank="3"] {--tone:#984231}
-#levels a:is(:hover,:focus-visible) {outline:2px solid var(--tone);outline-offset:3px}
-#levels strong {font:600 30px var(--serif);letter-spacing:-.04em}
-#levels span {color:var(--muted);line-height:1.45;font-size:15px}
-#levels b {font-size:14px;color:var(--tone);margin-top:10px}
+:is(#levels,#reverse-levels) {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+:is(#levels,#reverse-levels) a {--tone:#166753;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;text-align:left;background:#fffef9;color:var(--ink);border:1px solid var(--hair);border-top:4px solid var(--tone);border-radius:16px;padding:26px;box-shadow:0 6px 21px #1e43300d;text-decoration:none}
+:is(#levels,#reverse-levels) [data-rank="2"] {--tone:#99601b}
+:is(#levels,#reverse-levels) [data-rank="3"] {--tone:#984231}
+:is(#levels,#reverse-levels) a:is(:hover,:focus-visible) {outline:2px solid var(--tone);outline-offset:3px}
+:is(#levels,#reverse-levels) strong {font:600 30px var(--serif);letter-spacing:-.04em}
+:is(#levels,#reverse-levels) span {color:var(--muted);line-height:1.45;font-size:15px}
+:is(#levels,#reverse-levels) b {font-size:14px;color:var(--tone);margin-top:10px}
 .bars {display:flex;align-items:end;gap:4px;height:24px}
 .bars i {background:var(--tone);width:7px;height:10px;border-radius:2px}
 .bars i:nth-child(2){height:17px}
@@ -184,11 +184,11 @@ body:not(.choosing) #choose,.choosing :is(.play-layout,.atlas-heading,.mast [dat
  #choose {margin:26px auto}
  #choose h2 {margin:20px auto 12px;font-size:22px}
  #choose p {font-size:14px}
- #levels {grid-template-columns:1fr;gap:11px}
- #levels a {grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;align-items:center;padding:15px;gap:5px 10px;border-top-width:1px;border-left:4px solid var(--tone)}
- #levels strong {font-size:24px}
- #levels span:not(.bars) {grid-row:2;grid-column:2/-1;font-size:13px}
- #levels b {margin:0;font-size:12px}
+ :is(#levels,#reverse-levels) {grid-template-columns:1fr;gap:11px}
+ :is(#levels,#reverse-levels) a {grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;align-items:center;padding:15px;gap:5px 10px;border-top-width:1px;border-left:4px solid var(--tone)}
+ :is(#levels,#reverse-levels) strong {font-size:24px}
+ :is(#levels,#reverse-levels) span:not(.bars) {grid-row:2;grid-column:2/-1;font-size:13px}
+ :is(#levels,#reverse-levels) b {margin:0;font-size:12px}
  #collection-breadcrumb {letter-spacing:.08em;font-size:10px}
  .switch {font-size:12px;margin-left:7px}
 }

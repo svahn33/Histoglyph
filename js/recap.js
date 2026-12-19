@@ -17,7 +17,7 @@ export function connect(map,positions,color){
   svg.append(line);
   map.scene.insertBefore(svg,map.markerLayer);
 }
-export function recap(people,results,year){
+export function recap(people,results,year,training=false){
   const root=document.getElementById("recap-map");
   const map=new DetailedWorldMap(root);
   const list=document.getElementById("lives");
@@ -28,7 +28,7 @@ export function recap(people,results,year){
     const row=document.createElement("button");
     row.innerHTML="<b></b><small></small><small></small><strong></strong>";
     row.querySelector("b").textContent=(i+1)+" · "+p.name;
-    row.lastChild.textContent=points(results[i])+" pts";
+    row.lastChild.textContent=training?(results[i].correct?"Correct":"Revealed"):points(results[i])+" pts";
     row.prepend(portrait(p));
     row.onclick=()=>select(i);
     list.append(row);

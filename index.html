@@ -32,7 +32,7 @@
   <main class="game-shell">
     <section id="choose" aria-labelledby="choose-heading">
       <nav class="play-tabs" aria-label="Game modes">
-        <a href="#play">Daily</a><a href="#reverse">Reverse</a><a href="#weekly">Weekly</a><a href="#free">Free Play</a>
+        <a href="#play">Classic</a><a href="#reverse">Reverse</a><a href="#weekly">Weekly</a><a href="#free">Free Play</a>
       </nav>
       <div data-view="play">
       <div class="home-intro">
@@ -56,19 +56,53 @@
       <p class="note"></p>
       </div>
       <section data-view="reverse" hidden>
-        <div class="turn">Reverse · Daily</div><h1>Place the <em>pins</em></h1>
-        <p>See five portraits and names. Pin each birthplace and place of death on the map. Closer guesses earn more points.</p>
-        <nav class="reverse-options" aria-label="Reverse difficulty"></nav>
+        <div class="home-intro">
+          <div>
+            <div class="turn">Reverse · Life &amp; Death Map</div>
+            <h1>Place the <em>pins</em></h1>
+            <p>We give you the name and portrait. Mark where each person was born and where they died.</p>
+            <p><strong class="born-key">Birthplace</strong> &nbsp; <strong class="died-key">Place of death</strong> &nbsp; <a href="./#help">How to play</a></p>
+          </div>
+          <figure class="pin-example" aria-label="Example for Albert Einstein, born in Ulm and died in Princeton">
+            <span class="pin-place ulm">Ulm</span><span class="pin-place princeton">Princeton</span>
+            <figcaption><img alt="" title="Oren Jack Turner · Public domain" src="assets/portraits/6cd40a9e-768a-41bd-9ad1-a349ebfaa705.webp">Albert Einstein · 1879–1955</figcaption>
+          </figure>
+        </div>
+        <div class="section-title"><h2>Daily challenge</h2><span class="turn" id="reverse-date"></span></div>
+        <p class="mode-copy">Five people, ten pins. The closer you get, the more you score.</p>
+        <nav id="reverse-levels" class="reverse-options" aria-label="Reverse difficulty"></nav>
       </section>
       <section data-view="weekly" hidden>
-        <div class="turn">Weekly challenge · 1.5× XP</div><h1></h1>
-        <p>Five people, one theme. Guess their names from the map and dates. A new theme arrives every Monday.</p>
-        <a class="launch" href="?level=weekly"></a>
+        <div class="home-intro">
+          <div>
+            <div class="turn">Weekly challenge</div><h1></h1>
+            <p>Identify five people who share a theme using their dates and map pins.</p>
+            <p>Earn <strong>1.5× XP</strong> for each answer. A new theme arrives every Monday.</p>
+          </div>
+          <div class="week-print">
+            <div class="turn">Challenge week</div><strong></strong>
+            <div id="week-days"></div>
+          </div>
+        </div>
+        <div class="section-title"><h2>This week’s round</h2></div>
+        <div class="week-action"><div><strong id="week-status"></strong><p id="week-detail"></p></div><a class="launch" href="?level=weekly"></a></div>
       </section>
       <section data-view="free" hidden>
-        <h1>Free <em>Play</em></h1>
+        <div class="home-intro">
+          <div>
+            <div class="turn">Free play</div>
+            <h1>Play <em>your way</em></h1>
+            <p>Practise at your own pace or pick a favourite subject for a five-person quiz.</p>
+            <p>Play as often as you like. Your daily streak and XP stay unchanged.</p>
+          </div>
+          <div class="faces study-faces" role="group" aria-label="Examples from three categories">
+            <figure><img loading="lazy" src="assets/portraits/person-jane-austen.jpg" alt="" title="Public domain · Wikimedia Commons"><figcaption>Jane Austen<small>Writers</small></figcaption></figure>
+            <figure><img loading="lazy" src="assets/portraits/person-leonardo-da-vinci-q762.png" alt="" title="Attributed to Francesco Melzi · Public domain · Wikimedia Commons"><figcaption>Leonardo da Vinci<small>Painters</small></figcaption></figure>
+            <figure><img loading="lazy" src="assets/portraits/person-charles-darwin.jpg" alt="" title="Public domain · Wikimedia Commons"><figcaption>Charles Darwin<small>Scientists</small></figcaption></figure>
+          </div>
+        </div>
         <section id="training"><div class="section-title"><h2>Training</h2></div>
-          <p>Practise with free hints, no scores and no time limit.</p>
+          <p>Use free hints and finish anytime to review your map. No points or time limit.</p>
           <nav aria-label="Training difficulty">
             <a href="?level=easy&amp;training=1">Easy</a>
             <a href="?level=medium&amp;training=1">Medium</a>
@@ -88,7 +122,7 @@
           <button data-badges class="trophy">Achievements</button>
           <button data-gallery class="trophy">Portrait collection</button>
         </section>
-        <div class="section-title"><h2>Daily stats &amp; archive</h2></div>
+        <div class="section-title"><h2>Classic stats &amp; archive</h2></div>
         <p>Choose a level to see your results and replay past challenges.</p>
         <div id="records"></div>
         <p class="note">Your progress is saved in this browser.</p>
@@ -96,7 +130,7 @@
       </section>
       <section data-view="help" hidden>
         <h1>How to <em>play</em></h1>
-        <p>Use the dates and map pins to identify five people. Wrong guesses are free. Each clue costs 25 points.</p>
+        <p>Classic and Reverse refresh daily at local midnight. In Classic, identify five people from dates and map pins. In Reverse, place both pins for each portrait. Each pair earns up to 100 points.</p>
         <button class="launch" id="show-rules">Rules &amp; sound</button>
         <nav class="reading"><a href="how-it-works.html">Game guide →</a><a href="about.html">About Histoglyph →</a><a href="editorial.html">Historical sources →</a><a href="about.html#contact">Contact →</a></nav>
       </section>
@@ -213,6 +247,7 @@
           I don't know
         </button>
 
+        <button type="button" id="finish-training" hidden>Finish &amp; review</button>
         <button id="next-button" class="secondary-button" type="button" disabled>
           Next person
         </button>
@@ -232,13 +267,13 @@
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2>Portrait collection</h2>
     <div class="meter" id="gallery-progress"></div><small id="rank-next"></small>
-    <p>Reverse earns ×1 XP. Weekly challenges earn ×1.5 XP. Daily points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
+    <p>Reverse earns ×1 XP. Weekly challenges earn ×1.5 XP. Classic points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
     <p>Earn gold for 100 points, silver for 70–99 and bronze for 1–69. Your best medal stays. Select a portrait for its story.</p>
     <strong id="counts"></strong>
     <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>
     <div id="cards"></div>
   </dialog>
-  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. Reverse has three independent daily levels. In Reverse, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In the original game, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
+  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. Reverse has three independent daily levels. In Reverse, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In Classic, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
 
   <footer class="site-footer journal-footer"><a href="/">© 2026 Histoglyph</a><nav aria-label="Site information"><a href="how-it-works.html">How to play</a>
 <a href="field-guide.html">Field guide</a>
@@ -267,9 +302,6 @@
       <section id="connection" hidden aria-live="polite"></section>
       <div id="category-actions" hidden><a id="next-category">Play five more →</a><a href="./#categories">Choose another category</a></div>
       <button class="trophy" data-badges id="round-awards">★ Achievements</button><div id="earned"></div><div class="meter" id="summary-progress"></div>
-      <section id="journeys"><div class="map-key"><b>● Born</b><b>● Died</b><button id="all-lives">Show all five</button></div>
-      <div id="recap-map" class="offline-vector-map" aria-label="Birth and death locations"></div>
-      <div id="lives"></div></section>
       <div class="game-summary-stats" aria-label="Game summary">
         <div>
           <span>Correct</span>
@@ -289,6 +321,9 @@
         </div>
       </div>
 
+      <section id="journeys"><div class="map-key"><b>● Born</b><b>● Died</b><button id="all-lives">Show all five</button></div>
+      <div id="recap-map" class="offline-vector-map" aria-label="Birth and death locations"></div>
+      <div id="lives"></div></section>
       <div class="game-summary-actions">
         <button data-gallery>Collection</button><button id="play-again-button" class="primary-button game-summary-play-again" type="button">Copy result</button>
         <button data-archive class="secondary-button">Stats &amp; archive</button>
