@@ -76,8 +76,8 @@
         <div class="home-intro">
           <div>
             <div class="turn">Weekly challenge</div><h1></h1>
-            <p>Identify five people who share a theme using their dates and map pins.</p>
-            <p>Earn <strong>1.5× XP</strong> for each answer. A new theme arrives every Monday.</p>
+            <p id="quiz-intro"></p>
+            <p>Ten questions · <strong>75 XP</strong> per correct answer<br>A new quiz every Monday.</p>
           </div>
           <div class="week-print">
             <div class="turn">Challenge week</div><strong></strong>
@@ -86,7 +86,12 @@
         </div>
         <div class="section-title"><h2>This week’s round</h2></div>
         <div class="week-action"><div><strong id="week-status"></strong><p id="week-detail"></p></div><a class="launch" href="?level=weekly"></a></div>
+        <section class="quiz-archive" hidden><div class="section-title"><h2>Past quizzes</h2></div>
+          <p>Play previous editions for practice. No XP or saved results.</p>
+          <nav class="reading" aria-label="Past quizzes"></nav>
+        </section>
       </section>
+      <section id="story-quiz" hidden aria-label="Weekly quiz"></section>
       <section data-view="free" hidden>
         <div class="home-intro">
           <div>
@@ -140,8 +145,11 @@
         <div class="section-title"><h2 id="almanac-title">This Day in History</h2>
           <div class="day-picker">
             <button type="button" aria-label="Previous day">‹</button>
-            <time aria-live="polite"></time>
+            <select aria-label="Month"></select>
+            <select aria-label="Day"></select>
+            <time aria-live="polite" class="calendar-label"></time>
             <button type="button" aria-label="Next day">›</button>
+            <button type="button" class="today">Today</button>
           </div>
         </div>
         <div class="events"></div>
@@ -267,7 +275,7 @@
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2>Portrait collection</h2>
     <div class="meter" id="gallery-progress"></div><small id="rank-next"></small>
-    <p>Reverse earns ×1 XP. Weekly challenges earn ×1.5 XP. Classic points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
+    <p>Reverse earns ×1 XP. Weekly quizzes earn 75 XP per correct answer. Classic points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
     <p>Earn gold for 100 points, silver for 70–99 and bronze for 1–69. Your best medal stays. Select a portrait for its story.</p>
     <strong id="counts"></strong>
     <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>

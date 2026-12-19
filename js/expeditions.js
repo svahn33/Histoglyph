@@ -1,0 +1,99 @@
+import {shift} from "./daily.js";
+
+// Each row contains the chapter, question, answer, three alternatives,
+// background and optional latitude/longitude for the revealed stop.
+export const editions={
+  "2026-12-14":{
+    title:"Cook’s last voyage",
+    intro:"Follow James Cook from an English harbour to the Arctic and back to Hawaiʻi. Can you retrace his route?",
+    source:["Captain Cook Society · Third voyage chronology","https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage"],
+    questions:[
+      ["July 1776","From which English port did Cook sail on 12 July?","Plymouth","Portsmouth","Liverpool","Bristol","Cook had received his instructions four days earlier. His ship, Resolution, left Plymouth and headed towards the Atlantic.",50.37,-4.14],
+      ["The mission","What sea route was Cook ordered to seek from the Pacific side?","Northwest Passage","Northeast Passage","Strait of Magellan","Cape route to India","A northern passage across North America would connect the Pacific and Atlantic. Cook first had to sail halfway around the world."],
+      ["August 1776","On which Canary Island did Resolution stop for supplies?","Tenerife","Lanzarote","Gran Canaria","La Palma","At Tenerife, Cook also watched tests of marine timekeepers. Accurate clocks helped navigators work out longitude.",28.47,-16.25],
+      ["November 1776","Near the Cape of Good Hope, which ship joined Resolution under Charles Clerke?","Discovery","Endeavour","Adventure","Beagle","Clerke sailed separately from England. The two crews made repairs and restocked at the Cape before entering the Indian Ocean.",-33.91,18.43],
+      ["January 1777","The expedition landed at Adventure Bay in Van Diemen’s Land. What is the island called today?","Tasmania","New Guinea","South Island","New Caledonia","Adventure Bay lies on Bruny Island, just off the southeast coast of Tasmania. The ships next headed towards New Zealand.",-43.36,147.33],
+      ["February 1777","Where in New Zealand did the crews set up an observatory and collect fresh water?","Queen Charlotte Sound","Bay of Islands","Milford Sound","Otago Harbour","Ship Cove in Queen Charlotte Sound was a familiar anchorage from Cook’s earlier voyages.",-41.10,174.24],
+      ["June 1777","At the harbour of Nukuʻalofa, Cook met the ruler of which island group?","Tonga","Fiji","Samoa","Tahiti","The ships anchored off Tongatapu. Cook spent weeks visiting islands in the Tongan archipelago.",-21.13,-175.2],
+      ["January 1778","Cook landed at Waimea on Kauaʻi. Which archipelago had the ships reached?","Hawaiʻi","Marquesas Islands","Galápagos Islands","Aleutian Islands","Kauaʻi was already home to Hawaiian communities. From the islands the expedition sailed northeast towards North America.",21.96,-159.67],
+      ["Spring 1778","At Nootka Sound the crews repaired their ships. Which island sheltered them?","Vancouver Island","Kodiak Island","Newfoundland","Prince Edward Island","The expedition spent nearly a month on the west coast of Vancouver Island, meeting and trading with the local Nuu-chah-nulth people.",49.6,-126.62],
+      ["February 1779","After sailing through the Bering Strait, the ships returned to Hawaiʻi. At which bay was Cook killed?","Kealakekua Bay","Hanalei Bay","Hilo Bay","Kāneʻohe Bay","A damaged mast brought the ships back to the bay. Cook died in a violent confrontation with Hawaiians on 14 February. Charles Clerke assumed command.",19.48,-155.93]
+    ]
+  },
+  "2026-12-21":{
+    title:"Apollo 11",
+    intro:"Travel from the launch pad to the lunar surface and back with Armstrong, Aldrin and Collins.",
+    source:["NASA · Apollo 11 mission overview","https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview/"],
+    questions:[
+      ["Countdown","In which year did Apollo 11 leave Earth?","1969","1967","1971","1972","The crew lifted off on 16 July 1969. Four days later, two astronauts landed on the Moon."],
+      ["Launch","Which US state hosted the launch?","Florida","Texas","California","Virginia","Launch Complex 39A was at Kennedy Space Center in Florida. Mission Control was in Houston, Texas.",28.61,-80.6],
+      ["Liftoff","Which rocket launched the crew?","Saturn V","Atlas V","Titan II","Saturn IB","The Saturn V used three stages. The third fired again in Earth orbit to send the astronauts towards the Moon."],
+      ["Outbound","What was the name of the command module?","Columbia","Odyssey","Endeavour","Discovery","Columbia carried the crew on the journey out and was the only part of the spacecraft to return them to Earth."],
+      ["Lunar orbit","Who stayed in orbit while the other two descended?","Michael Collins","Buzz Aldrin","Neil Armstrong","Jim Lovell","Collins piloted Columbia alone until the other two astronauts returned from the lunar surface."],
+      ["Descent","What was the call sign of the lunar module?","Eagle","Falcon","Orion","Aquarius","Eagle separated from Columbia for the landing. Only its upper stage would return to orbit."],
+      ["Touchdown","Where did the astronauts land?","Sea of Tranquility","Ocean of Storms","Sea of Serenity","Sea of Rains","The Sea of Tranquility is a plain of ancient lava. The crew named their landing site Tranquility Base."],
+      ["Moonwalk","Who stepped onto the surface first?","Neil Armstrong","Buzz Aldrin","Michael Collins","Alan Shepard","Armstrong climbed down the ladder first. Aldrin followed him onto the surface shortly afterwards."],
+      ["Homeward","Where did Columbia splash down?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Gulf of Mexico","On 24 July the crew splashed down southwest of Hawaiʻi after more than 195 hours in space.",13.32,-169.15],
+      ["Recovery","Which aircraft carrier recovered the crew?","USS Hornet","USS Yorktown","USS Essex","USS Intrepid","A helicopter carried the astronauts to Hornet, where they entered a mobile quarantine facility."]
+    ]
+  },
+  "2026-12-28":{
+    title:"Titanic’s maiden voyage",
+    intro:"Trace the ocean liner’s route from the Belfast shipyard to the North Atlantic, then follow the search for the wreck.",
+    source:["HISTORY · Titanic by the numbers","https://www.history.com/articles/titanic-facts-construction-passengers-sinking-discovery"],
+    questions:[
+      ["Shipyard","Where did Harland and Wolff build Titanic?","Belfast","Glasgow","Liverpool","Bristol","Construction began in Belfast in 1909. The shipyard also built Titanic’s sister ship Olympic.",54.61,-5.9],
+      ["The company","Which shipping company operated Titanic?","White Star Line","Cunard Line","Hamburg America Line","Red Star Line","White Star commissioned a trio of large liners to compete on the North Atlantic crossing."],
+      ["Departure","Where did Titanic’s maiden voyage begin on 10 April 1912?","Southampton","London","Plymouth","Dover","Titanic left Southampton on England’s south coast and crossed the English Channel.",50.89,-1.4],
+      ["France","At which French port did passengers board that evening?","Cherbourg","Calais","Brest","Le Havre","Small vessels ferried passengers from Cherbourg out to the liner.",49.65,-1.62],
+      ["Ireland","Which port was the last stop before the Atlantic crossing?","Queenstown","Dublin","Galway","Waterford","Queenstown is now called Cobh. It was the last place passengers boarded Titanic.",51.85,-8.29],
+      ["Destination","Which city was the liner scheduled to reach?","New York","Boston","Halifax","Philadelphia","The planned crossing ended in New York. Survivors would arrive there on a different ship."],
+      ["14 April","At about what time did Titanic strike the iceberg, by the ship’s clock?","11:40 pm","9:15 pm","12:45 am","2:20 am","Lookouts spotted the iceberg late on Sunday evening. Water began entering several compartments."],
+      ["Evacuation","How many lifeboats did Titanic carry, including the collapsible boats?","20","12","32","48","The twenty boats included four collapsibles. Even filled to capacity, they could not have held everyone aboard."],
+      ["Rescue","Which vessel took the survivors aboard?","Carpathia","Olympic","Californian","Lusitania","Carpathia responded to the distress calls and reached the lifeboats in the early hours of 15 April."],
+      ["The search","When was the wreck finally located?","1985","1965","1977","1997","A joint French and American expedition found the wreck more than seven decades after the sinking.",41.73,-49.95]
+    ]
+  }
+};
+
+export function quizWeek(date){
+  const start=shift(date,-((new Date(date).getUTCDay()+6)%7));
+  return {start,...(editions[start]||{
+    title:"This week through time",
+    intro:"Ten events from this week’s calendar. Can you place each one in its historical year?"
+  })};
+}
+export function choices(row,start,index){
+  const options=row.slice(2,6);
+  let seed=Number(start.replaceAll("-",""))+index*7919;
+  for(let i=3;i>0;i--){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const j=Math.floor((seed/4294967296)*(i+1));
+    [options[i],options[j]]=[options[j],options[i]];
+  }
+  return options;
+}
+
+export async function calendarQuestions(start,loadMonth){
+  const months=new Map();
+  const questions=[];
+  const yearLabel=y=>y<0?(-y)+" BC":String(y);
+  for(let i=0;i<10;i++){
+    const date=shift(start,i%7);
+    const month=date.slice(5,7);
+    if(!months.has(month))months.set(month,await loadMonth(month));
+    const entries=months.get(month)[date.slice(-2)];
+    const [year,text]=entries[(Number(start.slice(-2))+i)%6];
+    const label=new Date(date).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric"});
+    const gaps=year<1500?[113,257,386]:year<1850?[31,76,122]:[12,29,53];
+    const other=gaps.map((gap,j)=>{
+      const alt=year+((i+j)%2?gap:-gap);
+      return alt>=Number(start.slice(0,4))||!alt?year-gap:alt;
+    });
+    const [relatedYear,relatedText]=entries.find(([y])=>y!==year);
+    questions.push([label,"In which year did this happen? "+text,yearLabel(year),...other.map(yearLabel),
+      label+", "+yearLabel(year)+". Also on "+label+" ("+yearLabel(relatedYear)+"): "+relatedText,
+      null,null,["Wikipedia contributors · "+label,"https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries/"+label.replace(" ","_")]]);
+  }
+  return questions;
+}

@@ -8,6 +8,9 @@ function read(key){
 }
 export function logs(){
   const all={weekly:read("weekly.v1"),legacy:read("daily.v1")};
+  for(const [date,rows] of Object.entries(read("quiz.v1"))){
+    all.weekly["quiz-"+date]=rows;
+  }
   for(const level of ["easy","medium","hard"]){
     all[level]=rewardLog(level,dailyKeyFor(level));
     const key=level==="easy"?"reverse":"reverse-"+level;
@@ -50,7 +53,7 @@ async function openGallery(){
   function render(){
     grid.replaceChildren();
     const list=owned.filter(a=>(!filter.value||a.occupations.includes(filter.value))&&(!get("grade").value||medals[p.cards.get(a.id)]===get("grade").value));
-    if(!list.length)grid.textContent=owned.length?"No matching portraits.":"Guess a person correctly in a daily or weekly challenge to unlock your first portrait.";
+    if(!list.length)grid.textContent=owned.length?"No matching portraits.":"Play Classic or Reverse to unlock your first portrait.";
     for(const a of list){
       const card=document.createElement("details");
       const grade=medals[p.cards.get(a.id)];

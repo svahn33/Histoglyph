@@ -1,7 +1,7 @@
 import {reverseKey,dailyKeyFor,previousKey,readLog,combinedLog,calendarLog} from "./records.js";
 import {eraStart} from "./eras.js";
 import {categories} from "./categories.js";
-import {week} from "./weekly.js";
+import {quizWeek,editions} from "./expeditions.js";
 import "./gallery.js";
 import {stats,watchDay, levels, shift, today, total} from "./daily.js";
 
@@ -15,11 +15,14 @@ function saved(key) {
   catch { return {}; }
 }
 
-if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="reverse" || params.get("level")==="weekly" || Object.hasOwn(levels,params.get("level"))) {
+if(params.get("level")==="weekly"){
+  await import("./quiz.js");
+} else if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="reverse" || Object.hasOwn(levels,params.get("level"))) {
   document.body.classList.remove("choosing");
   await import("./game.js");
 } else {
 
+  window.addEventListener("pageshow",event=>{if(event.persisted)location.reload()});
   const practice = date !== now;
   const descriptions = {
     easy: "Famous figures",
@@ -64,8 +67,9 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
       list.append(link);
     }
 
-    const {start,title}=week(now);
-    const rows=saved("histoglyph.weekly.v1")[start]||[];
+    const {start,title,intro}=quizWeek(now);
+    document.querySelector("#quiz-intro").textContent=intro;
+    const rows=saved("histoglyph.quiz.v1")[start]||[];
     const weekly=document.querySelector('[data-view="weekly"]');
     weekly.querySelector("h1").textContent=title;
     const shortDate=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
@@ -80,10 +84,19 @@ if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="r
       cell.append(day);
       weekly.querySelector("#week-days").append(cell);
     }
-    document.querySelector("#week-status").textContent=rows.length===5?"Challenge complete":rows.length?rows.length+" of 5 answered":"Five people · 500 points";
-    document.querySelector("#week-detail").textContent=rows.length?rows.map(r=>r.correct?"✓":"×").join("  ")+" · "+total(rows)+" points":"Play until Sunday at midnight.";
-
-    weekly.querySelector("a").textContent=rows.length===5?"✓ "+total(rows)+" / 500 · Results →":rows.length?"Resume "+rows.length+"/5 →":"Play weekly →";
+    const complete=rows.length===10;
+    document.querySelector("#week-status").textContent=complete?"Quiz complete":rows.length?rows.length+" of 10 answered":"Ten questions · 500 points";
+    document.querySelector("#week-detail").textContent=rows.length?rows.filter(r=>r.correct).length+" correct · "+total(rows)+" points":"Choose one of four answers. You can pause between questions.";
+    const archive=weekly.querySelector(".quiz-archive");
+    for(const [date,edition] of Object.entries(editions)){
+      if(date>=start)continue;
+      archive.hidden=false;
+      const link=document.createElement("a");
+      link.href="?level=weekly&edition="+date;
+      link.textContent=edition.title+" →";
+      archive.querySelector("nav").prepend(link);
+    }
+    weekly.querySelector("a").textContent=complete?"Review answers →":rows.length?"Resume quiz →":"Start quiz →";
   }
   let historyLoaded=false;
   const tabs=document.querySelector(".play-tabs");

@@ -82,6 +82,7 @@ export function streak(history, date) {
 }
 
 export function points(r) {
+  if(r.quiz)return r.correct?50:0;
   if(r.km)return r.score;
   return r.correct ? 100 - 25 * (r.hints ?? Number(!!r.hint)) - (r.portraitCost||0) : 0;
 }

@@ -2,14 +2,37 @@ import {shift} from "./daily.js";
 
 export function showHistory(today){
   const panel=document.querySelector("#almanac");
-  const [back,next]=panel.querySelectorAll("button");
+  const [back,next,reset]=panel.querySelectorAll("button");
   const [main,more]=panel.querySelectorAll(".events");
   const time=panel.querySelector("time");
   const details=panel.querySelector("details");
   const months=new Map();
+  const [monthInput,dayInput]=panel.querySelectorAll("select");
+  for(let m=1;m<=12;m++){
+    const name=new Date(2000,m-1,1).toLocaleDateString("en-US",{month:"long"});
+    monthInput.add(new Option(name,String(m).padStart(2,"0")));
+  }
+  function sync(date){
+    const month=date.slice(5,7);
+    monthInput.value=month;
+    const count=new Date(2000,Number(month),0).getDate();
+    dayInput.replaceChildren();
+    for(let d=1;d<=count;d++)dayInput.add(new Option(d,String(d).padStart(2,"0")));
+    dayInput.value=date.slice(-2);
+    reset.disabled=date.slice(5)===today.slice(5);
+  }
   let selected=today;
+  function choose(){
+    const m=monthInput.value;
+    const day=Math.min(Number(dayInput.value),new Date(2000,Number(m),0).getDate());
+    const year=m==="02"&&day===29?"2000":today.slice(0,4);
+    render(year+"-"+m+"-"+String(day).padStart(2,"0"));
+  }
+  monthInput.onchange=dayInput.onchange=choose;
+  reset.onclick=()=>render(today);
   async function render(date){
     selected=date;
+    sync(date);
     const month=date.slice(5,7);
     try{
       if(!months.has(month)){
@@ -39,7 +62,7 @@ export function showHistory(today){
       source.href="https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries/"+label.replace(" ","_");
       panel.hidden=false;
     }catch(error){
-      if(selected===date)selected=time.dateTime||today;
+      if(selected===date){selected=time.dateTime||today;sync(selected)}
       console.error(error);
     }
   }

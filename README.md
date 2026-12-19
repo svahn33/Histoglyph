@@ -88,11 +88,14 @@ facts, with locally stored Wikimedia Commons illustrations and source links.
 
 ## Weekly themes and achievements
 
-The local Monday date keys the five weekly rounds in histoglyph.weekly.v1.
-The ten themes rotate automatically. Weekly picks exclude the entire week's
-daily lineups. Weekly play earns 1.5× XP and portraits without affecting daily
-streaks. The twelve achievements are derived from saved results on this device.
-Practice is excluded. Run node --test tools/*.test.mjs to verify scheduling.
+Weekly opens a standalone ten-question quiz at ?level=weekly. Add a Monday
+entry in js/expeditions.js with a source and ten question rows. The correct
+answer is the first option in the data. The game shuffles choices per week.
+Unscheduled weeks draw from the seven dates in the local history calendar.
+Do not reorder an active edition. Answers are saved in histoglyph.quiz.v1 by
+local Monday. Each correct answer gives 50 points and 75 XP. Older weekly
+results in histoglyph.weekly.v1 still count. The legacy person selection in
+js/weekly.js is retained for compatibility with existing Reverse lineups.
 
 ## Reverse, connections and portraits
 
