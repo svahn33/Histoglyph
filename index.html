@@ -143,15 +143,23 @@
         <h1>Explore <em>history</em></h1>
       <section id="almanac" aria-labelledby="almanac-title" hidden>
         <div class="section-title"><h2 id="almanac-title">This Day in History</h2>
-          <div class="day-picker">
-            <button type="button" aria-label="Previous day">‹</button>
-            <select aria-label="Month"></select>
-            <select aria-label="Day"></select>
-            <time aria-live="polite" class="calendar-label"></time>
-            <button type="button" aria-label="Next day">›</button>
-            <button type="button" class="today">Today</button>
-          </div>
         </div>
+        <div class="day-picker">
+          <button type="button" class="previous-day"><span aria-hidden="true">←</span> Yesterday</button>
+          <button type="button" class="pick-date" aria-haspopup="dialog" aria-controls="calendar-picker" title="Choose month and day">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+            <time aria-live="polite"></time>
+          </button>
+          <button type="button" class="next-day">Tomorrow <span aria-hidden="true">→</span></button>
+        </div>
+        <dialog id="calendar-picker" aria-label="Choose month and day">
+          <div class="calendar-head">
+            <select aria-label="Month"></select>
+            <button type="button" class="close-date" aria-label="Close calendar">×</button>
+          </div>
+          <div class="calendar-days" role="group" aria-label="Day"></div>
+          <button type="button" class="today">Today</button>
+        </dialog>
         <div class="events"></div>
         <details><summary>More events</summary><div class="events"></div></details>
         <footer>Adapted from <a id="day-source">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
