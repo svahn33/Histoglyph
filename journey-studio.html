@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Skapa en resa · Histoglyph</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="atlas.css">
+<style>
+body.studio{display:block;background:#f6f3eb;color:#153f3d;font:16px/1.5 system-ui;margin:0}
+.studio main{width:min(94%,820px);margin:26px auto 80px}
+.studio h1,.studio h2{font:500 36px Georgia;margin:12px 0}
+.studio h2{font-size:25px}
+.studio fieldset,.studio section{background:#fffdf6;border:1px solid #d5ccba;border-radius:14px;padding:18px;margin:12px 0;min-width:0}
+.studio label{display:block;font:600 14px/1.5 system-ui;color:#164644;margin:10px 0}
+.studio :is(input,textarea,select){width:100%;border:1px solid #bcbcae;background:white;color:#163f37;box-sizing:border-box;font:16px system-ui;padding:9px;border-radius:8px;display:block;margin-top:3px}
+.studio :is(button,.file){cursor:pointer;background:#15554f;border:0;color:white;font:600 14px system-ui;padding:11px 15px;border-radius:10px;display:inline-block;margin:3px 4px 3px 0}
+.studio button[aria-current=true]{background:#e8c58a;color:#173b35}
+.studio [hidden]{display:none!important}
+.studio #map{width:100%;aspect-ratio:2/1;position:relative;overflow:hidden;border-radius:12px}
+.studio #map button{background:white;color:#154845;margin:0;padding:4px}
+.studio .spot{position:absolute;background:#ae3922;border:2px solid white;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.studio .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.studio output{display:block;font-size:14px;color:#8e421c;padding-top:9px}
+.studio summary{cursor:pointer;font-weight:600}
+.studio a{color:inherit}
+</style></head>
+<body class="studio"><main><a href="./#weekly">← Histoglyph</a><h1>Skapa en resa</h1>
+<p>Välj en person och en verklig resa. Skriv texterna på engelska om du vill att de ska passa med de andra veckoutmaningarna.</p>
+<p>Utkastet sparas i den här webbläsaren. Du kan provspela och ladda ner en fil utan att publicera något.</p>
+<section><h2>Berättelsen</h2><div id="story"></div></section>
+<section><h2>Resans tio frågor</h2><nav id="steps"></nav>
+<div id="stop"></div>
+<p>Klicka på kartan för att placera stoppet. Du kan zooma eller skriva koordinaterna nedan.</p>
+<div id="map" class="offline-vector-map"></div><div class="pair" id="coords"></div>
+<div id="answers"></div>
+<details id="art"><summary>Bild och källa</summary><p>Använd en direktlänk till en bild du har rätt att använda. Bilden hämtas när du provspelar.</p><div id="picture"></div></details>
+<button id="next">Nästa stopp →</button></section>
+<section><button id="preview">Provspela</button><button id="save">Ladda ner utkast</button><label class="file">Öppna fil<input type="file" id="load" accept=".json" hidden></label>
+<output id="message" aria-live="polite"></output><p>För att publicera kan du skicka den färdiga filen i chatten och ange vilken måndag resan ska släppas.</p></section>
+</main><script type="module" src="js/studio.js"></script></body></html>

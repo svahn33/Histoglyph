@@ -88,10 +88,15 @@ facts, with locally stored Wikimedia Commons illustrations and source links.
 
 ## Weekly themes and achievements
 
-Weekly opens a standalone ten-question quiz at ?level=weekly. Add a Monday
-entry in js/expeditions.js with a source and ten question rows. The correct
-answer is the first option in the data. The game shuffles choices per week.
-Unscheduled weeks draw from the seven dates in the local history calendar.
+Weekly opens a ten-question journey at ?level=weekly. Each edition follows a
+named traveller and includes an opening story. Unscheduled weeks rotate the
+three original journeys. A repeat gets a new Monday key and separate score.
+
+Use /journey-studio.html to edit a local draft in Swedish. Click map stops,
+select question formats, preview and download JSON. The editor cannot publish.
+To add an approved draft, place it in data/guest-journeys.js as an entry keyed
+by its local Monday (YYYY-MM-DD) inside the exported object. Run the tests and
+publish with the rest of the site. Check image rights and sources first.
 Do not reorder an active edition. Answers are saved in histoglyph.quiz.v1 by
 local Monday. Each correct answer gives 50 points and 75 XP. Older weekly
 results in histoglyph.weekly.v1 still count. The legacy person selection in
@@ -144,5 +149,4 @@ credited to the John Carter Brown Library, after John Webber, CC BY-SA 4.0
 domain according to their Wikimedia Commons file pages. Keep the image order,
 questions and js/voyage.js legs in sync. Lines are approximate links through
 selected waypoints, not exact tracks. Null waypoints break a path, including
-at the international date line. The Apollo diagram is schematic. The automatic
-calendar quiz has no expedition route or image set.
+at the international date line. The Apollo diagram is schematic. The studio generates schematic lines from the selected stops.

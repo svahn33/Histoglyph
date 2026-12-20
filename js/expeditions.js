@@ -1,3 +1,5 @@
+import drafts from "../data/guest-journeys.js";
+import {compileJourney} from "./journey-format.js";
 import {shift} from "./daily.js";
 
 // Each row contains the chapter, question, answer, three alternatives,
@@ -5,6 +7,8 @@ import {shift} from "./daily.js";
 export const editions={
   "2026-12-14":{
     topic:"cook",title:"Cook’s last voyage",
+    traveller:"James Cook",period:"1776–1779",
+    prologue:"England, July 1776. James Cook is setting out on his third Pacific voyage. His orders are to find a passage between two oceans. To reach the Arctic, he must first sail deep into the southern hemisphere. Follow his logbook, one stop at a time.",
     intro:"Follow James Cook from an English harbour to the Arctic and back to Hawaiʻi. Can you retrace his route?",
     source:["Captain Cook Society · Third voyage chronology","https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage"],
     questions:[
@@ -22,7 +26,9 @@ export const editions={
   },
   "2026-12-21":{
     topic:"moon",title:"Apollo 11",
-    intro:"Travel from the launch pad to the lunar surface and back with Armstrong, Aldrin and Collins.",
+    traveller:"Neil Armstrong",period:"16–24 July 1969",
+    prologue:"Neil Armstrong is strapped into a capsule above the launch pad. In the next eight days he and his crew will have to leave Earth, land on a world without air, then find their way back to a ship waiting in the Pacific.",
+    intro:"Follow Neil Armstrong from the launch pad to the lunar surface and back to Earth.",
     source:["NASA · Apollo 11 mission overview","https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview/"],
     questions:[
       ["Countdown","In which year did Apollo 11 leave Earth?","1969","1967","1971","1972","The crew lifted off on 16 July 1969. Four days later, two astronauts landed on the Moon."],
@@ -39,7 +45,9 @@ export const editions={
   },
   "2026-12-28":{
     topic:"ship",title:"Titanic’s maiden voyage",
-    intro:"Trace the ocean liner’s route from the Belfast shipyard to the North Atlantic, then follow the search for the wreck.",
+    traveller:"Edward Smith",period:"April 1912",
+    prologue:"April 1912. Captain Edward Smith takes command of a new ocean liner. Before welcoming passengers, he must take Titanic through sea trials. Follow his route from the shipyard to the Atlantic, then discover what happened to the people he carried.",
+    intro:"Join Captain Edward Smith on Titanic’s maiden voyage from the shipyard to the North Atlantic.",
     source:["HISTORY · Titanic by the numbers","https://www.history.com/articles/titanic-facts-construction-passengers-sinking-discovery"],
     questions:[
       ["Shipyard","Where did Harland and Wolff build Titanic?","Belfast","Glasgow","Liverpool","Bristol","Construction began in Belfast in 1909. The shipyard also built Titanic’s sister ship Olympic.",54.61,-5.9],
@@ -56,44 +64,48 @@ export const editions={
   }
 };
 
+// Keep original rows available for results saved before the new question types.
+export const originalQuestions=Object.fromEntries(Object.entries(editions).map(([date,e])=>[date,e.questions.slice()]));
+function special(topic,number,question,answer,options,explanation,kind){
+  const rows=Object.values(editions).find(e=>e.topic===topic).questions;
+  const old=rows[number-1];
+  rows[number-1]=[old[0],question,answer,options[0],options[1],options[2],explanation,old[7],old[8],kind];
+}
+const image={type:"image"};
+const pin=radius=>({type:"pin",radius});
+function order(topic,n,question,sequence,explanation){
+  special(topic,n,question,sequence.join(" → "),[],explanation,{type:"order",sequence});
+}
+special("cook",3,"Cook watched timekeepers being tested on Tenerife. What could sailors calculate with the instrument shown?","Longitude",["Water depth","Wind speed","Magnetic north"],"Harrison’s H4 kept reference time at sea. Comparing that time with local noon helped sailors work out how far east or west they were.",image);
+special("cook",8,"Place a pin on Kauaʻi, the Hawaiian island where Cook landed at Waimea.","Waimea, Kauaʻi",[],"The expedition reached Hawaiʻi in January 1778. The next leg would take the ships northeast towards North America.",pin(950));
+order("cook",9,"Before the repairs at Nootka Sound, in what order did Cook visit these places?",["Tenerife","Tonga","Kauaʻi"],"Cook stopped at Tenerife in 1776, Tonga in 1777 and Kauaʻi in 1778. He then reached Nootka Sound on Vancouver Island.");
+special("moon",2,"Place a pin on Kennedy Space Center, on Florida’s Atlantic coast.","Kennedy Space Center",[],"Armstrong, Aldrin and Collins lifted off from Launch Complex 39A. The flight was controlled from Houston, Texas.",pin(600));
+special("moon",8,"What made this distinctive pattern in the lunar soil?","An astronaut’s boot",["A rover tyre","A landing footpad","A sampling scoop"],"Buzz Aldrin photographed his bootprint to record how the fine lunar soil responded to pressure.",image);
+order("moon",9,"Put these stages of Armstrong’s flight in order.",["Earth orbit","Lunar landing","Pacific splashdown"],"Apollo 11 first entered Earth orbit. Four days later Armstrong landed on the Moon. The crew returned to the Pacific on 24 July.");
+special("ship",4,"While passengers boarded at Cherbourg, which first-class room could they use on board? Look at the equipment.","Gymnasium",["Dining saloon","Reading room","Wireless room"],"The gymnasium offered exercise machines for first-class passengers. The ship called at Cherbourg after leaving Southampton.",image);
+special("ship",5,"Where was Queenstown, now Cobh, the liner’s final port in Ireland?","Cobh, Ireland",[],"Captain Smith left Queenstown on Ireland’s south coast and headed out into the Atlantic.",pin(350));
+order("ship",8,"Put these events on Captain Smith’s route in order.",["Departure from Southampton","Stop at Queenstown","Collision with the iceberg"],"Titanic left Southampton, called at Cherbourg and Queenstown, and struck an iceberg on 14 April. The ship carried twenty lifeboats.");
+
+const rotation=Object.keys(editions).sort();
+for(const [date,draft] of Object.entries(drafts)){
+  if(new Date(date).getUTCDay()!==1||editions[date])throw Error("Invalid journey date "+date);
+  editions[date]=compileJourney(draft);
+}
 export function quizWeek(date){
   const start=shift(date,-((new Date(date).getUTCDay()+6)%7));
-  return {start,...(editions[start]||{
-    title:"This week through time",
-    intro:"Ten events from this week’s calendar. Can you place each one in its historical year?"
-  })};
+  const dates=rotation;
+  const index=Math.round((Date.parse(start)-Date.parse(dates[0]))/604800000);
+  const edition=editions[start]?start:dates[((index%dates.length)+dates.length)%dates.length];
+  return {start,edition,...editions[edition]};
 }
 export function choices(row,start,index){
-  const options=row.slice(2,6);
+  const options=row[9]?.sequence?.slice()||row.slice(2,6);
   let seed=Number(start.replaceAll("-",""))+index*7919;
-  for(let i=3;i>0;i--){
+  for(let i=options.length-1;i>0;i--){
     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
     const j=Math.floor((seed/4294967296)*(i+1));
     [options[i],options[j]]=[options[j],options[i]];
   }
+  if(row[9]?.sequence&&options.join(" → ")===row[2])options.push(options.shift());
   return options;
-}
-
-export async function calendarQuestions(start,loadMonth){
-  const months=new Map();
-  const questions=[];
-  const yearLabel=y=>y<0?(-y)+" BC":String(y);
-  for(let i=0;i<10;i++){
-    const date=shift(start,i%7);
-    const month=date.slice(5,7);
-    if(!months.has(month))months.set(month,await loadMonth(month));
-    const entries=months.get(month)[date.slice(-2)];
-    const [year,text]=entries[(Number(start.slice(-2))+i)%6];
-    const label=new Date(date).toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric"});
-    const gaps=year<1500?[113,257,386]:year<1850?[31,76,122]:[12,29,53];
-    const other=gaps.map((gap,j)=>{
-      const alt=year+((i+j)%2?gap:-gap);
-      return alt>=Number(start.slice(0,4))||!alt?year-gap:alt;
-    });
-    const [relatedYear,relatedText]=entries.find(([y])=>y!==year);
-    questions.push([label,"In which year did this happen? "+text,yearLabel(year),...other.map(yearLabel),
-      label+", "+yearLabel(year)+". Also on "+label+" ("+yearLabel(relatedYear)+"): "+relatedText,
-      null,null,["Wikipedia contributors · "+label,"https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries/"+label.replace(" ","_")]]);
-  }
-  return questions;
 }

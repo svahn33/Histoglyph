@@ -1,15 +1,24 @@
-import {quizWeek,calendarQuestions,choices,editions} from "./expeditions.js";
+import {quizWeek,originalQuestions,choices,editions} from "./expeditions.js";
 import {today,watchDay,total} from "./daily.js";
 import {badges} from "./badges.js";
 import {logs} from "./gallery.js";
 import {readLog} from "./records.js";
+import {distance} from "./discovery.js";
+import {compileJourney} from "./journey-format.js";
 import {voyage} from "./voyage.js";
 
 const key="histoglyph.quiz.v1";
-const current=quizWeek(today()).start;
+const active=quizWeek(today());
+const current=active.start;
 const requested=new URLSearchParams(location.search).get("edition");
-const practice=Object.hasOwn(editions,requested)&&requested<=current;
-const {start,title,questions,source,topic}=quizWeek(practice?requested:current);
+const preview=new URLSearchParams(location.search).get("preview")==="1";
+let draft;
+if(preview){
+  try{draft=compileJourney(JSON.parse(sessionStorage.getItem("journey-preview")))}
+  catch{location.replace("./journey-studio.html");throw Error("No valid preview")}
+}
+const practice=preview||Object.hasOwn(editions,requested)&&requested<=current;
+const {start,title,questions,source,topic,period,traveller,prologue,edition,custom}=preview?{...draft,start:current}:practice?quizWeek(requested):active;
 
 const panel=document.querySelector("#story-quiz");
 document.querySelectorAll("#choose > :not(#story-quiz)").forEach(el=>el.hidden=true);
@@ -32,12 +41,13 @@ function link(text,href,cls){
   el.href=href;
   return el;
 }
-function showQuiz(items){
+function showQuiz(questions){
   let rows=practice?[]:readLog(key)[start]||[];
+  const items=questions.map((row,i)=>rows[i]&&!rows[i].journeyVersion?originalQuestions[edition][i]:row);
   let temporary=false;
   const header=element("div",null,"quiz-top");
   const score=element("b");
-  header.append(link("← Weekly","./#weekly"),score);
+  header.append(preview?link("← Redigera","./journey-studio.html"):link("← Weekly","./#weekly"),score);
   if(practice)header.insertBefore(element("b","Practice"),score);
   const titleEl=element("h1",title);
   titleEl.id="quiz-title";
@@ -48,7 +58,7 @@ function showQuiz(items){
   const stage=element("div",null,"quiz-stage");
   stage.hidden=!topic;
   panel.replaceChildren(header,titleEl,progress,stage,content,status);
-  const journey=topic?voyage(topic,stage):null;
+  const journey=topic?voyage(topic,stage,custom):null;
   const streak=element("span",null,"quiz-run");
   header.insertBefore(streak,score);
   function update(){
@@ -71,26 +81,35 @@ function showQuiz(items){
     el.focus({preventScroll:true});
     window.scrollTo(0,0);
   }
+  function begin(){
+    progress.hidden=true;
+    const opener=element("div",null,"quiz-prologue");
+    const launch=element("button","Start the journey →","launch");
+    launch.onclick=()=>{progress.hidden=false;ask(0)};
+    opener.append(element("div",traveller+" · "+period,"turn"),element("p",prologue),
+      element("small",custom?"10 questions · Follow the route":"10 questions · Choose, pinpoint and put events in order"),launch);
+    content.replaceChildren(opener);
+    journey(0,0);
+    window.scrollTo(0,0);
+  }
   function ask(i){
     content.classList.remove("answered");
-    const row=items[i];
-    journey?.(i,i);
+    const row=items[i],kind=row[9]||{};
+    journey(i,i);
     const heading=element("h2",row[1]);
     const grid=element("div",null,"quiz-options");
-    content.replaceChildren(element("div","Question "+(i+1)+" of 10 · "+row[0],"turn"),heading,grid);
+    const type={image:"Picture clue",order:"Timeline",pin:"Map challenge"}[kind.type];
+    const section="Question "+(i+1)+" of 10 · "+row[0]+(type?" · "+type:"");
+    content.replaceChildren(element("div",section,"turn"),heading,grid);
     update();
-    for(const choice of choices(row,start,i)){
-      const button=element("button",choice);
-      button.dataset.letter="ABCD"[grid.childElementCount];
-      grid.append(button);
-      button.onclick=()=>{
+    function answer(choice,correct=choice===row[2]){
         if(rows[i])return;
         const log=readLog(key);
         if(!practice&&!temporary&&log[start]?.length>i){
           rows=log[start];
           return resume();
         }
-        rows.push({quiz:true,choice,correct:choice===row[2]});
+        rows.push({quiz:true,journeyVersion:1,choice,correct});
         if(!practice)try{
           const weeklyAwards=()=>badges(logs(),[],today()).filter(b=>b.earned).length;
           const before=rows.length===10?weeklyAwards():0;
@@ -101,7 +120,54 @@ function showQuiz(items){
           status.textContent="Storage unavailable. Answers are kept only while this page is open.";
         }
         feedback(i);
-      };
+    }
+    if(kind.type==="image")journey.hideCaption();
+    if(kind.type==="pin"){
+      const hint=element("p","Tap the map or use the arrow keys. Get within "+kind.radius+" km to score.");
+      hint.setAttribute("aria-live","polite");
+      const check=element("button","Check my pin","launch");
+      check.disabled=true;
+      grid.replaceWith(hint,check);
+      journey.pick(pos=>{
+        hint.textContent="Your pin: "+pos.latitude.toFixed(1)+"°, "+pos.longitude.toFixed(1)+"° · Within "+kind.radius+" km to score";
+        const km=Math.round(distance(pos,{latitude:row[7],longitude:row[8]}));
+        check.disabled=false;
+        check.onclick=()=>answer(km+" km away",km<=kind.radius);
+      });
+    }else if(kind.type==="order"){
+      const selection=[];
+      const hint=element("p","Select the three events from earliest to latest.","sequence-hint");
+      hint.setAttribute("aria-live","polite");
+      const undo=element("button","Undo","quiz-undo");
+      const check=element("button","Check order","launch");
+      grid.classList.add("sequence");
+      grid.before(hint);
+      content.append(undo,check);
+      function refresh(){
+        check.disabled=selection.length!==3;
+        undo.disabled=!selection.length;
+        hint.textContent=selection.length?selection.join(" → "):"Select the three events from earliest to latest.";
+        for(const button of grid.children){
+          const n=selection.indexOf(button.textContent);
+          button.disabled=n!==-1;
+          button.dataset.letter=n<0?"·":n+1;
+        }
+      }
+      for(const choice of choices(row,start,i)){
+        const button=element("button",choice);
+        button.onclick=()=>{selection.push(choice);refresh()};
+        grid.append(button);
+      }
+      undo.onclick=()=>{selection.pop();refresh()};
+      check.onclick=()=>answer(selection.join(" → "));
+      refresh();
+    }else{
+      for(const choice of choices(row,start,i)){
+        const button=element("button",choice);
+        button.dataset.letter="ABCD"[grid.childElementCount];
+        button.onclick=()=>answer(choice);
+        grid.append(button);
+      }
     }
     focus(heading);
   }
@@ -109,19 +175,14 @@ function showQuiz(items){
     content.classList.add("answered");
     update();
     const row=items[i],result=rows[i];
-    for(const button of content.querySelectorAll("button")){
-      button.disabled=true;
-      if(button.textContent===row[2])button.className="right";
-      else if(button.textContent===result.choice)button.className="wrong";
-    }
+    for(const el of [...content.children].slice(2))el.remove();
     const note=element("div",null,"quiz-note");
     note.setAttribute("aria-live","polite");
     const detail=element("div");
     detail.append(element("strong",result.correct?"Correct · +50 points":"Answer · "+row[2]),element("p",row[6]));
     note.append(detail);
-    journey?.(i,i+1);
-    const chosen=content.querySelector(".wrong");
-    if(chosen)detail.prepend(element("div","Your answer · "+result.choice,"quiz-choice"));
+    journey(i,i+1,false,true);
+    if(!result.correct||row[9]?.type==="pin")detail.prepend(element("div","Your answer · "+result.choice,"quiz-choice"));
     const next=element("button",i===9?"See results →":"Next question →","launch");
     next.onclick=()=>i===9?summary():ask(i+1);
     content.append(note,next,credit(row));
@@ -135,7 +196,8 @@ function showQuiz(items){
     const n=rows.filter(r=>r.correct).length;
     const heading=element("h2",n+" of 10 correct");
     content.replaceChildren(element("div","Weekly challenge complete","turn"),heading,element("p",total(rows)+" / 500 points · "+(practice?"Practice · no XP":n*75+" XP")),link("Back to Play →","./#play","launch"));
-    if(topic)content.append(link("Play again for practice","?level=weekly&edition="+start,"quiz-replay"));
+    if(preview)content.append(link("Back to editor","./journey-studio.html","quiz-replay"));
+    else if(topic)content.append(link("Play again for practice","?level=weekly&edition="+edition,"quiz-replay"));
     const review=element("div",null,"quiz-review");
     items.forEach((row,i)=>{
       const item=element("details");
@@ -174,16 +236,13 @@ function showQuiz(items){
   }
   function resume(){
     if(rows.length===10)return summary();
+    if(!rows.length)return begin();
     ask(rows.length);
   }
   resume();
 }
 try{
-  showQuiz(questions||await calendarQuestions(start,async month=>{
-    const res=await fetch("data/history/"+month+".json");
-    if(!res.ok)throw Error(res.status);
-    return res.json();
-  }));
+  showQuiz(questions);
 }catch(error){
   console.error(error);
   panel.querySelector("p").textContent="The quiz could not load. Refresh to try again.";

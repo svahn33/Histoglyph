@@ -1,28 +1,51 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {editions,quizWeek,choices,calendarQuestions} from "../js/expeditions.js";
+import {editions,quizWeek,choices} from "../js/expeditions.js";
 import {shift,total} from "../js/daily.js";
 import {progress} from "../js/progress.js";
 import {badges} from "../js/badges.js";
-const months={};
-const load=m=>months[m]??=JSON.parse(readFileSync(new URL("../data/history/"+m+".json",import.meta.url)));
-test("a Monday quiz stays stable through Sunday, with ten unique questions and four distinct options",async()=>{
+import {compileJourney} from "../js/journey-format.js";
+test("every Monday features a real traveller, stable through Sunday, with ten questions",()=>{
   for(let week=0;week<165;week++){
     const start=shift("2026-12-14",week*7);
-    assert.equal(quizWeek(shift(start,6)).start,start);
-    assert.notEqual(quizWeek(shift(start,7)).start,start);
-    const rows=editions[start]?.questions||await calendarQuestions(start,load);
-    assert.equal(rows.length,10);
-    assert.equal(new Set(rows.map(r=>r[1])).size,10);
-    rows.forEach((row,i)=>{
+    const e=quizWeek(start);
+    assert.equal(quizWeek(shift(start,6)).edition,e.edition);
+    assert.notEqual(quizWeek(shift(start,7)).edition,e.edition);
+    assert(e.traveller&&e.prologue&&e.source);
+    assert.equal(e.questions.length,10);
+    assert.equal(new Set(e.questions.map(r=>r[1])).size,10);
+    e.questions.forEach((row,i)=>{
+      const kind=row[9]?.type;
+      assert(row[6]);
+      if(kind==="pin"){
+        assert(Number.isFinite(row[7])&&Number.isFinite(row[8])&&row[9].radius>0);
+        return;
+      }
       const options=choices(row,start,i);
-      assert.equal(new Set(options).size,4);
-      assert(options.includes(row[2]));
+      if(kind==="order"){
+        assert.equal(new Set(options).size,3);
+        assert.notEqual(options.join(" → "),row[2]);
+        assert.equal(row[9].sequence.join(" → "),row[2]);
+      }else{
+        assert.equal(new Set(options).size,4);
+        assert(options.includes(row[2]));
+      }
       assert.deepEqual(options,choices(row,start,i));
-      assert(row[6]&&(row[9]||editions[start]?.source));
     });
   }
+});
+test("the editor accepts ten route stops and rejects invalid points, missing pictures and unsafe sources",()=>{
+  const draft={title:"Trip",traveller:"Traveller",prologue:"Once",period:"1840",source:"https://example.org/",stops:Array.from({length:10},(_,i)=>({place:"Stop",chapter:"Chapter",question:"Where?",type:"pin",lat:2,lon:i%2?175:-170,radius:100,fact:"Fact"}))};
+  const e=compileJourney(draft);
+  assert.equal(e.questions.length,10);
+  assert(e.custom.track[1].includes(null));
+  assert.throws(()=>compileJourney({...draft,source:"javascript:test"}));
+  draft.stops[2].lat=95;
+  assert.throws(()=>compileJourney(draft));
+  draft.stops[2].lat=45;
+  draft.stops[2].type="image";
+  assert.throws(()=>compileJourney(draft));
 });
 test("weekly quiz XP and badges work alongside legacy scores without portrait rewards",()=>{
   const quiz=Array.from({length:10},()=>({correct:true,quiz:true}));
@@ -42,6 +65,7 @@ import {illustration} from "../js/weekly-art.js";
 import {lineFor} from "../js/voyage.js";
 test("each voyage has ten distinct local images with a caption and provenance",()=>{
   for(const edition of Object.values(editions)){
+    if(edition.custom)continue;
     const images=edition.questions.map((_,i)=>illustration(edition.topic,i));
     assert.equal(new Set(images.map(image=>image.src)).size,10);
     for(const image of images){

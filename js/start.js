@@ -67,7 +67,7 @@ if(params.get("level")==="weekly"){
       list.append(link);
     }
 
-    const {start,title,intro}=quizWeek(now);
+    const {start,title,intro,edition:activeEdition}=quizWeek(now);
     document.querySelector("#quiz-intro").textContent=intro;
     const rows=saved("histoglyph.quiz.v1")[start]||[];
     const weekly=document.querySelector('[data-view="weekly"]');
@@ -86,10 +86,10 @@ if(params.get("level")==="weekly"){
     }
     const complete=rows.length===10;
     document.querySelector("#week-status").textContent=complete?"Quiz complete":rows.length?rows.length+" of 10 answered":"Ten questions · 500 points";
-    document.querySelector("#week-detail").textContent=rows.length?rows.filter(r=>r.correct).length+" correct · "+total(rows)+" points":"Choose one of four answers. You can pause between questions.";
+    document.querySelector("#week-detail").textContent=rows.length?rows.filter(r=>r.correct).length+" correct · "+total(rows)+" points":"Follow the route, place pins and put events in order.";
     const archive=weekly.querySelector(".quiz-archive");
     for(const [date,edition] of Object.entries(editions)){
-      if(date>=start)continue;
+      if(date>=start||date===activeEdition)continue;
       archive.hidden=false;
       const link=document.createElement("a");
       link.href="?level=weekly&edition="+date;

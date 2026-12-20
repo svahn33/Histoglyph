@@ -25,7 +25,7 @@ const tracks={
     ["Lifeboats",[41.73,-49.95]],["Rescue area",[41.73,-49.95]],["Wreck site",[41.73,-49.95]]
   ],
   moon:[
-    ["Countdown",[28.61,-80.6]],["Kennedy Space Center",[28.61,-80.6]],["Launch",[28.61,-80.6]],
+    ["Countdown"],["Kennedy Space Center",[28.61,-80.6]],["Launch",[28.61,-80.6]],
     ["Outbound flight"],["Lunar orbit"],["Descent"],["Landing"],["Moonwalk"],
     ["Splashdown",null,[13.32,-169.15]],["Recovery",[13.32,-169.15]]
   ]
@@ -66,8 +66,8 @@ export function lineFor(legs){
   }).join(" ");
 }
 
-export function voyage(topic,holder){
-  const track=tracks[topic];
+export function voyage(topic,holder,custom){
+  const track=custom?.track||tracks[topic];
   const atlas=node("section","route-panel");
   const frame=node("div","route-map offline-vector-map");
   const scene=node("div","route-scene");
@@ -115,8 +115,40 @@ export function voyage(topic,holder){
   const lunar=node("div","lunar-track");
   lunar.innerHTML='<svg viewBox="0 0 400 180" aria-label="Flight from Earth to the Moon and back"><circle fill="#66b6c1" cx="52" cy="94" r="36"/><path fill="#94cfa1" d="M22 78l18-14 17 9-5 11 15 13-21 27-4-25-16-5Z"/><circle fill="#ded6bd" cx="345" cy="94" r="23"/><circle cx="337" cy="88" r="7" fill="#bcb49f"/><path d="M84 81 Q210 -8 327 80 M327 107 Q210 183 84 107" stroke="#f9d79c" stroke-dasharray="5 5" fill="none"/><circle class="craft" r="6" fill="#f3b450" stroke="white" stroke-width="2"/><text x="52" y="152">Earth</text><text x="345" y="143">Moon</text></svg>';
   if(topic==="moon")atlas.prepend(lunar);
-  let unlocked=0,selected=0;
-  function draw(count,overview){
+  let unlocked=0,selected=0,animation=0;
+  const ship=node("div","sailing-ship");
+  ship.setAttribute("aria-hidden","true");
+  ship.innerHTML='<svg viewBox="0 0 48 48"><path d="M22 4v31M23 6l12 4-12 3" fill="#b84c29" stroke="#573e23" stroke-width="2"/><path d="M19 11 6 31h13zm7 3v17h16z" fill="#fff3cf" stroke="#604521" stroke-width="1.6"/><path d="M3 34h42l-7 9H11z" fill="#643919" stroke="#ffdf95" stroke-width="1.6"/></svg>';
+  map.scene.append(ship);
+  const guess=node("span","quiz-pin","?");
+  map.scene.append(guess);
+  guess.hidden=true;
+  const place=(el,p)=>{
+    el.style.left=p.x+"%";
+    el.style.top=p.y+"%";
+  };
+  function travel(legs,scale){
+    const from=legs.slice(0,-1).flatMap(points).filter(Boolean).at(-1);
+    if(!from||legs.at(-1)[1]===null)return;
+    const path=svg("path",{d:"M"+from.x*10+" "+from.y*5+" "+lineFor(legs.slice(-1)).replace(/^M/,"L")});
+    const length=path.getTotalLength();
+    if(length<.1)return;
+    const start=performance.now();
+    const duration=Math.min(2100,850+length*3);
+    const step=time=>{
+      const t=Math.max(0,Math.min(1,(time-start)/duration));
+      const pos=path.getPointAtLength(length*t*t*(3-2*t));
+      place(ship,{x:pos.x/10,y:pos.y/5});
+      map.setView(pos.x/1000,pos.y/500,scale,false);
+      if(t<1)animation=requestAnimationFrame(step);
+      else animation=0;
+    };
+    step(start);
+  }
+  for(const event of ["pointerdown","wheel"])frame.addEventListener(event,()=>cancelAnimationFrame(animation));
+
+  function draw(count,overview,moving=false){
+    cancelAnimationFrame(animation);
     const legs=track.slice(0,count);
     caption.textContent=selected?track[selected-1][0]:"Starting point";
     const inSpace=topic==="moon"&&(overview||count>=3&&count<9);
@@ -124,7 +156,11 @@ export function voyage(topic,holder){
     if(inSpace){
       const [x,y]=[[52,95],[52,95],[52,95],[85,80],[201,39],[318,73],[326,83],[344,73],[350,75],[80,107],[52,95]][selected];
       const craft=lunar.querySelector(".craft");
+      const ox=Number(craft.getAttribute("cx")),oy=Number(craft.getAttribute("cy"));
       craft.setAttribute("cx",x);craft.setAttribute("cy",y);
+      if(ox&&moving&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        craft.animate([{transform:"translate("+(ox-x)+"px,"+(oy-y)+"px)"},{transform:"translate(0,0)"}],{duration:900,easing:"ease-in-out"});
+      }
     }
     const coords=legs.slice(0,selected).flatMap(points).filter(Boolean);
     layer.replaceChildren();
@@ -142,27 +178,67 @@ export function voyage(topic,holder){
       }
     }
     const current=coords.at(-1);
+    ship.hidden=!current||topic==="moon"||custom?.transport==="land";
+    if(current)place(ship,current);
     const animate=!matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(overview||!current){
       if(overview&&topic==="ship")map.setView(.437,.19,3.8,animate);
-      else map.setView(.5,.5,1,animate);
+      else map.setView(.5,.5,1,animate&&count>0);
     }else{
       const scale=topic==="ship"?(count<=5?13:5):topic==="moon"?2.2:count===1?4:2.55;
-      map.setView(current.x/100,current.y/100,scale,animate);
+      map.setView(current.x/100,current.y/100,scale,animate&&!moving);
+      if(moving&&animate&&!ship.hidden)travel(legs,scale);
     }
     globe.setAttribute("aria-pressed",overview);
     follow.setAttribute("aria-pressed",!overview);
   }
   function showPhoto(i){
-    const art=illustration(topic,i);
+    const art=custom?custom.images[i]:illustration(topic,i);
+    scene.hidden=!art;
+    holder.classList.toggle("no-photo",!art);
+    if(!art)return;
     photo.src=full.src=art.src;
     photo.alt=full.alt=legend.textContent=art.caption;
+    if(custom){
+      credit.replaceChildren(art.caption+" · ",external(art.attribution,art.url));
+      return;
+    }
     credit.replaceChildren(art.caption+" · ",external(art.attribution,art.url)," · ",art.shared?external("CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"):"Public domain");
   }
-  return (i,count,overview=false)=>{
+  const display=(i,count,overview=false,moving=false)=>{
+    map.options.onPick=null;
+    guess.hidden=true;
+    frame.removeAttribute("tabindex");
+    frame.removeAttribute("aria-label");
+    frame.onkeydown=null;
     unlocked=Math.max(unlocked,count);
     selected=count;
     showPhoto(i);
-    draw(count,overview);
+    draw(count,overview,moving);
   };
+  display.pick=onChange=>{
+    map.zoomToRegion("world",false);
+    frame.tabIndex=0;
+    frame.setAttribute("aria-label","Place a pin with a tap or the arrow keys");
+    let last;
+    map.options.onPick=pos=>{
+      last=pos;
+      place(guess,projectRobinson(pos.latitude,pos.longitude));
+      guess.hidden=false;
+      onChange(pos);
+    };
+    frame.onkeydown=e=>{
+      if(!e.key.startsWith("Arrow"))return;
+      e.preventDefault();
+      const p=last||{latitude:0,longitude:0}, step=e.shiftKey?1:5;
+      const latitude=Math.min(90,Math.max(-90,p.latitude+step*((e.key==="ArrowUp")-(e.key==="ArrowDown"))));
+      const longitude=(p.longitude+step*((e.key==="ArrowRight")-(e.key==="ArrowLeft"))+540)%360-180;
+      map.options.onPick({latitude,longitude});
+    };
+  };
+  display.hideCaption=()=>{
+    photo.alt=full.alt=legend.textContent="Picture clue · tap to enlarge";
+    credit.textContent="Image source available after answering.";
+  };
+  return display;
 }
