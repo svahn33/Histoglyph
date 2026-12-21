@@ -63,6 +63,7 @@ function edit(i){
   for(const [name,label] of Object.entries({image:"Bildlänk",caption:"Bildtext",by:"Fotograf eller upphovsperson och licens",credit:"Källänk till bilden"}))field("picture",s,name,label);
   answers();mark();get("next").hidden=i===9;
 }
+map.container.dataset.pick="place";
 map.options.onPick=pos=>{
   for(const [key,value] of [["lat",pos.latitude],["lon",pos.longitude]]){
     draft.stops[index][key]=document.querySelector('[name="'+key+'"]').value=value.toFixed(4);

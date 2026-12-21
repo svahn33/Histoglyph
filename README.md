@@ -67,7 +67,7 @@ Five correct answers without help earn 500 points. Each text hint costs 25 point
 on that person. Older Boolean hint flags count as one hint. Practice uses
 histoglyph.practice.v2.<level> and never changes daily streaks. The archive covers
 today and the prior 34 local dates. Accuracy groups use birth year.
-All 1,704 people have a role and short biographical note in data/facts.js.
+All 1,789 people have a role and short biographical note in data/facts.js.
 The first 155 were written for levels 1 and 2. Additional notes use structured
 Wikidata statements (CC0), with source links on the answer cards. The Te
 Weherua account uses Te Ara. Historical depictions may be later interpretations.

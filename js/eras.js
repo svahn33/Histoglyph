@@ -2,6 +2,7 @@ import {excluded} from "./daily-exclusions.js";
 // Recognition adjustments for mixed-era rounds. Keep the original ranks in the
 // source catalogue so earlier daily, weekly and Reverse games remain playable.
 export const eraStart="2026-12-19";
+export const atlasStart="2026-12-23";
 const changes=new Map();
 function promote(rank,names){
   for(const name of names.split("|"))changes.set(name,rank);
@@ -29,14 +30,24 @@ export function eraChallenge(people,date,mode,oldDraw,shuffle){
         if(!last.has(p.id))last.set(p.id,gap-i);
       }
     }
-    const pool=people.filter(p=>dailyEligible(p)&&historyLevel(p)===mode);
+    const eligible=people.filter(p=>dailyEligible(p)&&historyLevel(p)===mode);
+    const pool=eligible.filter(p=>p.added!==atlasStart);
+    const additions=shuffle(eligible.filter(p=>p.added===atlasStart));
     const group=(a,b)=>shuffle(pool.filter(p=>p.birth_year>=a&&p.birth_year<b));
     // Four chronological bands and one modern figure. Split the populous
     // nineteenth century evenly so that earlier periods always get two seats.
     const industrial=group(1800,1900).sort((a,b)=>(last.get(a.id)||0)-(last.get(b.id)||0));
     const bands=[group(-Infinity,1500),group(1500,1800),industrial.filter((_,i)=>!(i%2)),
       industrial.filter((_,i)=>i%2),group(1900,Infinity)];
-    decks[mode]=bands.map(deck=>{
+    // Keep the published prefix and the previous no-repeat spacing intact.
+    const extra=bands.map(()=>[]);
+    for(const person of additions){
+      const y=person.birth_year;
+      const band=y<1500?0:y<1800?1:y>=1900?4:extra[2].length<=extra[3].length?2:3;
+      extra[band].push(person);
+    }
+    const prefix=(Date.parse(atlasStart)-Date.parse(eraStart))/86400000;
+    decks[mode]=bands.map((deck,band)=>{
       const slots=Array(deck.length);
       const waiting=deck.filter(p=>last.has(p.id)).sort((a,b)=>last.get(b.id)-last.get(a.id));
       for(const p of waiting){
@@ -47,6 +58,11 @@ export function eraChallenge(people,date,mode,oldDraw,shuffle){
       if(slots.length!==deck.length)throw Error("Insufficient people for "+mode+" repeat interval "+deck.length+" / "+slots.length);
       const fresh=shuffle(deck.filter(p=>!last.has(p.id)));
       for(let i=0;i<slots.length;i++)if(!slots[i])slots[i]=fresh.pop();
+      const newcomers=extra[band];
+      for(let i=newcomers.length-1;i>=0;i--){
+        const offset=Math.floor(i*(deck.length-prefix)/newcomers.length);
+        slots.splice(prefix+offset,0,newcomers[i]);
+      }
       return slots;
     });
   }

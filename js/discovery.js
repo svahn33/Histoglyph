@@ -1,4 +1,4 @@
-import {eraStart,historyLevel,dailyEligible} from "./eras.js";
+import {atlasStart,eraStart,historyLevel,dailyEligible} from "./eras.js";
 import {challenge,levels} from "./daily.js";
 import {weeklyChallenge} from "./weekly.js";
 const dayNumber=date=>Date.parse(date)/86400000;
@@ -35,6 +35,9 @@ function shuffle(list,seed){
   return list;
 }
 export function reverseRound(people,date,difficulty="easy"){
+  // Weekly exclusions look ahead to Sunday. Keep the entire earlier roster
+  // for pre-expansion rounds so future additions cannot change those draws.
+  if(date<atlasStart)people=people.filter(p=>p.added!==atlasStart);
   const day=dayNumber(date);
   const blocked=new Set([...Object.keys(levels).flatMap(m=>challenge(people,date,m)),...weeklyChallenge(people,date)].map(p=>p.id));
   const available=people.filter(p=>p.portrait&&!blocked.has(p.id));

@@ -6306,3 +6306,9 @@ textarea {
 #eras meter {width:100%}
 .answer-card #round-result {background:transparent}
 .offline-map-label-layer--animate .offline-map-marker-label {visibility:hidden}
+
+/* The hotspot sits on the bottom point, not the centre of the badge. */
+.offline-map[data-pick="birth"]{cursor:url("assets/pin-birth.svg") 16 38,crosshair}
+.offline-map[data-pick="death"]{cursor:url("assets/pin-death.svg") 16 38,crosshair}
+.offline-map[data-pick="place"]{cursor:url("assets/pin-place.svg") 16 38,crosshair}
+.offline-map[data-pick]:active{cursor:grabbing}

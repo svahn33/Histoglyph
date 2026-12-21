@@ -107,7 +107,7 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #check-pins{margin:12px 0;width:100%;border:0}
 #reverse-play>small{font-size:12px;line-height:1.4;color:#516560}
 #game-map .guess-pin{width:24px;height:24px;display:grid;place-items:center;pointer-events:none;color:white;font:700 12px Arial;z-index:3}
-.reverse-mode #game-map{cursor:crosshair}
+
 .reverse-mode #result-metric{white-space:pre-line;font-size:14px}
 #portrait-hint{width:100%;border:1px solid #c49c59;background:#fbf0d7;color:#714415;margin-top:12px}
 #mystery-photo:not([hidden]){display:block;width:145px;height:174px;background:#e8dfcd;border-radius:8px;margin:12px auto 0}

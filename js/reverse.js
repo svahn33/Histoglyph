@@ -10,6 +10,7 @@ export function reverseControls(map,submit){
   const buttons=[...el("pin-controls").querySelectorAll("button")];
   const check=el("check-pins");
   function paint(){
+    map.container.dataset.pick=types[selected];
     map.markerLayer.querySelectorAll(".guess-pin").forEach(n=>n.remove());
     buttons.forEach((b,i)=>{
       b.setAttribute("aria-pressed",selected===i);
@@ -34,7 +35,7 @@ export function reverseControls(map,submit){
   };
   check.onclick=()=>{
     if(!active||check.disabled)return;
-    active=false;check.disabled=true;
+    active=false;check.disabled=true;delete map.container.dataset.pick;
     const km=types.map((type,i)=>distance(pins[i],person[type+"_place"]));
     submit({km,pins,score:Math.round(km.reduce((n,k)=>n+pinScore(k),0)/2)});
   };

@@ -8363,5 +8363,430 @@ export default {
     "Mathematician",
     "He took part in the Easter Rising in 1916 and later served as both prime minister and president of Ireland.",
     "https://www.wikidata.org/wiki/Q173347"
+  ],
+  "person-q105320": [
+    "Painter",
+    "One of the founding Impressionists, she painted a mother watching over a sleeping infant in The Cradle.",
+    "https://www.wikidata.org/wiki/Q105320"
+  ],
+  "person-q106143": [
+    "Diarist",
+    "His private diary records both the plague and the Great Fire of London in the 1660s.",
+    "https://www.wikidata.org/wiki/Q106143"
+  ],
+  "person-q108206": [
+    "Writer",
+    "A preacher imprisoned for holding unauthorised religious meetings wrote the allegory The Pilgrim’s Progress.",
+    "https://www.wikidata.org/wiki/Q108206"
+  ],
+  "person-q11740": [
+    "Mathematician",
+    "John Glenn asked her to check the computer calculations for his orbital spaceflight by hand.",
+    "https://www.wikidata.org/wiki/Q11740"
+  ],
+  "person-q120582": [
+    "Sculptor",
+    "Her sculpture The Waltz captures two dancers leaning together in mid-turn.",
+    "https://www.wikidata.org/wiki/Q120582"
+  ],
+  "person-q128460": [
+    "Writer",
+    "His collection of fairy tales included Cinderella, Bluebeard and Puss in Boots.",
+    "https://www.wikidata.org/wiki/Q128460"
+  ],
+  "person-q130586": [
+    "King",
+    "As Prince Regent he commissioned the transformation of Brighton’s Royal Pavilion into an extravagant seaside palace.",
+    "https://www.wikidata.org/wiki/Q130586"
+  ],
+  "person-q131405": [
+    "Inventor",
+    "His photographic process, announced in 1839, produced detailed images on silver-coated copper plates.",
+    "https://www.wikidata.org/wiki/Q131405"
+  ],
+  "person-q133614": [
+    "Engineer",
+    "He helped build the Stockton and Darlington Railway and drove Locomotion No. 1 on opening day.",
+    "https://www.wikidata.org/wiki/Q133614"
+  ],
+  "person-q14277": [
+    "Astronomer",
+    "In 1781 he observed an object he first took for a comet. It turned out to be the planet Uranus.",
+    "https://www.wikidata.org/wiki/Q14277"
+  ],
+  "person-q155626": [
+    "Painter",
+    "His portrait of a Parisian socialite in a black dress caused a scandal and became known as Madame X.",
+    "https://www.wikidata.org/wiki/Q155626"
+  ],
+  "person-q156386": [
+    "Painter",
+    "A French customs employee created lush jungle scenes such as The Dream without travelling to the tropics.",
+    "https://www.wikidata.org/wiki/Q156386"
+  ],
+  "person-q158248": [
+    "Queen",
+    "As consort of James VI and I, she took a leading role in the elaborate court entertainments known as masques.",
+    "https://www.wikidata.org/wiki/Q158248"
+  ],
+  "person-q159297": [
+    "Painter",
+    "The Hay Wain shows a horse-drawn wagon in the River Stour beside a small cottage.",
+    "https://www.wikidata.org/wiki/Q159297"
+  ],
+  "person-q159758": [
+    "Painter",
+    "In The Fighting Temeraire he depicted a steam tug towing an old warship towards the scrapyard.",
+    "https://www.wikidata.org/wiki/Q159758"
+  ],
+  "person-q160337": [
+    "King",
+    "Crowned in England and France as a child, he later lost his English throne in the Wars of the Roses.",
+    "https://www.wikidata.org/wiki/Q160337"
+  ],
+  "person-q160341": [
+    "King",
+    "His victory at Towton established Yorkist rule in England. His sons became known as the Princes in the Tower.",
+    "https://www.wikidata.org/wiki/Q160341"
+  ],
+  "person-q160627": [
+    "Naturalist",
+    "A paper he sent from the Malay Archipelago led to the joint presentation of his and Darwin’s ideas on natural selection.",
+    "https://www.wikidata.org/wiki/Q160627"
+  ],
+  "person-q161159": [
+    "Queen",
+    "The wife of George III was a patron of music and took a keen interest in the gardens at Kew.",
+    "https://www.wikidata.org/wiki/Q161159"
+  ],
+  "person-q161866": [
+    "King",
+    "The son of John of Gaunt deposed Richard II and became the first English king of the House of Lancaster.",
+    "https://www.wikidata.org/wiki/Q161866"
+  ],
+  "person-q164790": [
+    "Physician",
+    "He developed an oral polio vaccine that could be administered on a sugar cube.",
+    "https://www.wikidata.org/wiki/Q164790"
+  ],
+  "person-q170509": [
+    "Novelist",
+    "His novels explored encounters between Americans and Europeans, notably in The Portrait of a Lady.",
+    "https://www.wikidata.org/wiki/Q170509"
+  ],
+  "person-q173223": [
+    "Painter",
+    "An American who exhibited with the French Impressionists, she often portrayed mothers and children in everyday settings.",
+    "https://www.wikidata.org/wiki/Q173223"
+  ],
+  "person-q182637": [
+    "Queen",
+    "The third wife of Henry VIII gave birth to the future Edward VI and died less than two weeks later.",
+    "https://www.wikidata.org/wiki/Q182637"
+  ],
+  "person-q182664": [
+    "Painter",
+    "Visitors on the Grand Tour bought his detailed views of Venice, with gondolas threading their way along the Grand Canal.",
+    "https://www.wikidata.org/wiki/Q182664"
+  ],
+  "person-q189366": [
+    "Abolitionist",
+    "His attempt to seize the federal armoury at Harpers Ferry in 1859 was intended to start an uprising against slavery.",
+    "https://www.wikidata.org/wiki/Q189366"
+  ],
+  "person-q19080": [
+    "Explorer",
+    "He crossed the Isthmus of Panama in 1513 and called the ocean he saw the South Sea.",
+    "https://www.wikidata.org/wiki/Q19080"
+  ],
+  "person-q199894": [
+    "Archbishop",
+    "As Archbishop of Canterbury he helped shape the English Reformation and compiled the Book of Common Prayer.",
+    "https://www.wikidata.org/wiki/Q199894"
+  ],
+  "person-q200564": [
+    "Explorer",
+    "He led the Antarctic expedition aboard Erebus and Terror that sighted the volcano Mount Erebus.",
+    "https://www.wikidata.org/wiki/Q200564"
+  ],
+  "person-q203643": [
+    "Painter",
+    "His best-known portrait of his mother was exhibited as an arrangement in grey and black.",
+    "https://www.wikidata.org/wiki/Q203643"
+  ],
+  "person-q203647": [
+    "King",
+    "This Norwegian king’s attempt to claim the English throne ended at the Battle of Stamford Bridge in 1066.",
+    "https://www.wikidata.org/wiki/Q203647"
+  ],
+  "person-q205485": [
+    "Explorer",
+    "He surveyed the Pacific coast of North America and sailed around the large island that now bears his name.",
+    "https://www.wikidata.org/wiki/Q205485"
+  ],
+  "person-q206512": [
+    "Cardinal",
+    "Henry VIII’s powerful Lord Chancellor fell from favour after failing to secure an annulment of the king’s first marriage.",
+    "https://www.wikidata.org/wiki/Q206512"
+  ],
+  "person-q207380": [
+    "Engineer",
+    "He designed the Great Western Railway and the steamship Great Britain, which paired an iron hull with a screw propeller.",
+    "https://www.wikidata.org/wiki/Q207380"
+  ],
+  "person-q207953": [
+    "Queen",
+    "Her marriage to Henry VII united the rival royal houses after the Wars of the Roses.",
+    "https://www.wikidata.org/wiki/Q207953"
+  ],
+  "person-q212657": [
+    "Painter",
+    "Her dramatic treatment of Judith Slaying Holofernes made her a celebrated figure of Italian Baroque painting.",
+    "https://www.wikidata.org/wiki/Q212657"
+  ],
+  "person-q229631": [
+    "Activist",
+    "After surviving the sinking of Titanic she helped organise support for fellow survivors aboard Carpathia.",
+    "https://www.wikidata.org/wiki/Q229631"
+  ],
+  "person-q230299": [
+    "Journalist",
+    "She went undercover in a New York asylum and later raced around the world in 72 days.",
+    "https://www.wikidata.org/wiki/Q230299"
+  ],
+  "person-q230935": [
+    "Sharpshooter",
+    "Her feats of marksmanship made her a star of Buffalo Bill’s Wild West show.",
+    "https://www.wikidata.org/wiki/Q230935"
+  ],
+  "person-q230969": [
+    "Activist",
+    "After her husband’s assassination she founded the King Center in Atlanta and campaigned for a national holiday in his honour.",
+    "https://www.wikidata.org/wiki/Q230969"
+  ],
+  "person-q231145": [
+    "Queen",
+    "The wife of Henry VI championed the Lancastrian cause during the Wars of the Roses.",
+    "https://www.wikidata.org/wiki/Q231145"
+  ],
+  "person-q254376": [
+    "Aviator",
+    "Denied flying lessons in the United States, she trained in France and became the first Black woman to earn a pilot’s licence.",
+    "https://www.wikidata.org/wiki/Q254376"
+  ],
+  "person-q2655": [
+    "Explorer",
+    "He commanded Erebus and Terror on the 1845 expedition in search of a Northwest Passage.",
+    "https://www.wikidata.org/wiki/Q2655"
+  ],
+  "person-q268702": [
+    "Mathematician",
+    "Her book On the Connexion of the Physical Sciences drew together discoveries from astronomy, physics and other fields.",
+    "https://www.wikidata.org/wiki/Q268702"
+  ],
+  "person-q276028": [
+    "Novelist",
+    "Her children’s stories include A Little Princess and The Secret Garden.",
+    "https://www.wikidata.org/wiki/Q276028"
+  ],
+  "person-q276032": [
+    "Novelist",
+    "The Age of Innocence, set among New York’s social elite, earned her the Pulitzer Prize for Fiction.",
+    "https://www.wikidata.org/wiki/Q276032"
+  ],
+  "person-q280930": [
+    "Inventor",
+    "His cotton gin sped up the separation of seeds from cotton fibre and helped drive the expansion of slavery in the American South.",
+    "https://www.wikidata.org/wiki/Q280930"
+  ],
+  "person-q289428": [
+    "Journalist",
+    "Her investigations documented lynchings across the American South and challenged the claims used to justify them.",
+    "https://www.wikidata.org/wiki/Q289428"
+  ],
+  "person-q294147": [
+    "Naval officer",
+    "After the mutiny on the Bounty he navigated a small open boat thousands of miles to Timor.",
+    "https://www.wikidata.org/wiki/Q294147"
+  ],
+  "person-q310201": [
+    "Inventor",
+    "His method of blowing air through molten iron helped make steel affordable for railways and construction.",
+    "https://www.wikidata.org/wiki/Q310201"
+  ],
+  "person-q313074": [
+    "Entrepreneur",
+    "He partnered with Henry Royce to sell luxury cars and became a pioneer of British aviation.",
+    "https://www.wikidata.org/wiki/Q313074"
+  ],
+  "person-q313492": [
+    "Explorer",
+    "President Jefferson sent him to lead the Corps of Discovery across North America alongside William Clark.",
+    "https://www.wikidata.org/wiki/Q313492"
+  ],
+  "person-q314897": [
+    "Writer",
+    "He introduced readers to Mole, Rat, Badger and the motorcar-obsessed Toad in The Wind in the Willows.",
+    "https://www.wikidata.org/wiki/Q314897"
+  ],
+  "person-q34013": [
+    "Painter",
+    "He built a sunlit scene on the island of La Grande Jatte from countless small touches of colour.",
+    "https://www.wikidata.org/wiki/Q34013"
+  ],
+  "person-q34618": [
+    "Painter",
+    "His monumental canvas A Burial at Ornans gave an ordinary provincial funeral the scale of a history painting.",
+    "https://www.wikidata.org/wiki/Q34618"
+  ],
+  "person-q355348": [
+    "Explorer",
+    "He made maps on the expedition he led with Meriwether Lewis to the Pacific coast.",
+    "https://www.wikidata.org/wiki/Q355348"
+  ],
+  "person-q356407": [
+    "Physician",
+    "He linked a London cholera outbreak to a contaminated water pump on Broad Street in 1854.",
+    "https://www.wikidata.org/wiki/Q356407"
+  ],
+  "person-q379580": [
+    "Naturalist",
+    "His writing about Yosemite helped build support for national parks and he co-founded the Sierra Club.",
+    "https://www.wikidata.org/wiki/Q379580"
+  ],
+  "person-q3816": [
+    "Novelist",
+    "Born Aurore Dupin, this French writer published Indiana under a male pen name and lived for a time with Chopin.",
+    "https://www.wikidata.org/wiki/Q3816"
+  ],
+  "person-q40224": [
+    "Inventor",
+    "In 1886 he obtained a patent for a three-wheeled motor car powered by a petrol engine.",
+    "https://www.wikidata.org/wiki/Q40224"
+  ],
+  "person-q42188": [
+    "Explorer",
+    "On a voyage for the Dutch East India Company in 1642 he reached the island he called Van Diemen’s Land.",
+    "https://www.wikidata.org/wiki/Q42188"
+  ],
+  "person-q43393": [
+    "Chemist",
+    "His experiments with gases related pressure to volume at a constant temperature.",
+    "https://www.wikidata.org/wiki/Q43393"
+  ],
+  "person-q43522": [
+    "Scientist",
+    "With small single-lens microscopes he observed tiny organisms that he described as animalcules.",
+    "https://www.wikidata.org/wiki/Q43522"
+  ],
+  "person-q44520": [
+    "Novelist",
+    "The youngest of three literary sisters published Agnes Grey and The Tenant of Wildfell Hall under the name Acton Bell.",
+    "https://www.wikidata.org/wiki/Q44520"
+  ],
+  "person-q45546": [
+    "Poet",
+    "He collaborated with Samuel Taylor Coleridge on Lyrical Ballads and wrote about a host of golden daffodils.",
+    "https://www.wikidata.org/wiki/Q45546"
+  ],
+  "person-q465335": [
+    "Activist",
+    "She helped organise the Seneca Falls convention and drafted its Declaration of Sentiments in 1848.",
+    "https://www.wikidata.org/wiki/Q465335"
+  ],
+  "person-q47087": [
+    "Writer",
+    "He wrote the science fiction novel 2001: A Space Odyssey while working on its film with Stanley Kubrick.",
+    "https://www.wikidata.org/wiki/Q47087"
+  ],
+  "person-q47285": [
+    "Physicist",
+    "His experiments with cathode rays identified the electron as a particle smaller than an atom.",
+    "https://www.wikidata.org/wiki/Q47285"
+  ],
+  "person-q47434": [
+    "Astronomer",
+    "He calculated that several sightings decades apart were of the same comet and predicted its return.",
+    "https://www.wikidata.org/wiki/Q47434"
+  ],
+  "person-q48319": [
+    "Painter",
+    "His portraits of Henry VIII and his court helped shape how later generations pictured Tudor England.",
+    "https://www.wikidata.org/wiki/Q48319"
+  ],
+  "person-q5236": [
+    "King",
+    "His army suffered a decisive defeat against Robert the Bruce at Bannockburn in 1314.",
+    "https://www.wikidata.org/wiki/Q5236"
+  ],
+  "person-q538786": [
+    "Cartographer",
+    "Her maps of the Atlantic seafloor revealed a rift valley along the Mid-Atlantic Ridge.",
+    "https://www.wikidata.org/wiki/Q538786"
+  ],
+  "person-q57098": [
+    "Engineer",
+    "Working with Wilhelm Maybach, he developed compact high-speed petrol engines for vehicles.",
+    "https://www.wikidata.org/wiki/Q57098"
+  ],
+  "person-q57126": [
+    "Queen",
+    "The fourth wife of Henry VIII agreed to an annulment and was subsequently known as the king’s sister.",
+    "https://www.wikidata.org/wiki/Q57126"
+  ],
+  "person-q6701": [
+    "Writer",
+    "The elder of two brothers who collected fairy tales, he also studied regular sound changes in Germanic languages.",
+    "https://www.wikidata.org/wiki/Q6701"
+  ],
+  "person-q6714": [
+    "Writer",
+    "The younger of two brothers who collected German folk tales, he shaped the literary style of their later editions.",
+    "https://www.wikidata.org/wiki/Q6714"
+  ],
+  "person-q7099": [
+    "Mathematician",
+    "Her theorem connects symmetries in physics with conservation laws such as the conservation of energy.",
+    "https://www.wikidata.org/wiki/Q7099"
+  ],
+  "person-q7336": [
+    "Publisher",
+    "The only member of his immediate family to survive the Holocaust, he arranged publication of his daughter Anne’s diary.",
+    "https://www.wikidata.org/wiki/Q7336"
+  ],
+  "person-q737720": [
+    "Entrepreneur",
+    "His chocolate business grew into an entire Pennsylvania factory town, where he also founded a school.",
+    "https://www.wikidata.org/wiki/Q737720"
+  ],
+  "person-q75698": [
+    "Inventor",
+    "A portrait painter turned telegraph pioneer, he sent the message “What hath God wrought” between Washington and Baltimore.",
+    "https://www.wikidata.org/wiki/Q75698"
+  ],
+  "person-q76948": [
+    "Astronomer",
+    "She discovered several comets and compiled a catalogue of nebulae while working with her brother William.",
+    "https://www.wikidata.org/wiki/Q76948"
+  ],
+  "person-q77117": [
+    "Motorist",
+    "In 1888 she took her two sons on a pioneering long-distance motor journey from Mannheim to Pforzheim.",
+    "https://www.wikidata.org/wiki/Q77117"
+  ],
+  "person-q82409": [
+    "Poet",
+    "He wrote The Rime of the Ancient Mariner and collaborated on Lyrical Ballads with William Wordsworth.",
+    "https://www.wikidata.org/wiki/Q82409"
+  ],
+  "person-q83229": [
+    "King",
+    "The only surviving son of Henry VIII succeeded to the throne at nine and died at fifteen.",
+    "https://www.wikidata.org/wiki/Q83229"
+  ],
+  "person-q963703": [
+    "Nurse",
+    "She established the British Hotel near Balaclava to provide food and care during the Crimean War.",
+    "https://www.wikidata.org/wiki/Q963703"
   ]
 };

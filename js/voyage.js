@@ -206,7 +206,7 @@ export function voyage(topic,holder,custom){
     credit.replaceChildren(art.caption+" · ",external(art.attribution,art.url)," · ",art.shared?external("CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"):"Public domain");
   }
   const display=(i,count,overview=false,moving=false)=>{
-    map.options.onPick=null;
+    delete map.container.dataset.pick;map.options.onPick=null;
     guess.hidden=true;
     frame.removeAttribute("tabindex");
     frame.removeAttribute("aria-label");
@@ -221,6 +221,7 @@ export function voyage(topic,holder,custom){
     frame.tabIndex=0;
     frame.setAttribute("aria-label","Place a pin with a tap or the arrow keys");
     let last;
+    map.container.dataset.pick="place";
     map.options.onPick=pos=>{
       last=pos;
       place(guess,projectRobinson(pos.latitude,pos.longitude));

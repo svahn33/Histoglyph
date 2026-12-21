@@ -1,3 +1,5 @@
+import {subjects,indexLives,screen} from './world.js'
+import {historyLevel} from './eras.js'
 import people from '../data/people.js'
 import facts from '../data/facts.js'
 import {categories,categoryDeck} from './categories.js'
@@ -8,7 +10,6 @@ import {DetailedWorldMap,projectRobinson} from './offline-world-map.js'
 const year=y=>y===0?'c. 1 BC':y<0?-y+' BC':String(y)
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const byName=name=>people.find(p=>p.name===name)
-const ranked=[...people].sort((a,b)=>a.difficulty-b.difficulty)
 const years=p=>year(p.birth_year)+' – '+year(p.death_year)
 const place=q=>[q.name,q.country].filter(Boolean).join(', ')
 function card(p,detail=''){
@@ -94,26 +95,92 @@ function yearNotes(node,y){
     node.innerHTML='<details class="year-notes"><summary>On the calendar · '+matches.length+' events</summary>'+matches.map(({stamp,text})=>`<p><b>${stamp}</b> · ${esc(text)} <a href="https://en.wikipedia.org/wiki/Wikipedia:Selected_anniversaries/${stamp.split(' ').reverse().join('_')}">Source</a></p>`).join('')+'<small>Adapted from Wikipedia contributors · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></details>'
   }).catch(()=>{calendar=null})
 }
+let lifeIndex
 function world(root){
-  root.innerHTML=`<h2>The World in…</h2><p>Explore recorded lifetimes, births and deaths. Use negative years for BC. Early dates can be approximate.</p>
-  <form><input aria-label="Year" type="number" min="-2800" max="2026" value="1492" required><button>Explore year</button><select aria-label="Life events"><option>Alive during the year</option><option>Born</option><option>Died</option></select></form>
-  <input aria-label="Timeline" type="range" min="-2800" max="2026" value="1492"><p role="status"></p><div></div>`
-  const form=root.querySelector('form'),[input,,filter]=form.elements,range=form.nextElementSibling
-  function update(e){
-    e?.preventDefault()
-    if(!input.reportValidity())return
-    const y=+input.value
-    if(!y){range.nextElementSibling.textContent='There is no year zero. Choose −1 or 1.';root.lastChild.replaceChildren();return}
+  lifeIndex??=indexLives(people,facts)
+  const max=new Date().getFullYear()
+  const labels=[...Object.keys(subjects),'Other']
+  root.innerHTML=`<section class="world-screen">
+  <header><div><h2>The World in…</h2><p>Who was alive in your chosen year? Use negative years for BC.</p></div>
+  <div class="year-step"><button aria-label="Previous year">−</button><input aria-label="Year" type="number" min="-2800" max="${max}" value="1492" required><button aria-label="Next year">+</button></div></header>
+  <input aria-label="Timeline" type="range" min="-2800" max="${max}" value="1492">
+  <div class="quick-years">${[-44,1066,1492,1789,1914,1969].map(y=>`<button data-year="${y}">${year(y)}</button>`).join('')}</div>
+  <button class="jump-to-lives">View results ↓</button>
+  <form><div class="screen-fields">
+  <label>Show<select name="event"><option value="alive">Alive in this year</option><option value="birth">Born this year</option><option value="death">Died this year</option></select></label>
+  <label>Difficulty<select name="level"><option value="">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+  <label>Name<input name="person" type="search" placeholder="Search people"></label>
+  <label>Birth or death place<input name="place" type="search" placeholder="Town or country"></label>
+  </div>
+  <fieldset><legend>Categories · match any selected</legend><div class="screen-tags">${labels.map(t=>`<button type="button" aria-pressed="false">${esc(t)} <span></span></button>`).join('')}</div></fieldset>
+  <div class="screen-result"><strong role="status"></strong><select name="sort" aria-label="Sort people"><option value="familiar">Best known first</option><option value="name">Name A–Z</option><option value="oldest">Oldest first</option><option value="youngest">Youngest first</option></select><button type="reset">Clear filters</button></div>
+  </form>
+  <small>Dates can be approximate. Places refer to birth or death, not where people lived that year. Some records only list a town.</small>
+  <div class="calendar-results"></div><div class="world-layout"><div class="screen-list"></div><div class="world-plot"></div></div></section>`
+  const find=s=>root.querySelector(s)
+  const input=find('[aria-label=Year]'),range=find('[type=range]'),form=find('form'),fields=form.elements
+  const buttons=[...root.querySelectorAll('.screen-tags button')]
+  const tags=new Set(),out=find('.screen-list'),plot=find('.world-plot'),status=find('[role=status]'),notes=find('.calendar-results')
+  const jump=find('.jump-to-lives')
+  jump.onclick=()=>find('.screen-result').scrollIntoView({block:'start'})
+  const steps=root.querySelectorAll('.year-step button')
+  function update(){
+    const y=input.valueAsNumber
+    const valid=input.validity.valid&&y!==0
+    input.setAttribute('aria-invalid',String(!valid))
+    jump.disabled=!valid
+    if(!valid){
+      jump.textContent='Choose a year'
+      status.textContent='Choose a year from 2800 BC to '+max+', excluding zero.'
+      notes.replaceChildren();out.replaceChildren();plot.replaceChildren()
+      return
+    }
     range.value=y
-    const hits=ranked.filter(p=>[p.birth_year<=y&&p.death_year>=y,p.birth_year===y,p.death_year===y][filter.selectedIndex])
-    range.nextElementSibling.textContent=year(y)+' · '+hits.length+' people in the collection'
-    const death=filter.selectedIndex===2
-    root.lastChild.innerHTML='<div></div>'+plotted(hits.map(p=>[p,death?p.death_place:p.birth_place]),death?'Places of death':'Birthplaces · not necessarily where people lived in '+year(y))+'<div></div>'
-    yearNotes(root.lastChild.firstChild,y)
-    list(root.lastChild.lastChild,hits.map(p=>card(p)))
+    steps[0].disabled=y===+input.min;steps[1].disabled=y===max
+    for(const button of root.querySelectorAll('[data-year]'))button.setAttribute('aria-pressed',String(+button.dataset.year===y))
+    const event=fields.namedItem('event').value
+    const {hits,counts}=screen(lifeIndex,{year:y,event,level:fields.level.value,name:fields.person.value,place:fields.place.value,tags:[...tags],sort:fields.sort.value})
+    buttons.forEach((b,i)=>{
+      const tag=labels[i]
+      b.setAttribute('aria-pressed',String(tags.has(tag)))
+      b.lastChild.textContent=counts[tag]||0
+      b.disabled=!counts[tag]&&!tags.has(tag)
+    })
+    const total=hits.length+(hits.length===1?' person':' people')
+    status.textContent=year(y)+' · '+total
+    jump.textContent='View '+total+' ↓'
+    if(notes.firstChild?.dataset.year!==String(y)){
+      const block=document.createElement('div')
+      block.dataset.year=y
+      notes.replaceChildren(block)
+      yearNotes(block,y)
+    }
+    const death=event==='death'
+    plot.innerHTML=plotted(hits.map(p=>[p,death?p.death_place:p.birth_place]),death?'Places of death':'Birthplaces')
+    if(!hits.length){out.textContent='No matches. Try another year or clear the filters.';return}
+    list(out,hits.map(p=>{
+      const level=historyLevel(p)
+      const age=y-p.birth_year
+      const detail=event!=='alive'?'':age===0?' · Born this year':' · Age ≈ '+age
+      return card(p,level[0].toUpperCase()+level.slice(1)+detail)
+    }))
   }
-  range.oninput=()=>{input.value=range.value;update()}
-  form.onsubmit=filter.onchange=update
+  function change(y){input.value=y;update()}
+  steps.forEach((b,i)=>b.onclick=()=>{
+    const delta=i?1:-1
+    change(Math.min(max,Math.max(+input.min,(+input.value+delta)||delta)))
+  })
+  for(const button of root.querySelectorAll('[data-year]'))button.onclick=()=>change(+button.dataset.year)
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    const tag=labels[i]
+    if(tags.has(tag))tags.delete(tag);else tags.add(tag)
+    update()
+  })
+  input.oninput=update
+  range.oninput=()=>change(+range.value||(+input.value<0?1:-1))
+  form.oninput=update
+  form.onsubmit=e=>{e.preventDefault();update()}
+  form.onreset=()=>{tags.clear();queueMicrotask(update)}
   update()
 }
 const chains=[
@@ -178,10 +245,10 @@ function eventGame(root){
   function round(){
     const [when,title,latitude,longitude,answer,info]=deck[results.length]
     prompt.innerHTML='<small>Event '+(results.length+1)+' of 5 · '+score+' points</small><h2>'+when+' · '+title+'</h2>'
-    guess=null;map.clearMarkers();map.zoomToRegion('world',false);map.options.onPick=select
+    guess=null;map.clearMarkers();map.zoomToRegion('world',false);map.container.dataset.pick="place";map.options.onPick=select
     action.textContent='Check pin';action.disabled=true;status.textContent='Tap the map or use the arrow keys.'
     action.onclick=()=>{
-      map.options.onPick=null
+      delete map.container.dataset.pick;map.options.onPick=null
       const target={latitude,longitude,type:'birth',year:'Answer',label:answer}
       const km=Math.round(distance(guess,target)),points=Math.round(100*Math.exp(-km/1600))
       score+=points
