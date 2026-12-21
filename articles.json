@@ -1,7 +1,7 @@
 [
   {
     "slug": "napoleon-two-islands",
-    "topic": "Power",
+    "topic": "Historical Footsteps",
     "title": "Why Napoleon could escape Elba but not St Helena",
     "standfirst": "Napoleon sailed from Elba with an army. On St Helena, even a walk could mean an escort. What changed between his two exiles?",
     "image": "assets/articles/napoleon.jpg",
@@ -27,8 +27,54 @@
     "body": "On 1 March 1815, Napoleon landed on a beach at Golfe-Juan in the south of France. On 20 March he was back in the Tuileries Palace in Paris. Put those two dates next to each other on a calendar. In less than three weeks, a man sent into exile had made himself emperor again.\n\nIt is tempting to look for the flaw in the plan on a map. Find Elba, off the coast of Tuscany. Now find Corsica, the island where Napoleon was born. On a map of Europe you may have to zoom in to separate them. Elba placed Napoleon within a familiar stretch of the Mediterranean, with shipping routes leading in several useful directions.\n\n## An emperor with an island to govern\n\nThe settlement of 1814 left Napoleon in an extraordinary position. He had lost his empire but retained sovereignty over Elba. The island was a little state of his own. He could give orders, organise a household and make plans. For someone hoping to leave, authority was a useful possession.\n\nEven so, a successful crossing was only the first part of an escape. The decisive question was what would happen on the mainland. If the soldiers sent to intercept Napoleon had stopped him, the short distance from Elba would be a footnote. Instead, men rallied to him as he travelled north. Louis XVIII left Paris. A voyage had turned into a change of government.\n\n## Moving the prison into the Atlantic\n\nAfter Waterloo in June 1815, the British had the benefit of a particularly convincing demonstration of what could go wrong. This time Napoleon would live on St Helena, a British possession in the South Atlantic. He would be a captive.\n\nZoom out from St Helena until the coasts of both Africa and South America come into view. Now consider what a second escape would require. Napoleon would need access to a vessel capable of a long ocean passage, supplies, a crew prepared to take the risk and somewhere willing to receive him. He could no longer count on issuing orders to the people responsible for the island.\n\nHe spent most of his remaining years at Longwood House and died on St Helena on 5 May 1821.\n\n## What the painting leaves out\n\nLook again at the figure in the painting above. Haydon shows a solitary man at the edge of the land. The composition makes the ocean look like the entire explanation for his captivity. Missing from the scene are the people who controlled movement on and off the island.\n\nTry drawing the journey with three pins. Corsica gives you a birthplace. St Helena gives you a death place. Add Elba in between and the meaning of that last pin changes. It marks the second attempt to solve a problem that the first island had left very much alive."
   },
   {
+    "slug": "franklin-ice",
+    "topic": "Historical Mysteries",
+    "title": "Where did Franklin’s ships go after the crews left?",
+    "standfirst": "A written record puts two ships in the ice off King William Island. Their wrecks tell us the voyage of the ships continued.",
+    "image": "assets/articles/franklin.jpg",
+    "alt": "An engraving of HMS Terror and HMS Erebus",
+    "credit": "British expedition ships, 1845 · Public domain",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Franklin_Expedition_1845_-_HMS_Terror_-_Erebus.jpg",
+    "author": "Histoglyph",
+    "date": "2026-12-21",
+    "sources": [
+      [
+        "Parks Canada · Franklin’s 1845 expedition and route maps",
+        "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition"
+      ],
+      [
+        "Parks Canada · Wrecks of HMS Erebus and HMS Terror",
+        "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks"
+      ]
+    ],
+    "body": "Draw a dot on a map for the place where a crew abandons a ship. Now draw a second dot for the place where the ship sinks. At an ordinary harbour the two marks might almost touch. In the Canadian Arctic, the ice itself can move.\n\n## A date in the ice\n\nSir John Franklin sailed from England in May 1845 in search of a Northwest Passage. After a supply ship turned back from Greenland, 129 men continued aboard HMS Erebus and HMS Terror. They spent their first Arctic winter at Beechey Island.\n\nBy September 1846 the ships were caught in ice northwest of King William Island. A written record left by the expedition reports that the crews abandoned the ships on 22 April 1848. It fixes a moment in the story with unusual precision. It cannot tell us what happened aboard either ship the following week.\n\n## Two more points on the chart\n\nInuit accounts preserved knowledge of ships and survivors in the region. Inuit knowledge played an important part in the modern search. Erebus was found in 2014 and Terror in 2016, both south of the area where the ships were abandoned.\n\nThe wrecks establish that the ships moved. Did ice carry them all the way? Did anyone return to sail one of them for part of the distance? Those questions ask for different kinds of evidence. A model of ice movement might show that drifting was possible. An entry in a dated logbook could place a person on board. Neither would necessarily explain the journey of the other ship."
+  },
+  {
+    "slug": "st-helena-then-now",
+    "topic": "Then & Now",
+    "title": "Two ways to see St Helena",
+    "standfirst": "A sea chart and an orbital photograph show the same island. Only one was designed to help a ship approach it.",
+    "image": "assets/articles/st-helena.jpg",
+    "alt": "Historical sea chart of St Helena",
+    "credit": "Thornton · Public domain",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Thornton,_St_Helena.jpg",
+    "author": "Histoglyph",
+    "date": "2026-12-21",
+    "sources": [
+      [
+        "NASA · Orbital photograph of St Helena",
+        "https://commons.wikimedia.org/wiki/File:Jamestown_sv._Helena-E-14910.JPG"
+      ],
+      [
+        "Historical chart · Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:Thornton,_St_Helena.jpg"
+      ]
+    ],
+    "body": "Start at the edge of the chart. Imagine arriving after weeks at sea. You need to recognise a headland, judge your approach and decide where to anchor. The outline of the island matters to you long before you can see any detail of its interior.\n\n## Look inland\n\nSwitch to the view from orbit. Follow the ridges towards the coast and look for the narrow valleys that break through them. A short journey measured in a straight line on the chart begins to look rather different on the ground.\n\nThe pictures have different orientations and scales. A difference in outline alone is no evidence that the coastline has changed. Look instead at the choices behind each picture. A chart maker can name a bay, emphasise a landmark or leave a hillside blank. A camera can record the shadow of a ridge, but it cannot tell a captain what the bay is called.\n\n## An island as a prison\n\nWhen Napoleon arrived in 1815, the sea separated him from Europe. The terrain shaped the much smaller world of his daily movements. Try reading the chart a second time from the perspective of someone who wants to leave. Which routes to the water would you want to know about?"
+  },
+  {
     "slug": "titanic-last-port",
-    "topic": "Daily life",
+    "topic": "Historical Footsteps",
     "title": "The two hours Titanic spent off Ireland",
     "standfirst": "On 11 April 1912, passengers leaving Titanic crossed paths with people just beginning their Atlantic journey. The ship never needed to come alongside the quay.",
     "image": "assets/weekly/ship5.jpg",
@@ -48,5 +94,78 @@
       ]
     ],
     "body": "If you had stood on the quay at Queenstown on the morning of 11 April 1912, the most important ships in front of you might have been two small steamers called Ireland and America.\n\nTitanic was arriving from Cherbourg. At about 11.30 in the morning she dropped anchor off Roches Point, outside the harbour. The passengers waiting in Queenstown, now Cobh, still had a sea journey to make before they could set foot on the liner.\n\n## A port in two places\n\nThe two steamers were tenders. Their job was to bridge the gap between the quay and the ship. Titanic Belfast records 123 passengers joining the liner at this stop. Consider what that meant for someone travelling with luggage. First came the departure from land, then a short crossing, then a second boarding alongside a much larger vessel.\n\nVendors also made the trip out in small boats. They brought local goods, including lace, to sell to people aboard. For a couple of hours the anchorage became a little extension of the town’s commercial life.\n\n## The photographer going the other way\n\nSeven passengers left Titanic at Queenstown. One of them was Francis Browne, who had been photographing life aboard during the short journey from Southampton. He took his photographs ashore with him.\n\nIt is easy to look at an image of the voyage and think only about where the camera was when the shutter opened. For these photographs, the next journey mattered just as much. The photographer and his exposed film had to leave the ship. A short ticket, ending in Ireland, helped preserve a record of what the liner looked like in use.\n\n## The last small crossing\n\nAt about 1.30 in the afternoon the tenders were called back. Titanic headed for the open Atlantic. The people aboard the smaller vessels turned towards the familiar shoreline.\n\nA line on a route map usually joins Southampton, Cherbourg, Queenstown and New York. Zoom in on that third dot and the line breaks into several journeys. For 123 passengers it was a beginning. For Browne it was the end of his ticket. For the tender crews it was a trip out and back, completed before the afternoon was over."
+  },
+  {
+    "slug": "keeping-time-at-sea",
+    "topic": "Discovery",
+    "title": "How a clock could put a ship on the map",
+    "standfirst": "Imagine it is noon on deck, but the ship’s timekeeper says two in the afternoon. Those two hours tell you something surprisingly precise about where you are.",
+    "image": "assets/weekly/cook4.jpg",
+    "alt": "Two sailing ships off the coast of Tahiti",
+    "credit": "Resolution and Discovery off Tahiti · Royal Museums Greenwich · Public domain",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:%27Resolution%27_and_%27Discovery%27_off_the_coast_of_Tahiti_RMG_D2537_%28cropped%29.tiff",
+    "author": "Histoglyph",
+    "date": "2026-12-21",
+    "sources": [
+      [
+        "Royal Museums Greenwich · What is longitude?",
+        "https://www.rmg.co.uk/stories/time/what-longitude"
+      ],
+      [
+        "Royal Museums Greenwich · Kendall’s K1 timekeeper (PDF)",
+        "https://www.rmg.co.uk/sites/default/files/import/media/pdf/K1.pdf"
+      ],
+      [
+        "Captain Cook Society · The third voyage",
+        "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage"
+      ]
+    ],
+    "body": "Stand on the deck of a ship with no land in sight. You have a clock set to the time at your departure port. You also have the Sun. If the voyage is going well, these two ways of telling the time will increasingly disagree.\n\nA navigator trying to find longitude wants to know how far east or west the ship has travelled. The useful thing about a clock is that it can carry the time of a place the crew can no longer see.\n\n## Two noons on one deck\n\nImagine a simplified case. Your reference port is on the Greenwich meridian. You observe the Sun reaching its highest point for the day. It is local noon. The clock keeping reference time reads 2 pm.\n\nAt Greenwich the Sun passed its highest point two hours ago. Your noon came later, so you are west of Greenwich. Earth turns through 360 degrees in 24 hours, or 15 degrees an hour. Two hours put you at roughly 30 degrees west.\n\nTry moving the hands back to 10 am instead. Now your local noon arrives before the one at Greenwich. The same calculation puts you 30 degrees east. The arithmetic is identical. The order in which the two places reach noon decides which side of the map you are on.\n\n## A four-minute mistake\n\nSuppose the clock has gained four minutes since you left. At 15 degrees per hour, those four minutes introduce an error of one whole degree of longitude. On the equator that amounts to about 111 kilometres. Closer to the poles the same degree covers less ground because the lines of longitude converge.\n\nReal navigators had to account for other complications, including the difference between time measured by the Sun and the uniform time kept by a clock. But this simple example explains why a timekeeper that seemed perfectly serviceable at home might be alarming on a long voyage.\n\n## Could another maker build one?\n\nAfter John Harrison’s H4 had been tested at sea, the Board of Longitude commissioned the watchmaker Larcum Kendall to reproduce it. His copy, known as K1, sailed with James Cook on his second voyage around the world.\n\nIt was a practical question of enormous importance. If only one individual could make one exceptional instrument, how many ships could benefit? A second maker’s successful copy offered evidence that the solution could travel beyond the workshop where it began."
+  },
+  {
+    "slug": "hampton-court-kitchens",
+    "topic": "Daily life",
+    "title": "How do you feed Henry VIII’s court?",
+    "standfirst": "Follow a joint of meat through Hampton Court and the palace begins to look like a carefully organised system of hot rooms, cold passages and queues.",
+    "image": "assets/portraits/person-henry-viii.jpg",
+    "alt": "Henry VIII in a richly embroidered doublet",
+    "credit": "After Hans Holbein the Younger · Public domain",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg",
+    "author": "Histoglyph",
+    "date": "2026-12-21",
+    "sources": [
+      [
+        "Historic Royal Palaces · Henry VIII’s Kitchens",
+        "https://www.hrp.org.uk/hampton-court-palace/whats-on/henry-viiis-kitchens/"
+      ],
+      [
+        "Historic Royal Palaces · The story of Hampton Court Palace",
+        "https://www.hrp.org.uk/hampton-court-palace/history-and-stories/the-story-of-hampton-court-palace/"
+      ]
+    ],
+    "body": "At Hampton Court, the room you would least want to stand in with a tray of fresh provisions might be the one most visitors associate with Tudor cooking. An enormous fire is excellent for roasting meat. It is a dreadful neighbour for food that needs to keep cool.\n\nThe kitchens of Henry VIII’s palace make more sense if you follow the ingredients instead of the king.\n\n## A route through the palace\n\nA delivery began with an inspection. Clerks checked the goods and directed them to the departments that needed them. A joint of beef or mutton might go first to the Boiling House. Cooks there also prepared stews and the fillings for pies.\n\nBetween the Boiling House and the Great Kitchens lies a narrow passage called Fish Court. Historic Royal Palaces identifies it as one of the coldest places in the building. Storerooms and smaller kitchens opened onto this comparatively cool space.\n\nThink about the advantage of that arrangement. A cook could work on a complicated dish away from the fiercest heat and still be close to the people tending the fires. The route from one temperature to another was built into the floor plan.\n\n## Three people in charge of the roast\n\nEven the apparently simple instruction to roast the meat raises a question. Who was going to eat it? Three master cooks oversaw roasting, with separate responsibilities for the king, the queen and the wider court. Rank shaped the work long before a dish reached the table.\n\nFinished dishes went to the Serving Place for their final preparation. From there, the problem became one of timing. A hot joint waiting in a queue is cooling down, however magnificent the room at the end of its journey.\n\n## A second sitting\n\nUp to 600 members of the court could eat in the Great Hall across two sittings, twice a day. Imagine arriving with the second group. Your meal depended on the first group finishing, places being cleared and another wave of food reaching the hall.\n\nThat is a useful way to read a palace plan. Find the Great Hall, then trace a route back towards the kitchens. Every turn on that route represents a journey someone had to make repeatedly, carrying the cost of royal hospitality in their hands."
+  },
+  {
+    "slug": "collins-lunar-rendezvous",
+    "topic": "Discovery",
+    "title": "The astronaut behind the camera",
+    "standfirst": "A photograph of the lunar module above the Moon tells the story of Michael Collins and the manoeuvre that had to work before anyone could go home.",
+    "image": "assets/weekly/moon5.jpg",
+    "alt": "The lunar module above the Moon with Earth in the distance",
+    "credit": "NASA · Apollo 11, AS11-44-6643 · Public domain",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Earth,_Moon_and_Lunar_Module,_AS11-44-6643_c.jpg",
+    "author": "Histoglyph",
+    "date": "2026-12-21",
+    "sources": [
+      [
+        "NASA · Apollo 11, the journey home",
+        "https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home/"
+      ],
+      [
+        "NASA · Apollo 11 mission overview",
+        "https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview/"
+      ]
+    ],
+    "body": "Start with the three objects in the photograph. The grey surface below is the Moon. The small blue world in the distance is Earth. Between them hangs a spacecraft with two people inside. One detail is missing. Where is the camera?\n\nIt is travelling around the Moon with Michael Collins in Columbia, the Apollo 11 command module. Neil Armstrong and Buzz Aldrin are approaching in Eagle. By the time the two spacecraft docked, the crews had been apart for nearly 28 hours.\n\n## A destination that would not stay still\n\nA familiar map of the mission shows a line from Earth to the Moon and back. The most delicate meeting on the return trip happened on a much smaller scale. Eagle had to lift off from the surface and reach a vehicle already moving rapidly overhead.\n\nImagine arranging to meet a train without asking it to stop. Getting to the right stretch of track is one problem. Arriving at the right moment is another. Then imagine having to match its speed closely enough to join the carriages together.\n\nArmstrong and Aldrin used the ascent stage of their lunar module to leave the surface. The lower stage stayed behind. Engine burns brought the ascent stage into a position where the crews could see each other and make their final approach.\n\n## Who did the docking?\n\nLess than four hours after liftoff from the Moon, Armstrong held Eagle steady while Collins manoeuvred Columbia into contact. In the photograph the approaching lunar module draws the eye. During the final docking, the pilot on the camera side of the picture made the move.\n\nOnce the hatches opened, the astronauts transferred equipment, film and boxes of lunar material. They also tried to remove some of the fine dust that had followed the moonwalkers inside. Only after the transfer could the crew discard Eagle and prepare for the journey home together.\n\nLook back at the photograph. Earth tells you where the crew hoped to go. The much smaller gap between Eagle and the camera tells you what they still had to accomplish to get there."
   }
 ]

@@ -12,6 +12,7 @@ const card = p => `<a class="story" href="${path(p)}.html" data-topic="${esc(p.t
 function page(header,title,description,url,image,content){
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/Histoglyph_image.png">
 <title>${esc(title)} | Histoglyph</title>
 <meta name="description" content="${esc(description)}">
 <meta name="google-adsense-account" content="ca-pub-9513558430855383">
@@ -35,13 +36,14 @@ export function render(posts,header){
 <h1>${esc(p.title)}</h1><p>${esc(p.standfirst)}</p>
 By ${esc(p.author)} · ${date} · ${time(p)}</div>
 <figure>${photo(p)}<figcaption>${link(p.imageSource,p.credit)}</figcaption></figure>
-<div class="copy">${body}
+<div class="copy"><div id="fieldwork" data-story="${p.slug}"></div>${body}
+<div id="reader-quiz"></div><script type="module" src="js/fieldwork.js"></script>
 ${p.slug==='napoleon-two-islands'?`<figure><img src="assets/articles/st-helena.jpg" alt="Historical chart of St Helena and its coastline"><figcaption>${link('https://commons.wikimedia.org/wiki/File:Thornton,_St_Helena.jpg','Chart of St Helena · John Thornton · Public domain')}</figcaption></figure>`:''}
 <aside><h2>Sources &amp; further reading</h2>${p.sources.map(([label,url])=>link(url,label)).join('')}</aside></div></article>
 <h2 class="more">Keep reading</h2><div class="stories related">${next.map(card).join('')}</div>`)
   }
   files['articles.html']=page(header,'History articles','Explore history through the places people travelled, governed and called home.','articles',posts[0].image,`
-<div class="press-heading"><h1>Articles</h1><div id="topics" role="group" aria-label="Filter by topic"><button aria-pressed="true">All</button>${[...new Set(posts.map(p=>p.topic))].map(t=>`<button aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>
+<div class="press-heading"><h1>Articles</h1><div id="topics" role="group" aria-label="Filter by topic"><button aria-pressed="true">Latest articles</button>${[...new Set(posts.map(p=>p.topic))].map(t=>`<button aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>
 <div class="stories featured">${posts.map(card).join('\n')}</div>
 <script>
 document.querySelectorAll('#topics button').forEach(button=>button.onclick=()=>{

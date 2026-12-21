@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="rewards.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="atlas-tools.css">
 </head>
 
 <body class="choosing">
@@ -33,7 +34,7 @@
   <main class="game-shell">
     <section id="choose" aria-labelledby="choose-heading">
       <nav class="play-tabs" aria-label="Game modes">
-        <a href="#play">Classic</a><a href="#reverse">Reverse</a><a href="#weekly">Weekly</a><a href="#free">Free Play</a>
+        <a href="#play">Classic</a><a href="#reverse">Reverse</a><a href="#weekly">Weekly</a><a href="#events">Events</a><a href="#free">Free Play</a>
       </nav>
       <div data-view="play">
       <div class="home-intro">
@@ -93,6 +94,10 @@
         </section>
       </section>
       <section id="story-quiz" hidden aria-label="Weekly quiz"></section>
+      <section data-view="events" hidden>
+        <h1>Historical <em>events</em></h1>
+        <div class="atlas-tool" id="event-game"></div>
+      </section>
       <section data-view="free" hidden>
         <div class="home-intro">
           <div>
@@ -128,6 +133,7 @@
           <button data-badges class="trophy">Achievements</button>
           <button data-gallery class="trophy">Portrait collection</button>
         </section>
+        <details id="passport" class="atlas-tool"><summary>History Passport</summary><div></div></details>
         <div class="section-title"><h2>Classic stats &amp; archive</h2></div>
         <p>Choose a level to see your results and replay past challenges.</p>
         <div id="records"></div>
@@ -142,6 +148,9 @@
       </section>
       <section data-view="explore" hidden>
         <h1>Explore <em>history</em></h1>
+      <nav class="tool-nav" aria-label="Explore history"><a href="#explore">This Day in History</a><a href="#nearby">History Around You</a><a href="#year">The World in…</a><a href="#together">Who lived together?</a><a href="#connections">Historical Connections</a></nav>
+      <div class="atlas-tool" id="discover" hidden></div>
+      <div id="day-home">
       <section id="almanac" aria-labelledby="almanac-title" hidden>
         <div class="section-title"><h2 id="almanac-title">This Day in History</h2>
         </div>
@@ -166,6 +175,7 @@
         <footer>Adapted from <a id="day-source">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
       </section>
         <nav class="reading"><a href="field-guide.html">Field guide · Three lives on the map →</a><a href="editorial.html">How we use historical sources →</a></nav>
+        </div>
       </section>
       <noscript>Turn on JavaScript to play. You can still explore the <a href="field-guide.html">field guide</a>.</noscript>
     </section>

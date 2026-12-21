@@ -101,12 +101,13 @@ if(params.get("level")==="weekly"){
   let historyLoaded=false;
   const tabs=document.querySelector(".play-tabs");
   const timer=document.querySelector("#countdown");
-  const routes={categories:"free",training:"free",almanac:"explore",daily:"play"};
+  const tools=["nearby","year","together","connections"];
+  const routes={...Object.fromEntries(tools.map(k=>[k,"explore"])),categories:"free",training:"free",almanac:"explore",daily:"play"};
   function navigate(){
     const hash=location.hash.slice(1);
     const views=[...document.querySelectorAll("[data-view]")];
     const page=practice?"play":views.find(v=>v.dataset.view===(routes[hash]||hash))?.dataset.view||"play";
-    const playing=["play","reverse","weekly","free"].includes(page);
+    const playing=["play","reverse","weekly","free","events"].includes(page);
     for(const view of views)view.hidden=view.dataset.view!==page;
     tabs.hidden=!playing||practice;
     timer.hidden=practice||!["play","reverse"].includes(page);
@@ -119,7 +120,25 @@ if(params.get("level")==="weekly"){
     document.querySelector("#choose").setAttribute("aria-label",heading.textContent);
     document.querySelector("#choose").removeAttribute("aria-labelledby");
     document.title=heading.textContent+" · Histoglyph";
-    if(page==="explore"&&!historyLoaded){
+    const tool=tools.includes(hash)?hash:"explore";
+    document.querySelector("#day-home").hidden=tool!=="explore";
+    document.querySelector("#discover").hidden=tool==="explore";
+    for(const a of document.querySelectorAll(".tool-nav a")){
+      if(a.hash==="#"+tool)a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    }
+    if(["profile","events"].includes(page)||tool!=="explore"){
+      const target=document.querySelector(page==="profile"?"#passport div":page==="events"?"#event-game":"#discover");
+      const key=page==="explore"?tool:page;
+      if(target.dataset.key!==key){
+        target.dataset.key=key;
+        target.textContent="Loading…";
+        import("./atlas-tools.js").then(m=>{if(target.dataset.key===key)m.openTool(key,target)}).catch(e=>{
+          console.error(e);target.textContent="Unable to load. Please refresh the page.";delete target.dataset.key;
+        });
+      }
+    }
+    if(page==="explore"&&tool==="explore"&&!historyLoaded){
       historyLoaded=true;
       import("./almanac.js").then(({showHistory})=>showHistory(now)).then(()=>{
         historyLoaded=!document.querySelector("#almanac").hidden;
