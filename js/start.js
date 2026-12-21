@@ -16,6 +16,7 @@ function saved(key) {
 }
 
 if(params.get("level")==="weekly"){
+  document.body.dataset.mode="weekly";
   await import("./quiz.js");
 } else if (Object.hasOwn(categories,params.get("category")) || params.get("level")==="reverse" || Object.hasOwn(levels,params.get("level"))) {
   document.body.classList.remove("choosing");
@@ -67,11 +68,12 @@ if(params.get("level")==="weekly"){
       list.append(link);
     }
 
-    const {start,title,intro,edition:activeEdition}=quizWeek(now);
+    const {start,title,intro,topic,edition:activeEdition}=quizWeek(now);
     document.querySelector("#quiz-intro").textContent=intro;
     const rows=saved("histoglyph.quiz.v1")[start]||[];
     const weekly=document.querySelector('[data-view="weekly"]');
     weekly.querySelector("h1").textContent=title;
+    if(["moon","ship","cook"].includes(topic))weekly.dataset.topic=topic;
     const shortDate=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
     weekly.querySelector(".week-print strong").textContent=shortDate(start)+" – "+shortDate(shift(start,6));
     for(let i=0;i<7;i++){
@@ -101,13 +103,14 @@ if(params.get("level")==="weekly"){
   let historyLoaded=false;
   const tabs=document.querySelector(".play-tabs");
   const timer=document.querySelector("#countdown");
-  const tools=["nearby","year","together","connections"];
-  const routes={...Object.fromEntries(tools.map(k=>[k,"explore"])),categories:"free",training:"free",almanac:"explore",daily:"play"};
+  const tools=["nearby","year","connections"];
+  const routes={together:"explore",...Object.fromEntries(tools.map(k=>[k,"explore"])),categories:"free",training:"free",almanac:"explore",daily:"play"};
   function navigate(){
     const hash=location.hash.slice(1);
     const views=[...document.querySelectorAll("[data-view]")];
     const page=practice?"play":views.find(v=>v.dataset.view===(routes[hash]||hash))?.dataset.view||"play";
     const playing=["play","reverse","weekly","free","events"].includes(page);
+    document.body.dataset.mode=playing?page:"";
     for(const view of views)view.hidden=view.dataset.view!==page;
     tabs.hidden=!playing||practice;
     timer.hidden=practice||!["play","reverse"].includes(page);

@@ -116,28 +116,6 @@ function world(root){
   form.onsubmit=filter.onchange=update
   update()
 }
-function together(root){
-  root.innerHTML=`<h2>Who lived together?</h2><p>Compare the years of two lives. Sharing a year does not mean they met.</p>
-  <form><input list="names" aria-label="First person" value="Napoleon"><input list="names" aria-label="Second person" value="Jane Austen"><datalist id="names"></datalist><button>Compare</button><button type="button">Surprise me</button></form><div aria-live="polite"></div>`
-  const form=root.querySelector('form'),[a,b,,random]=form.elements
-  for(const p of people)form.querySelector('datalist').append(new Option(p.name,p.name))
-  form.onsubmit=e=>{
-    e?.preventDefault()
-    const pair=[a,b].map(i=>people.find(p=>p.name.toLowerCase()===i.value.trim().toLowerCase()))
-    if(!pair.every(Boolean)||pair[0]===pair[1]){root.lastChild.textContent='Choose two different names from the suggestions.';return}
-    const start=pair.map(p=>p.birth_year),end=pair.map(p=>p.death_year)
-    const lo=Math.min(...start),hi=Math.max(...end),from=Math.max(...start),to=Math.min(...end)
-    root.lastChild.innerHTML=`<h3>${from<=to?'Shared years · '+year(from)+' – '+year(to):'Their lifetimes did not overlap.'}</h3>`+
-      pair.map(p=>`<p>${esc(p.name)} · ${years(p)}</p><div class="life-track"><i style="margin-left:${100*(p.birth_year-lo)/(hi-lo)}%;width:${100*(p.death_year-p.birth_year)/(hi-lo)}%"></i></div>`).join('')+'<div class="life-grid">'+pair.map(p=>card(p)).join('')+'</div>'
-  }
-  random.onclick=()=>{
-    const pick=pool=>pool[Math.floor(Math.random()*pool.length)]
-    const p=pick(ranked.slice(0,100))
-    a.value=p.name;b.value=pick(ranked.filter(q=>q!==p&&q.birth_year<p.death_year&&q.death_year>p.birth_year).slice(0,60)).name
-    form.onsubmit()
-  }
-  form.onsubmit()
-}
 const chains=[
  ['From Athens to Macedon','Socrates','taught','Plato','founded the Academy where this student studied','Aristotle','tutored','Alexander the Great'],
  ['The Tudor court','Henry VIII','married','Anne Boleyn','was the mother of','Elizabeth I of England','reigned during the early career of','William Shakespeare'],
@@ -229,6 +207,6 @@ function eventGame(root){
   start()
 }
 export function openTool(key,target){
-  const show={year:world,nearby,together,connections,profile:passport,events:eventGame}
+  const show={year:world,nearby,connections,profile:passport,events:eventGame}
   show[key](target)
 }

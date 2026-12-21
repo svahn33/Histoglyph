@@ -19,9 +19,6 @@
 .life[open] summary:after{content:"−"}
 .life summary b{font:700 20px/1.2 var(--serif)}
 .life img{height:68px;width:54px;object-fit:cover;object-position:center 25%;border-radius:8px}
-.life-track{border-radius:8px;background:#eee8d8}
-.life-track i{height:14px;display:block;border-radius:8px;background:#196257}
-.life-track:last-of-type i,.life-track~.life-track i{background:#b37731}
 .chain{max-width:640px;margin:16px auto}
 .chain>p{text-align:center;color:#815023;font-weight:bold}
 .stamp summary{font-weight:bold}

@@ -53,7 +53,7 @@ async function openGallery(){
   function render(){
     grid.replaceChildren();
     const list=owned.filter(a=>(!filter.value||a.occupations.includes(filter.value))&&(!get("grade").value||medals[p.cards.get(a.id)]===get("grade").value));
-    if(!list.length)grid.textContent=owned.length?"No matching portraits.":"Play Classic or Reverse to unlock your first portrait.";
+    if(!list.length)grid.textContent=owned.length?"No matching portraits.":"Play Classic or Twin Pins to unlock your first portrait.";
     for(const a of list){
       const card=document.createElement("details");
       const grade=medals[p.cards.get(a.id)];

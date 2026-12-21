@@ -28,7 +28,7 @@ const requested=new URLSearchParams(location.search).get("date");
 const date=category||drill||reverse?now:weekly?theme.start:Array.from({length:35},(_,i)=>shift(now,-i)).includes(requested)?requested:now;
 const practice=!weekly&&date!==now;
 const number=Math.round((Date.parse(date)-Date.parse("2026-01-01"))/86400000)+1;
-const label=reverse?"Reverse · "+reverseLevel[0].toUpperCase()+reverseLevel.slice(1):category?categories[key][0]:weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
+const label=reverse?"Twin Pins · "+reverseLevel[0].toUpperCase()+reverseLevel.slice(1):category?categories[key][0]:weekly?theme.title:mode[0].toUpperCase()+mode.slice(1);
 let rounds=category?category.people:drill?trainingDeck(people,mode):reverse?reverseRound(people,date,reverseLevel):weekly?weeklyChallenge(people,date):challenge(people,date,mode);
 const roundCount=rounds.length;
 const dailyKey=reverse?reverseKey(reverseLevel):weekly?"histoglyph.weekly.v1":dailyKeyFor(mode);
@@ -100,18 +100,20 @@ const gameSummaryMainDetail = el("game-summary-main-detail");
 const gameSummaryCorrect = el("game-summary-correct");
 const gameSummaryAccuracy = el("game-summary-accuracy");
 const gameSummaryMode = el("game-summary-mode");
+document.body.dataset.mode=reverse?"reverse":category||drill?"free":weekly?"weekly":"play";
+document.title=(reverse?"Twin Pins":category?"Free Play · "+label:drill?"Training · "+label:"Classic · "+label)+" | Histoglyph";
 const gameSummaryHints = el("game-summary-hints");
 const playAgainButton = el("play-again-button");
 const worldMap = new DetailedWorldMap(el("game-map"));
 const pinGame=reverse?reverseControls(worldMap,row=>finish(row.score>0,row)):null;
 if(reverse){
   document.body.classList.add("reverse-mode");
-  document.querySelector(".atlas-heading h1").textContent="Reverse Histoglyph";
+  document.querySelector(".atlas-heading h1").textContent="Twin Pins";
   el("reverse-play").hidden=false;
   worldMap.maximumScale=18;
   const chooser=document.createElement("nav");
   chooser.className="reverse-options";
-  chooser.setAttribute("aria-label","Reverse difficulty");
+  chooser.setAttribute("aria-label","Twin Pins difficulty");
   for(const level of ["easy","medium","hard"]){
     const link=document.createElement("a");
     link.href="?level=reverse&difficulty="+level;
@@ -421,7 +423,7 @@ function showGameOver() {
   const correctAnswers = results.filter(r => r.correct).length;
   const hintsUsed = results.reduce((n,r)=>n+(r.portraitStage||0)+(r.hints??Number(!!r.hint)),0);
   const accuracy = correctAnswers * 20;
-  const kind=weekly?"Weekly":category?"Category":reverse?"Reverse":"Classic";
+  const kind=weekly?"Weekly":category?"Category":reverse?"Twin Pins":"Classic";
   el("game-summary-title").textContent=weekly?label:category?label+" · Results":kind+" · Results";
   gameSummaryCollection.textContent=weekly?"Week of "+date+" · Weekly challenge":date+" · "+(reverse?label:"Classic · "+label);
   gameSummaryMessage.textContent = endMessage(accuracy);
@@ -579,6 +581,7 @@ if(category||weekly||reverse||drill){
 }
 if(drill){
   document.body.classList.add("drill");
+  document.querySelector(".atlas-heading h1").textContent="Training";
   el("gallery-open").textContent="Collection";
   const nav=document.querySelector("#training nav");
   nav.querySelector('[href*="level='+mode+'&"]').setAttribute("aria-current","page");
@@ -595,7 +598,7 @@ if(category){
   document.querySelector("#rules p").textContent="Guess five "+label.toLowerCase()+" from the dates and map pins. Your score is separate from daily play. No XP, streaks or collection rewards are awarded.";
   document.querySelector("#rules p:last-child").textContent="Choose Play five more for another round or switch categories after the results.";
 }
-collectionBreadcrumb.textContent=category?"Category challenge":drill?"Training · "+label:weekly?"Weekly · "+label:(reverse?"":"Classic · ")+label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+collectionBreadcrumb.textContent=category?"Free Play · Category":drill?"Free Play · Training · "+label:weekly?"Weekly · "+label:(reverse?"":"Classic · ")+label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
 if(!category&&!weekly&&!reverse&&!drill)setupArchive(practice?daily:historyLog,practice?historyLog:training,now,date,mode);
 updateScore();
 startRound().catch(handleError);

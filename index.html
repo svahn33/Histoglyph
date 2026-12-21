@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" type="image/png" href="assets/Histoglyph_image.png">
   <link rel="apple-touch-icon" href="assets/Histoglyph_image.png">
-  <meta name="description" content="Guess five people from their birthplaces, places of death and dates. Play the daily history quiz, place pins in Reverse or practise with free hints.">
+  <meta name="description" content="Guess five people from their birthplaces, places of death and dates. Play the daily history quiz, place pins in Twin Pins or practise with free hints.">
   <meta name="google-adsense-account" content="ca-pub-9513558430855383">
   <link rel="canonical" href="https://histoglyph.com/">
   <link rel="stylesheet" href="journal.css">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="rewards.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="atlas-tools.css">
+  <link rel="stylesheet" href="modes.css">
 </head>
 
 <body class="choosing">
@@ -34,12 +35,12 @@
   <main class="game-shell">
     <section id="choose" aria-labelledby="choose-heading">
       <nav class="play-tabs" aria-label="Game modes">
-        <a href="#play">Classic</a><a href="#reverse">Reverse</a><a href="#weekly">Weekly</a><a href="#events">Events</a><a href="#free">Free Play</a>
+        <a href="#play">Classic</a><a href="#reverse">Twin Pins</a><a href="#weekly">Weekly</a><a href="#events">Events</a><a href="#free">Free Play</a>
       </nav>
       <div data-view="play">
       <div class="home-intro">
         <div>
-          <div class="turn">Life &amp; Death Map</div>
+          <div class="turn">Classic · Daily portraits</div>
           <h1 id="choose-heading">Who <em>is it?</em></h1>
           <p>Guess the historical figure from two dates and two map pins.</p>
           <p><strong class="born-key">Birthplace</strong> &nbsp; <strong class="died-key">Place of death</strong> &nbsp; <a href="how-it-works.html">How to play</a></p>
@@ -60,8 +61,8 @@
       <section data-view="reverse" hidden>
         <div class="home-intro">
           <div>
-            <div class="turn">Reverse · Life &amp; Death Map</div>
-            <h1>Place the <em>pins</em></h1>
+            <div class="turn">Daily map challenge</div>
+            <h1>Twin <em>Pins</em></h1>
             <p>We give you the name and portrait. Mark where each person was born and where they died.</p>
             <p><strong class="born-key">Birthplace</strong> &nbsp; <strong class="died-key">Place of death</strong> &nbsp; <a href="./#help">How to play</a></p>
           </div>
@@ -72,12 +73,12 @@
         </div>
         <div class="section-title"><h2>Daily challenge</h2><span class="turn" id="reverse-date"></span></div>
         <p class="mode-copy">Five people, ten pins. The closer you get, the more you score.</p>
-        <nav id="reverse-levels" class="reverse-options" aria-label="Reverse difficulty"></nav>
+        <nav id="reverse-levels" class="reverse-options" aria-label="Twin Pins difficulty"></nav>
       </section>
       <section data-view="weekly" hidden>
         <div class="home-intro">
           <div>
-            <div class="turn">Weekly challenge</div><h1></h1>
+            <div class="turn">Weekly · Expedition</div><h1></h1>
             <p id="quiz-intro"></p>
             <p>Ten questions · <strong>75 XP</strong> per correct answer<br>A new quiz every Monday.</p>
           </div>
@@ -95,13 +96,13 @@
       </section>
       <section id="story-quiz" hidden aria-label="Weekly quiz"></section>
       <section data-view="events" hidden>
-        <h1>Historical <em>events</em></h1>
+        <div class="event-banner"><div class="turn">Events · Map quiz</div><h1>Historical <em>events</em></h1></div>
         <div class="atlas-tool" id="event-game"></div>
       </section>
       <section data-view="free" hidden>
         <div class="home-intro">
           <div>
-            <div class="turn">Free play</div>
+            <div class="turn">Free Play · Practice &amp; categories</div>
             <h1>Play <em>your way</em></h1>
             <p>Practise at your own pace or pick a favourite subject for a five-person quiz.</p>
             <p>Play as often as you like. Your daily streak and XP stay unchanged.</p>
@@ -142,13 +143,13 @@
       </section>
       <section data-view="help" hidden>
         <h1>How to <em>play</em></h1>
-        <p>Classic and Reverse refresh daily at local midnight. In Classic, identify five people from dates and map pins. In Reverse, place both pins for each portrait. Each pair earns up to 100 points.</p>
+        <p>Classic and Twin Pins refresh daily at local midnight. In Classic, identify five people from dates and map pins. In Twin Pins, place both pins for each portrait. Each pair earns up to 100 points.</p>
         <button class="launch" id="show-rules">Rules &amp; sound</button>
         <nav class="reading"><a href="how-it-works.html">Game guide →</a><a href="about.html">About Histoglyph →</a><a href="editorial.html">Historical sources →</a><a href="about.html#contact">Contact →</a></nav>
       </section>
       <section data-view="explore" hidden>
         <h1>Explore <em>history</em></h1>
-      <nav class="tool-nav" aria-label="Explore history"><a href="#explore">This Day in History</a><a href="#nearby">History Around You</a><a href="#year">The World in…</a><a href="#together">Who lived together?</a><a href="#connections">Historical Connections</a></nav>
+      <nav class="tool-nav" aria-label="Explore history"><a href="#explore">This Day in History</a><a href="#nearby">History Around You</a><a href="#year">The World in…</a><a href="#connections">Historical Connections</a></nav>
       <div class="atlas-tool" id="discover" hidden></div>
       <div id="day-home">
       <section id="almanac" aria-labelledby="almanac-title" hidden>
@@ -294,13 +295,13 @@
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2>Portrait collection</h2>
     <div class="meter" id="gallery-progress"></div><small id="rank-next"></small>
-    <p>Reverse earns ×1 XP. Weekly quizzes earn 75 XP per correct answer. Classic points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
+    <p>Twin Pins earns ×1 XP. Weekly quizzes earn 75 XP per correct answer. Classic points earn XP ×1 on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
     <p>Earn gold for 100 points, silver for 70–99 and bronze for 1–69. Your best medal stays. Select a portrait for its story.</p>
     <strong id="counts"></strong>
     <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>
     <div id="cards"></div>
   </dialog>
-  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. Reverse has three independent daily levels. In Reverse, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In Classic, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
+  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. Twin Pins has three independent daily levels. In Twin Pins, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In Classic, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>Each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
 
   <footer class="site-footer journal-footer"><a href="/">© 2026 Histoglyph</a><nav aria-label="Site information"><a href="how-it-works.html">How to play</a>
 <a href="field-guide.html">Field guide</a>
