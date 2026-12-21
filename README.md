@@ -150,3 +150,17 @@ domain according to their Wikimedia Commons file pages. Keep the image order,
 questions and js/voyage.js legs in sync. Lines are approximate links through
 selected waypoints, not exact tracks. Null waypoints break a path, including
 at the international date line. The Apollo diagram is schematic. The studio generates schematic lines from the selected stops.
+
+## Articles
+
+Open `/article-studio.html` on the site to write in English with Swedish controls.
+Text drafts stay in the current browser. Re-select the image after a reload.
+Preview, download the ZIP, extract it and upload its contents together to the
+repository root. Review the diff before committing. The first story is featured.
+The displayed date does not schedule publication. Use one editor at a time and
+wait for deployment before generating another package from the live site.
+
+To edit existing stories, update `articles.json` and run `node tools/articles.mjs`
+from the repository root. Also regenerate after changing the main navigation.
+Separate paragraphs and ## headings with blank lines. Include image attribution,
+rights information and HTTPS sources. Review facts and permissions before release.

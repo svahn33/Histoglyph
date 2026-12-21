@@ -1,0 +1,29 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Artikelverkstad | Histoglyph</title>
+<style>
+body{background:#f5f2e9;color:#123a3c;font:16px/1.5 Arial;margin:4vw auto;width:min(92%,780px)}
+h1{font: bold 40px Georgia}a{color:inherit}label{display:block;font-weight:bold;margin:16px 0}
+input,textarea,button{box-sizing:border-box;font:inherit;padding:12px;border:1px solid #bec9c0;border-radius:8px;width:100%}
+button{color:white;background:#123a3c;cursor:pointer;margin:6px 0}
+iframe{width:100%;height:75vh;border:0}output{color:#8f340f}
+</style></head><body>
+<a href="articles.html">← Articles</a><h1>Artikelverkstad</h1>
+<p>Skriv på engelska. Texten sparas i den här webbläsaren. Välj bilden igen om du laddar om sidan. Inget publiceras automatiskt.</p>
+<form>
+<label>Rubrik<input required name="title"></label>
+<label>Ämne<input required name="topic" list="topics"></label><datalist id="topics"></datalist>
+<label>Författare<input required name="author" value="Histoglyph"></label>
+<label>Publiceringsdatum<input required name="date" type="date"></label>
+<label>Ingress<textarea required name="standfirst" rows="3"></textarea></label>
+<label>Artikeltext<textarea required name="body" rows="14" placeholder="Lämna en tom rad mellan stycken. Skriv ## före en mellanrubrik på en egen rad med tom rad ovanför och under."></textarea></label>
+<label>Omslagsbild som du får använda<input required name="picture" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Bildbeskrivning<input required name="alt"></label>
+<label>Fotograf eller konstnär och licens<input required name="credit"></label>
+<label>Länk till bildkällan<input name="imageSource" type="url" required placeholder="https://…"></label>
+<label>Källor, en per rad<textarea name="sources" rows="3" required placeholder="Namn på källan | https://…"></textarea></label>
+<button>Förhandsvisa artikeln</button>
+<button value="zip">Hämta publiceringspaket</button>
+<output role="status"></output></form>
+<p>Packa upp filen och dra alla filerna till <a href="https://github.com/svahn33/Histoglyph/upload/main" target="_blank" rel="noopener">GitHub</a>. Kontrollera ändringarna och välj ”Commit changes”. Nyaste artikeln blir huvudartikel direkt, oavsett datum. Vänta tills den syns på sajten innan du skapar nästa paket.</p>
+<iframe hidden sandbox title="Förhandsvisning"></iframe>
+<script type="module" src="js/article-studio.mjs"></script></body></html>
