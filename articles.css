@@ -70,3 +70,5 @@ figcaption{font-size:13px;margin:9px 0;line-height:1.5}
 .chart i{position:absolute;height:5px;width:5px;border-radius:50%;background:#a03227;border:0.6px solid white;box-shadow:0 0 0 1px #8f251e66;transform:translate(-50%,-50%)}
 @media(prefers-reduced-motion:no-preference){.chart{transition:transform .65s ease}.chart i{transition:left .65s ease,top .65s ease}}
 @media(min-width:941px){.stories:not(.related){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.featured .story:first-child img.fraterns-pojkar{object-fit:contain;background:#172522}
+.story img.fraterns-pojkar{object-position:center 36%}
