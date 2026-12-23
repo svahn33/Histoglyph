@@ -111,7 +111,7 @@ export function trainingDeck(people,mode,lastId){
   return deck;
 }
 
-// XP, medals and historical statistics use a common scale of 100 per person.
+// Historical statistics and personal bests use a common scale of 100 per person.
 export function shownPoints(row){return row.easyVersion?row.easyScore:points(row)}
 export function shownTotal(rows){return rows.reduce((sum,row)=>sum+shownPoints(row),0)}
 export function maximum(rows){return rows[0]?.easyVersion?5000:500}

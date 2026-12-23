@@ -1,7 +1,6 @@
+import {personalBest,bestLabel,finishBest} from "./best.js";
 import {quizWeek,originalQuestions,choices,editions} from "./expeditions.js";
 import {today,watchDay,total} from "./daily.js";
-import {badges} from "./badges.js";
-import {logs} from "./gallery.js";
 import {readLog} from "./records.js";
 import {distance} from "./discovery.js";
 import {compileJourney} from "./journey-format.js";
@@ -42,6 +41,7 @@ function link(text,href,cls){
   return el;
 }
 function showQuiz(questions){
+  const priorBest=personalBest("weekly");
   let rows=practice?[]:readLog(key)[start]||[];
   const items=questions.map((row,i)=>rows[i]&&!rows[i].journeyVersion?originalQuestions[edition][i]:row);
   let temporary=false;
@@ -58,6 +58,7 @@ function showQuiz(questions){
   const stage=element("div",null,"quiz-stage");
   stage.hidden=!topic;
   panel.replaceChildren(header,titleEl,progress,stage,content,status);
+  if(!practice)titleEl.after(element("p",bestLabel("weekly",priorBest),"personal-best"));
   const journey=topic?voyage(topic,stage,custom):null;
   const streak=element("span",null,"quiz-run");
   header.insertBefore(streak,score);
@@ -111,10 +112,7 @@ function showQuiz(questions){
         }
         rows.push({quiz:true,journeyVersion:1,choice,correct});
         if(!practice)try{
-          const weeklyAwards=()=>badges(logs(),[],today()).filter(b=>b.earned).length;
-          const before=rows.length===10?weeklyAwards():0;
           localStorage.setItem(key,JSON.stringify({...log,[start]:rows}));
-          if(rows.length===10&&weeklyAwards()>before)localStorage.setItem("histoglyph.newAward","true");
         }catch{
           temporary=true;
           status.textContent="Storage unavailable. Answers are kept only while this page is open.";
@@ -194,8 +192,9 @@ function showQuiz(questions){
     content.classList.remove("answered");
     journey?.(9,10,true);
     const n=rows.filter(r=>r.correct).length;
+    panel.querySelector(".personal-best")?.remove();
     const heading=element("h2",n+" of 10 correct");
-    content.replaceChildren(element("div","Weekly challenge complete","turn"),heading,element("p",total(rows)+" / 500 points · "+(practice?"Practice · no XP":n*75+" XP")),link("Back to Play →","./#play","launch"));
+    content.replaceChildren(element("div","Weekly challenge complete","turn"),heading,element("p",total(rows)+" / 500 points · "+(practice?"Practice":finishBest("weekly",total(rows),priorBest))),link("Back to Play →","./#play","launch"));
     if(preview)content.append(link("Back to editor","./journey-studio.html","quiz-replay"));
     else if(topic)content.append(link("Play again for practice","?level=weekly&edition="+edition,"quiz-replay"));
     const review=element("div",null,"quiz-review");

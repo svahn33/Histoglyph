@@ -6,7 +6,6 @@ import {challenge,shift,levels} from "../js/daily.js";
 import {reverseRound,connection} from "../js/discovery.js";
 import {weeklyChallenge} from "../js/weekly.js";
 import {calendarLog,combinedLog,rewardLog,dailyKeyFor} from "../js/records.js";
-import {progress} from "../js/progress.js";
 test("twentieth-century screen and music careers stay outside the daily pools",()=>{
  for(const name of ["Charlie Chaplin","Ingrid Bergman","Evert Taube","Freddie Mercury","Avicii","Louis Armstrong","Ronald Reagan","John Lennon","Sarah Bernhardt"])
    assert(!dailyEligible(people.find(p=>p.name===name)),name);
@@ -28,16 +27,16 @@ test("three independent Reverse levels with portraits and no same-day spoilers",
    }
  }
 });
-test("old scores retain XP across the switch without consuming the new round",()=>{
+test("old scores remain accessible across the switch without consuming the new round",()=>{
  const row=[{id:"old",correct:true,hints:0}];
  const previous=shift(eraStart,-1);
  const store={"histoglyph.daily.v2.medium":{[previous]:row,[eraStart]:row}};
  globalThis.localStorage={getItem:k=>JSON.stringify(store[k])};
  const key=dailyKeyFor("medium");
  assert.deepEqual(combinedLog("medium",key),{[previous]:row});
- assert.equal(progress({medium:rewardLog("medium",key)}).xp,300);
+ assert.equal(Object.keys(rewardLog("medium",key)).length,2);
  store[key]={[eraStart]:row};
- assert.equal(progress({medium:rewardLog("medium",key)}).xp,450);
+ assert.equal(Object.keys(rewardLog("medium",key)).length,3);
  store["histoglyph.daily.v2.medium"][eraStart]=Array(5).fill(row[0]);
  assert.equal(calendarLog("medium",store[key])[eraStart].length,5);
  const finished=Array(5).fill({id:"new"});

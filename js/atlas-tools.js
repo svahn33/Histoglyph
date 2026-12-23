@@ -1,3 +1,4 @@
+import {personalBest,bestLabel,finishBest} from "./best.js"
 import {subjects,indexLives,screen} from './world.js'
 import {historyLevel} from './eras.js'
 import people from '../data/people.js'
@@ -229,7 +230,7 @@ function eventGame(root){
   <div class="event-bottom"><span role="status"></span><button disabled>Check pin</button></div><div class="event-results"></div>`
   const frame=root.querySelector('.offline-vector-map'),prompt=frame.previousElementSibling,action=root.querySelector('.event-bottom button'),status=action.previousElementSibling
   const map=new DetailedWorldMap(frame)
-  let deck,guess,score,results
+  let deck,guess,score,results,priorBest,record
   function select(pos){
     guess={...pos,type:'death',year:'You',label:'Your guess'}
     map.setGameLocations([guess])
@@ -244,7 +245,7 @@ function eventGame(root){
   }
   function round(){
     const [when,title,latitude,longitude,answer,info]=deck[results.length]
-    prompt.innerHTML='<small>Event '+(results.length+1)+' of 5 · '+score+' points</small><h2>'+when+' · '+title+'</h2>'
+    prompt.innerHTML='<small>Event '+(results.length+1)+' of 5 · '+score+' points · '+bestLabel('events',priorBest)+'</small><h2>'+when+' · '+title+'</h2>'
     guess=null;map.clearMarkers();map.zoomToRegion('world',false);map.container.dataset.pick="place";map.options.onPick=select
     action.textContent='Check pin';action.disabled=true;status.textContent='Tap the map or use the arrow keys.'
     action.onclick=()=>{
@@ -253,6 +254,7 @@ function eventGame(root){
       const km=Math.round(distance(guess,target)),points=Math.round(100*Math.exp(-km/1600))
       score+=points
       results.push('<li>'+title+' · '+answer+' · '+km+' km · '+points+'/100</li>')
+      if(results.length===5)record=finishBest('events',score,priorBest)
       map.setGameLocations([guess,target]);map.fitToLocations([guess,target])
       status.textContent='Green pin · '+answer+' · '+km.toLocaleString('en')+' km away · +'+points+' points. '+info
       action.textContent=results.length===5?'See results':'Next event →'
@@ -260,11 +262,12 @@ function eventGame(root){
     }
   }
   function finish(){
-    frame.hidden=true;status.textContent='Round complete'
+    frame.hidden=true;status.textContent=record
     prompt.innerHTML='<h2>'+score+' / 500 points</h2><ol>'+results.join('')+'</ol><a href="#play">← Back to Play</a>'
     action.textContent='Play again';action.onclick=start
   }
   function start(){
+    priorBest=personalBest('events')
     frame.hidden=false;deck=[...events];results=[];score=0
     for(let i=deck.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]

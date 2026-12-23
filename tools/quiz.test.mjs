@@ -3,8 +3,6 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {editions,quizWeek,choices} from "../js/expeditions.js";
 import {shift,total} from "../js/daily.js";
-import {progress} from "../js/progress.js";
-import {badges} from "../js/badges.js";
 import {compileJourney} from "../js/journey-format.js";
 test("every Monday features a real traveller, stable through Sunday, with ten questions",()=>{
   for(let week=0;week<165;week++){
@@ -47,20 +45,6 @@ test("the editor accepts ten route stops and rejects invalid points, missing pic
   draft.stops[2].type="image";
   assert.throws(()=>compileJourney(draft));
 });
-test("weekly quiz XP and badges work alongside legacy scores without portrait rewards",()=>{
-  const quiz=Array.from({length:10},()=>({correct:true,quiz:true}));
-  const old=Array.from({length:5},()=>({correct:true}));
-  const logs={easy:{},medium:{},hard:{},weekly:{new:quiz,old}};
-  assert.equal(total(quiz),500);
-  assert.equal(progress(logs).xp,1500);
-  assert.equal(progress(logs).cards.size,0);
-  delete logs.weekly.old;
-  const earned=()=>badges(logs,[],"2026-12-19").filter(b=>b.earned).map(b=>b.name);
-  assert(earned().includes("Weekly scholar"));
-  quiz.pop();
-  assert(!earned().includes("Theme explorer"));
-});
-
 import {illustration} from "../js/weekly-art.js";
 import {lineFor} from "../js/voyage.js";
 test("each voyage has ten distinct local images with a caption and provenance",()=>{

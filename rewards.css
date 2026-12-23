@@ -1,7 +1,3 @@
-.meter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:14px auto;max-width:560px}
-.meter progress{width:100%;height:8px;accent-color:#a9752e;border:none;border-radius:8px;overflow:hidden}
-.meter progress::-webkit-progress-bar{background:#e8e2d3}
-.meter progress::-webkit-progress-value{background:linear-gradient(90deg,#956122,#d8b470)}
 #home-progress{margin-top:26px}
 #gallery{width:min(920px,94vw);max-height:90dvh;padding:clamp(16px,3vw,32px);border:1px solid #bc9962;border-radius:18px;background:#fffdf6;color:#173c39;text-align:center}
 #gallery::backdrop{background:#092b30bc}
@@ -18,7 +14,6 @@
 #cards :is(b,small,a){display:block;font-size:13px;margin:6px auto}
 #cards .miniature{width:100%;max-width:180px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:6px}
 span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#f5d399;font:24px var(--serif)}
-#round-result.gold-frame #result-portrait-image{outline:3px double #b58b3e;outline-offset:-3px}
 #round-result #result-status{white-space:normal;line-height:1.5;letter-spacing:.03em}
 .journey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .journey line{stroke-width:2;vector-effect:non-scaling-stroke;opacity:.8}
@@ -35,7 +30,6 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #game-summary-modal h2{font:500 32px var(--serif);margin:3px;outline:none}
 #game-summary-modal .game-summary-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:8px;margin:8px 0}
 #game-summary-modal #game-summary-main-value{font-size:18px!important;margin:0}
-#earned{color:#89601f;font-weight:700}
 #journeys{display:grid;grid-template-columns:1.65fr 1fr;gap:10px;align-items:center}
 .map-key{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;color:#137054}
 .map-key b+b{color:#b34035}
@@ -70,22 +64,11 @@ span.miniature{display:inline-grid;place-items:center;background:#17423f;color:#
 #recap-map .life-pin:after{pointer-events:none}
 #gallery #cards:has(details:only-child){grid-template-columns:1fr;max-width:320px;margin:auto}
 #rules #sound{width:auto;accent-color:#17423f}
-.trophy,#achievements form button{border:1px solid #bc9557;color:#714415;background:#fff3d9;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer}
-.trophy:hover,#achievements form button:hover{background:#f6dfa9}
-#achievements{width:min(810px,94vw);max-height:90dvh;padding:22px;border:1px solid #be9557;border-radius:18px;background:#fffdf6;color:#153a38;text-align:center;box-sizing:border-box}
-#achievements::backdrop{background:#092b30bc}
-#achievements form{float:right;position:sticky;top:0;z-index:2}
-#achievements h2{font:500 30px var(--serif);margin:8px 0}
-#badge-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px;margin-top:18px}
-#badge-list article{background:#f3f1e9;border:1px solid #dad7cc;padding:14px;border-radius:12px;display:grid;justify-items:center;align-content:start;gap:7px}
-#badge-list .unlocked{background:linear-gradient(145deg,#fff8e4,#f6e5bb);border-color:#bd9049}
-#badge-list span{font-size:25px;color:#84601c}
-#badge-list p{font-size:14px;margin:0;min-height:3em}
-#badge-list progress{width:90%;accent-color:#a0732a;height:8px}
+.trophy{border:1px solid #bc9557;color:#714415;background:#fff3d9;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer}
+.trophy:hover{background:#f6dfa9}
 #game-summary-modal .home-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 25px;border-radius:10px;background:#134b46;color:white;font:700 16px Arial,sans-serif;text-decoration:none;box-shadow:0 3px 7px #11333322;margin:0 0 8px}
 #game-summary-modal .home-action:hover{background:#23665a}
 #game-summary-modal .game-summary-actions .home-action{flex-basis:100%;margin:6px 0}
-#round-awards{margin-bottom:8px}
 @media(max-width:600px){
 #game-summary-modal .home-action{width:100%;box-sizing:border-box}
 }

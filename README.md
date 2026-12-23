@@ -86,7 +86,7 @@ repeat intervals are 65 days on Easy and 105 on Medium. Hard is unchanged.
 The additional entries use Wikidata place coordinates, roles and biographical
 facts, with locally stored Wikimedia Commons illustrations and source links.
 
-## Weekly themes and achievements
+## Weekly themes and personal bests
 
 Weekly opens a ten-question journey at ?level=weekly. Each edition follows a
 named traveller and includes an opening story. Unscheduled weeks rotate the
@@ -98,8 +98,8 @@ To add an approved draft, place it in data/guest-journeys.js as an entry keyed
 by its local Monday (YYYY-MM-DD) inside the exported object. Run the tests and
 publish with the rest of the site. Check image rights and sources first.
 Do not reorder an active edition. Answers are saved in histoglyph.quiz.v1 by
-local Monday. Each correct answer gives 50 points and 75 XP. Older weekly
-results in histoglyph.weekly.v1 still count. The legacy person selection in
+local Monday. Each correct answer gives 50 points. Older weekly
+results in histoglyph.weekly.v1 remain separate from the ten-question quiz. The legacy person selection in
 js/weekly.js is retained for compatibility with existing Reverse lineups.
 
 ## Reverse, connections and portraits
@@ -107,7 +107,7 @@ js/weekly.js is retained for compatibility with existing Reverse lineups.
 Reverse uses histoglyph.reverse.v2.<level> by local date. Each of five scores averages
 two great-circle distance scores. Themed Reverse selections run every third
 day. A shared-lifetime question can also appear on eligible days. Store the
-single answer and XP award on the final result so reloads never add more XP.
+single answer on the final result without changing the score.
 Portrait stages cost 25/25/25 and share a 75-point cap with text clues.
 Music weeks use curated pairings. Retain the legacy algorithm for saved games.
 

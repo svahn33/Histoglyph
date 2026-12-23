@@ -4,9 +4,8 @@ import {reverseRound,connection,portraitCosts,restorePortrait} from "./discovery
 import {reverseControls} from "./reverse.js";
 import {loadPortrait,paintPortrait} from "./mystery.js";
 import {week,weeklyChallenge,weeklyHints} from "./weekly.js";
-import {badges} from "./badges.js";
-import {logs,profile,refresh,meter,celebrate} from "./gallery.js";
-import {reward,medals} from "./progress.js";
+import {celebrate} from "./gallery.js";
+import {personalBest,bestLabel,finishBest} from "./best.js";
 import {connect,recap} from "./recap.js";
 import { DetailedWorldMap } from "./offline-world-map.js";
 import people from "../data/people.js";
@@ -44,7 +43,6 @@ let historyLog = {};
 if(!drill)historyLog=practice||category?read(storageKey):daily;
 // Keep earlier days for streaks. Archive today's answers if the lineup changed.
 const previous = historyLog[recordKey];
-const alreadyComplete=previous?.length===5;
 // Keep old music rounds intact when a player has answered or spent a hint.
 const musicWeek=weekly && theme.roles.includes("composer");
 const savedEntry=previous?.[0] || (musicWeek?read(hintKey):{});
@@ -58,6 +56,15 @@ if (previous?.some((result, i) => result.id !== rounds[i]?.id)) {
   delete historyLog[recordKey];
 }
 const results = historyLog[recordKey] ||= [];
+const bestMode=category?"category."+key:recordMode;
+const bestScale=bestMode==="easy"?10:1;
+const priorBest=drill||practice?null:personalBest(bestMode);
+if(!drill&&!practice){
+  const best=document.createElement("small");
+  best.className="personal-best";
+  best.textContent=bestLabel(bestMode,priorBest);
+  document.querySelector(".daily-bar .points").append(best);
+}
 const practised=[];
 let currentRound = results.length + 1;
 let hints=0,portraitStage=0,spent=0;
@@ -348,7 +355,6 @@ async function finish(correct,pinResult={}) {
   roundFinished = true;
   setControls(false);
   const person = rounds[currentRound - 1];
-  const before=drill?null:profile();
   if(correct)celebrate();
   results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version,...easy?.finish(correct)});
   if(drill){
@@ -358,7 +364,6 @@ async function finish(correct,pinResult={}) {
       storage().setItem(storageKey, JSON.stringify({...JSON.parse(storage().getItem(storageKey) || "{}"), [recordKey]: results}));
     } catch { collectionDescription.textContent = "Storage unavailable. Progress lasts until you leave this page."; }
     updateScore();
-    refresh();
   }
   await renderClue(person, true);
   setFeedback("");
@@ -372,8 +377,7 @@ async function finish(correct,pinResult={}) {
     }
     return;
   }
-  const row=results.at(-1),earned=reward(row,mode);
-  resultOverlay.classList.toggle("gold-frame",earned.grade===3&&!practice&&!category);
+  const row=results.at(-1);
   if(reverse){
     nextButton.disabled=true;
     await pinGame.reveal(row);
@@ -383,14 +387,11 @@ async function finish(correct,pinResult={}) {
   if(!correct)return;
   connect(worldMap,worldMap.markers.map(m=>m.position),"#b07626");
   el("game-map").classList.add("pulse");
-  const old=before.cards.get(person.id)||0;
-  const change=old<earned.grade?(old?" upgraded":" unlocked"):"";
-  const suffix=category||practice?"":" · +"+earned.xp+" XP · "+medals[earned.grade]+change;
   const start=performance.now(),duration=matchMedia("(prefers-reduced-motion: reduce)").matches?0:450;
   function count(){
     if(results.at(-1)!==row||resultOverlay.hidden)return;
     const fraction=duration?Math.min(1,(performance.now()-start)/duration):1;
-    resultStatusElement.textContent="Correct · +"+Math.round(shownPoints(row)*fraction)+" pts"+suffix;
+    resultStatusElement.textContent="Correct · +"+Math.round(shownPoints(row)*fraction)+" pts";
     if(fraction<1)requestAnimationFrame(count);
   }
   count();
@@ -415,7 +416,7 @@ function trainingReview(){
   gameSummaryHints.textContent=clues;
   gameSummaryMode.previousElementSibling.textContent="Without clues";
   gameSummaryMode.textContent=results.filter(row=>row.correct&&!row.hints&&!row.portraitStage).length;
-  for(const id of ["round-awards","summary-progress","earned","back-today"])el(id).remove();
+  for(const id of ["back-today"])el(id).remove();
   el("all-lives").textContent="Show all";
   playAgainButton.textContent="Train again";
   playAgainButton.onclick=()=>location.reload();
@@ -440,25 +441,14 @@ function showGameOver() {
   gameSummaryCorrect.textContent = correctAnswers + " / 5";
   gameSummaryAccuracy.textContent = accuracy + "%";
   gameSummaryHints.textContent = hintsUsed;
-  gameSummaryMode.textContent = weekly?"×1.5":practice ? "Practice" : streak(calendarLog(recordMode,historyLog), date) + " d";
+  gameSummaryMode.textContent = weekly?"Weekly":practice ? "Practice" : streak(calendarLog(recordMode,historyLog), date) + " d";
   gameSummaryMainLabel.textContent = shownTotal(results) + " / "+maximum(results)+" points";
   gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
   gameSummaryMainDetail.textContent = weekly?"New theme on Monday at local midnight":"Next challenge at local midnight";
   if(weekly){
-    gameSummaryMode.previousElementSibling.textContent="XP rate";
+    gameSummaryMode.previousElementSibling.textContent="Mode";
     gameSummaryMessage.textContent="You identified "+correctAnswers+" of 5 people in this week’s theme. Select a name to trace their life on the map.";
-  }
-  if(!practice&&!category){
-    const records=logs();
-    const current=badges(records,people,now);
-    delete records[recordMode][date];
-    const earlier=badges(records,people,now);
-    const earned=current.filter((a,i)=>a.earned&&!earlier[i].earned);
-    if(earned.length && !alreadyComplete){
-      try{localStorage.setItem("histoglyph.newAward","true")}catch{}
-    }
-    if(earned.length)el("round-awards").textContent="★ Earned this round · "+earned.map(a=>a.name).join(" · ");
   }
   el("back-today").hidden=!practice;
   if(practice)gameSummaryMainDetail.textContent="Practice · daily stats unchanged";
@@ -480,11 +470,13 @@ function showGameOver() {
     gameSummaryMainDetail.textContent="Standalone score · Daily progress unchanged";
     gameSummaryMode.previousElementSibling.textContent="Without clues";
     gameSummaryMode.textContent=results.filter(row=>row.correct&&!row.hints&&!row.portraitStage).length+" / 5";
-    el("round-awards").hidden=true;
-    el("summary-progress").remove();
     el("category-actions").hidden=false;
     el("next-category").href=category.next;
-  }else renderRewards();
+  }
+  if(!practice){
+    el("best-result").hidden=false;
+    el("best-result").textContent=finishBest(bestMode,total(results)*bestScale,priorBest);
+  }
   if(!practice&&!category)showConnection();
   recap(rounds,results,formatYear);
   focusSummary();
@@ -495,11 +487,6 @@ function focusSummary(){
   el("game-summary-title").focus({preventScroll:true});
   document.querySelector(".game-summary-card").scrollTop=0;
 }
-function renderRewards(){
-  const p=profile();
-  el("earned").textContent=practice?"Practice · no XP or medals":"+"+results.reduce((n,r)=>n+reward(r,mode).xp+(r.bonus||0),0)+" XP · "+results.filter(r=>points(r)===100).length+" gold";
-  meter(el("summary-progress"),p);
-}
 function showConnection(){
   const quiz=connection(rounds,date);
   if(!quiz)return;
@@ -507,10 +494,10 @@ function showConnection(){
   panel.hidden=false;
   panel.replaceChildren();
   if(last.connection){
-    panel.textContent=(last.bonus?"★ +100 bonus XP · ":"Answer · ")+quiz.answer;
+    panel.textContent=(last.connection===quiz.answer?"Correct · ":"Answer · ")+quiz.answer;
     return;
   }
-  panel.innerHTML="<strong>Historical Connections · +100 XP</strong><p>What connects all five people? One attempt.</p>";
+  panel.innerHTML="<strong>Historical Connections</strong><p>What connects all five people? One attempt.</p>";
   for(const choice of quiz.choices){
     const button=document.createElement("button");
     button.textContent=choice;
@@ -520,11 +507,10 @@ function showConnection(){
         Object.assign(last,log[date].at(-1));
       }else{
         last.connection=choice;
-        last.bonus=choice===quiz.answer?100:0;
+
         try{storage().setItem(storageKey,JSON.stringify({...log,[date]:results}))}catch{}
-        if(last.bonus)celebrate();
+        if(choice===quiz.answer)celebrate();
       }
-      refresh();renderRewards();showConnection();
     };
     panel.append(button);
   }
@@ -566,7 +552,7 @@ nextButton.onclick = () => {
   startRound().catch(handleError);
 };
 document.addEventListener("keydown", event => {
-  if (!el("achievements").open && !el("gallery").open && !el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
+  if (!el("gallery").open && !el("artwork").open && !el("rules").open && !el("archive").open && !event.target.closest("a,button") && event.key === "Enter" && !event.repeat && !resultOverlay.hidden) {
     event.preventDefault();
     nextButton.click();
   }
@@ -585,7 +571,7 @@ el("enlarge").onclick=()=>{
 };
 if(easy){
   document.querySelector("#rules p").textContent="Classic Easy · Start at 1,000 points. Each clue lowers the available score. A new recognised wrong guess gives a comparison and costs 50 points, down to a minimum of 100. Last chance replaces typing with four names. Pick once for 100 points or skip for zero.";
-  document.querySelector("#rules p:last-child").textContent="A gold marker shows a place linked to this life. Each 10 points earns 1 XP in daily play. Complete all five for your streak.";
+  document.querySelector("#rules p:last-child").textContent="A gold marker shows a place linked to this life. Complete all five for your streak.";
 }
 el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
@@ -611,7 +597,7 @@ if(category){
   change.href="./#categories";
   change.textContent="Change category";
   document.querySelector(".atlas-heading h1").textContent=label;
-  document.querySelector("#rules p").textContent="Guess five "+label.toLowerCase()+" from the dates and map pins. Your score is separate from daily play. No XP, streaks or collection rewards are awarded.";
+  document.querySelector("#rules p").textContent="Guess five "+label.toLowerCase()+" from the dates and map pins. Your score is separate from daily play. Each category has its own personal best.";
   document.querySelector("#rules p:last-child").textContent="Choose Play five more for another round or switch categories after the results.";
 }
 collectionBreadcrumb.textContent=category?"Free Play · Category":drill?"Free Play · Training · "+label:weekly?"Weekly · "+label:(reverse?"":"Classic · ")+label+" · "+(practice?"Practice ":"Daily ")+"#"+number+" · "+new Date(date).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});

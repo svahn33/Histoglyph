@@ -81,7 +81,7 @@
           <div>
             <div class="turn">Weekly · Expedition</div><h1></h1>
             <p id="quiz-intro"></p>
-            <p>Ten questions · <strong>75 XP</strong> per correct answer<br>A new quiz every Monday.</p>
+            <p>Ten questions · <strong>50 points</strong> per correct answer<br>A new quiz every Monday.</p>
           </div>
           <div class="week-print">
             <div class="turn">Challenge week</div><strong></strong>
@@ -91,7 +91,7 @@
         <div class="section-title"><h2>This week’s round</h2></div>
         <div class="week-action"><div><strong id="week-status"></strong><p id="week-detail"></p></div><a class="launch" href="?level=weekly"></a></div>
         <section class="quiz-archive" hidden><div class="section-title"><h2>Past quizzes</h2></div>
-          <p>Play previous editions for practice. No XP or saved results.</p>
+          <p>Play previous editions for practice. Practice scores do not count towards your personal best.</p>
           <nav class="reading" aria-label="Past quizzes"></nav>
         </section>
       </section>
@@ -106,7 +106,7 @@
             <div class="turn">Free Play · Practice &amp; categories</div>
             <h1>Play <em>your way</em></h1>
             <p>Practise at your own pace or pick a favourite subject for a five-person quiz.</p>
-            <p>Play as often as you like. Your daily streak and XP stay unchanged.</p>
+            <p>Play as often as you like. Each category has its own personal best.</p>
           </div>
           <div class="faces study-faces" role="group" aria-label="Examples from three categories">
             <figure><img loading="lazy" src="assets/portraits/person-jane-austen.jpg" alt="" title="Public domain · Wikimedia Commons"><figcaption>Jane Austen<small>Writers</small></figcaption></figure>
@@ -130,9 +130,8 @@
       <p id="countdown"></p>
       <section data-view="profile" hidden>
         <h1>My <em>profile</em></h1>
+        <h2>Personal bests</h2><div id="best-list"></div>
         <section class="progress-home" aria-label="Your progress">
-          <div class="meter" id="home-progress"></div>
-          <button data-badges class="trophy">Achievements</button>
           <button data-gallery class="trophy">Portrait collection</button>
         </section>
         <details id="passport" class="atlas-tool"><summary>History Passport</summary><div></div></details>
@@ -287,22 +286,15 @@
     </div>
   </main>
   <dialog id="artwork"><button aria-label="Close image" onclick="this.parentElement.close()">×</button><img alt=""><p></p><small></small></dialog>
-  <dialog id="achievements" aria-labelledby="award-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="award-title">Achievements</h2><p id="badge-count"></p>
-    <div id="badge-list"></div>
-  </dialog>
   <dialog id="gallery" aria-label="Portrait collection">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2>Portrait collection</h2>
-    <div class="meter" id="gallery-progress"></div><small id="rank-next"></small>
-    <p>Twin Pins earns ×1 XP. Weekly quizzes earn 75 XP per correct answer. Classic points earn 1 XP per 10 points on Easy, ×1.5 on Medium and ×2 on Hard. Every 1,000 XP earns a level. Practice earns no rewards.</p>
-    <p>Full points earn gold, 70–99% earns silver and other correct answers earn bronze. Your best medal stays. Select a portrait for its story.</p>
+    <p>Select a portrait to read the story.</p>
     <strong id="counts"></strong>
-    <div class="filters"><select id="category" aria-label="Occupation"></select><select id="grade" aria-label="Medal"><option value="">All medals</option><option>Gold</option><option>Silver</option><option>Bronze</option></select></div>
+    <div class="filters"><select id="category" aria-label="Occupation"></select></div>
     <div id="cards"></div>
   </dialog>
-  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. Twin Pins has three independent daily levels. In Twin Pins, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In Classic, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>On Medium and Hard, each person is worth 100 points. Some rounds end with a connection question worth 100 bonus XP. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
+  <dialog id="rules"><button aria-label="Close" onclick="this.parentElement.close()">×</button><h2>How to play</h2><label><input id="sound" type="checkbox"> Sound on correct answers</label><p>Training mode lets you practise any difficulty with free clues, no scores and no changes to your daily progress. Twin Pins has three independent daily levels. In Twin Pins, place a green birth pin and a red death pin for each portrait. Select either control to move that pin. The closer you get, the more you score. In Classic, identify five historical figures. Green marks where each person was born and red marks where they died. A split marker means both places coincide.</p><p>Drag the map or zoom in to explore. Enter a surname or full name. Wrong guesses are free.</p><p>On Medium and Hard, each person is worth 100 points. Some rounds end with a connection question that leaves your score unchanged. A text hint costs 25. Reveal a pixelated portrait, a close-up and the full image for 25 points per step. Clues share a 75-point budget. Choose “I don’t know” to reveal the answer for zero points.</p><p>Finish today’s five to extend your streak. A new challenge arrives at midnight in your time zone.</p></dialog>
 
   <footer class="site-footer journal-footer"><a href="/">© 2026 Histoglyph</a><nav aria-label="Site information"><a href="how-it-works.html">How to play</a>
 <a href="field-guide.html">Field guide</a>
@@ -328,9 +320,9 @@
         <small id="game-summary-main-detail"></small>
       </div>
 
+      <strong id="best-result" hidden></strong>
       <section id="connection" hidden aria-live="polite"></section>
       <div id="category-actions" hidden><a id="next-category">Play five more →</a><a href="./#categories">Choose another category</a></div>
-      <button class="trophy" data-badges id="round-awards">★ Achievements</button><div id="earned"></div><div class="meter" id="summary-progress"></div>
       <div class="game-summary-stats" aria-label="Game summary">
         <div>
           <span>Correct</span>

@@ -1,3 +1,4 @@
+import {personalBest,bestLabel} from "./best.js";
 import {reverseKey,dailyKeyFor,previousKey,readLog,combinedLog,calendarLog} from "./records.js";
 import {eraStart} from "./eras.js";
 import {categories} from "./categories.js";
@@ -47,6 +48,10 @@ if(params.get("level")==="weekly"){
     link.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>'+
       '<strong>'+mode[0].toUpperCase()+mode.slice(1)+'</strong><span>'+descriptions[mode]+'</span>'+
       '<b>'+status+' →</b>';
+    if(!practice){
+      const game=href.includes("level=reverse")?(mode==="easy"?"reverse":"reverse-"+mode):mode;
+      link.querySelector("span:not(.bars)").textContent=bestLabel(game);
+    }
     link.dataset.rank=index+1;
     return link;
   }
@@ -65,6 +70,9 @@ if(params.get("level")==="weekly"){
       const link=document.createElement("a");
       link.href="?category="+key;
       link.textContent=title;
+      const best=document.createElement("small");
+      best.textContent=bestLabel("category."+key);
+      link.append(best);
       list.append(link);
     }
 
@@ -89,6 +97,7 @@ if(params.get("level")==="weekly"){
     const complete=rows.length===10;
     document.querySelector("#week-status").textContent=complete?"Quiz complete":rows.length?rows.length+" of 10 answered":"Ten questions · 500 points";
     document.querySelector("#week-detail").textContent=rows.length?rows.filter(r=>r.correct).length+" correct · "+total(rows)+" points":"Follow the route, place pins and put events in order.";
+    document.querySelector("#week-detail").append(" · "+bestLabel("weekly"));
     const archive=weekly.querySelector(".quiz-archive");
     for(const [date,edition] of Object.entries(editions)){
       if(date>=start||date===activeEdition)continue;
@@ -118,6 +127,17 @@ if(params.get("level")==="weekly"){
       const active=link.closest(".main-links")&&playing?"play":page;
       if(link.hash==="#"+active)link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
+    }
+    if(page==="profile"){
+      const list=document.querySelector("#best-list");
+      list.replaceChildren();
+      for(const [game,name] of [["easy","Classic · Easy"],["medium","Classic · Medium"],["hard","Classic · Hard"],["reverse","Twin Pins · Easy"],["reverse-medium","Twin Pins · Medium"],["reverse-hard","Twin Pins · Hard"],["weekly","Weekly"],["events","Events"],...Object.entries(categories).map(([id,[label]])=>["category."+id,label])]){
+        const score=personalBest(game);
+        if(game.startsWith("category.")&&score==null)continue;
+        const row=document.createElement("div"),value=document.createElement("strong");
+        value.textContent=score==null?"—":score.toLocaleString("en-US")+" / "+(game==="easy"?"5,000":"500");
+        row.append(name,value);list.append(row);
+      }
     }
     const heading=document.querySelector("[data-view]:not([hidden]) h1");
     document.querySelector("#choose").setAttribute("aria-label",heading.textContent);
@@ -173,9 +193,6 @@ if(params.get("level")==="weekly"){
       document.querySelector("#archive").showModal();
     };
     document.querySelector("#records").append(button);
-  }
-  if(saved("histoglyph.newAward")===true){
-    document.querySelectorAll('.main-links a[href$="#profile"],.progress-home [data-badges]').forEach(el=>el.classList.add("new-award"));
   }
   const legacy=document.querySelector("#legacy");
   for(const mode of [...Object.keys(levels),"reverse"]){
