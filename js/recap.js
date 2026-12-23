@@ -1,6 +1,6 @@
 import {DetailedWorldMap,projectRobinson} from "./offline-world-map.js";
 import {portrait} from "./gallery.js";
-import {points} from "./daily.js";
+import {shownPoints} from "./daily.js";
 const svgNS="http://www.w3.org/2000/svg";
 export function connect(map,positions,color){
   const [a,b]=positions;
@@ -28,7 +28,7 @@ export function recap(people,results,year,training=false){
     const row=document.createElement("button");
     row.innerHTML="<b></b><small></small><small></small><strong></strong>";
     row.querySelector("b").textContent=(i+1)+" · "+p.name;
-    row.lastChild.textContent=training?(results[i].correct?"Correct":"Revealed"):points(results[i])+" pts";
+    row.lastChild.textContent=training?(results[i].correct?"Correct":"Revealed"):shownPoints(results[i])+" pts";
     row.prepend(portrait(p));
     row.onclick=()=>select(i);
     list.append(row);

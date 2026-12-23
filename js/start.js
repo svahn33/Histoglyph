@@ -3,7 +3,7 @@ import {eraStart} from "./eras.js";
 import {categories} from "./categories.js";
 import {quizWeek,editions} from "./expeditions.js";
 import "./gallery.js";
-import {stats,watchDay, levels, shift, today, total} from "./daily.js";
+import {shownTotal,maximum,stats,watchDay, levels, shift, today, total} from "./daily.js";
 
 const params = new URLSearchParams(location.search);
 const now = today();
@@ -43,7 +43,7 @@ if(params.get("level")==="weekly"){
   function levelCard(mode,index,href,rows=[]){
     const link=document.createElement("a");
     link.href=href;
-    const status=rows.length===5?"✓ "+total(rows)+" / 500 · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
+    const status=rows.length===5?"✓ "+shownTotal(rows)+" / "+maximum(rows)+" · Results":rows.length?"Resume · "+rows.length+"/5":"Play";
     link.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>'+
       '<strong>'+mode[0].toUpperCase()+mode.slice(1)+'</strong><span>'+descriptions[mode]+'</span>'+
       '<b>'+status+' →</b>';

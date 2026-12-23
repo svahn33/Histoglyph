@@ -14,7 +14,7 @@ export function badges(logs,people,now){
     ["First discovery","Collect your first portrait",entries.length,1],
     ["Unassisted","Identify people without hints",entries.filter(p=>cards.get(p.id)===3).length,10],
     ["A week in history","Complete consecutive days at one difficulty",best,7],
-    ["Perfect day","Score 500 points in a single challenge",Math.max(0,...rounds.map(total)),500],
+    ["Perfect day","Earn full points in a single challenge",Math.max(0,...rounds.map(total)),500],
     ["Triple crown","Finish all daily difficulties on the same date",triple,3],
     ["Royal expert","Collect monarchs",count(p=>p.occupations.some(o=>/^(monarch|king|queen)$/i.test(o))),5],
     ["Ancient wisdom","Collect people born before AD 500",count(p=>p.birth_year<500),5],

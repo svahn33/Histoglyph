@@ -1,14 +1,15 @@
 import {calendarLog} from "./records.js";
 import people from "../data/people.js";
-import {stats,shift,total} from './daily.js';
+import {stats,shift,shownTotal} from './daily.js';
 
 export function setupArchive(log,practice,now,date,mode) {
   const dialog=document.querySelector('#archive');
   dialog.querySelector("h2").textContent=mode[0].toUpperCase()+mode.slice(1)+" · Daily record";
+  dialog.querySelector("p:last-child").textContent=mode==="easy"?"Easy averages use the 5,000-point scale. Earlier rounds retain their original scores. Finish all five to extend your streak.":"100 points per person. Each clue costs 25 points. Wrong guesses are free.";
   const s=stats(calendarLog(mode,log),now);
   const metrics=document.querySelector('#metrics');
   metrics.replaceChildren();
-  for(const [label,value] of Object.entries({'Days played':s.days,'Current streak':s.current,'Best streak':s.best,'Avg. points':s.average,'Perfect days':s.perfect})){
+  for(const [label,value] of Object.entries({'Days played':s.days,'Current streak':s.current,'Best streak':s.best,'Avg. points':s.average*(mode==='easy'?10:1),'Perfect days':s.perfect})){
     const item=document.createElement('div');
     const strong=document.createElement('strong');
     strong.textContent=value;
@@ -48,7 +49,7 @@ export function setupArchive(log,practice,now,date,mode) {
     const rows=log[d]?.length===5?log[d]:practice[d]||log[d]||[];
     a.textContent=i?new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}):'Today';
     const score=document.createElement('strong');
-    score.textContent=rows.length===5?total(rows)+' pts':rows.length?'Resume':'Play';
+    score.textContent=rows.length===5?shownTotal(rows)+' pts':rows.length?'Resume':'Play';
     a.append(score);
     if(d===date)a.setAttribute('aria-current','date');
     if(rows.length===5)a.className='done';

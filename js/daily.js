@@ -82,6 +82,7 @@ export function streak(history, date) {
 }
 
 export function points(r) {
+  if(r.easyVersion)return r.easyScore/10;
   if(r.quiz)return r.correct?50:0;
   if(r.km)return r.score;
   return r.correct ? 100 - 25 * (r.hints ?? Number(!!r.hint)) - (r.portraitCost||0) : 0;
@@ -109,3 +110,8 @@ export function trainingDeck(people,mode,lastId){
   if(deck.length>1&&deck[0].id===lastId)deck.push(deck.shift());
   return deck;
 }
+
+// XP, medals and historical statistics use a common scale of 100 per person.
+export function shownPoints(row){return row.easyVersion?row.easyScore:points(row)}
+export function shownTotal(rows){return rows.reduce((sum,row)=>sum+shownPoints(row),0)}
+export function maximum(rows){return rows[0]?.easyVersion?5000:500}

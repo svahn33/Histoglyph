@@ -10,7 +10,7 @@ import {reward,medals} from "./progress.js";
 import {connect,recap} from "./recap.js";
 import { DetailedWorldMap } from "./offline-world-map.js";
 import people from "../data/people.js";
-import {trainingDeck,watchDay, today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
+import {shownPoints,shownTotal,maximum,trainingDeck,watchDay, today, challenge, matches, streak, shift, points, total, tile} from "./daily.js";
 import facts from "../data/facts.js";
 import {setupArchive} from "./archive.js";
 const now=today();
@@ -105,6 +105,15 @@ document.title=(reverse?"Twin Pins":category?"Free Play · "+label:drill?"Traini
 const gameSummaryHints = el("game-summary-hints");
 const playAgainButton = el("play-again-button");
 const worldMap = new DetailedWorldMap(el("game-map"));
+// Do not change the rules midway through a previously started challenge.
+const oldHint=read(hintKey);
+const guided=mode==="easy"&&!drill&&(results.length?!!results[0].easyVersion:
+  !(oldHint.id===rounds[0].id&&!oldHint.easyVersion));
+const easy=guided?(await import("./easy.js")).easyControls({
+  map:worldMap,rounds,date,finish,
+  portrait:stage=>paintPortrait(stage,0,true,0),
+  save:state=>{try{storage().setItem(hintKey,JSON.stringify({id:rounds[currentRound-1].id,...state}))}catch{}}
+}):null;
 const pinGame=reverse?reverseControls(worldMap,row=>finish(row.score>0,row)):null;
 if(reverse){
   document.body.classList.add("reverse-mode");
@@ -213,7 +222,7 @@ function statusFromOutcome(outcome) {
 }
 function showRoundResult(result) {
   const [status, statusClass] = statusFromOutcome(result.outcome);
-  resultStatusElement.textContent = drill?status:status + " · +" + points(results.at(-1)) + " pts";
+  resultStatusElement.textContent = drill?status:status + " · +" + shownPoints(results.at(-1)) + " pts";
   resultPersonNameElement.textContent = result.person_name;
   showResultOccupations({...result, occupations: result.occupations.filter(o => o !== "historical-figure")});
   const person = rounds[currentRound - 1];
@@ -276,7 +285,7 @@ function updateScore() {
     dot.textContent=results[i]?(results[i].correct?"✓":"×"):i+1;
     tiles.append(dot);
   });
-  difficultySettingSummary.textContent=total(results)+" / 500";
+  difficultySettingSummary.textContent=shownTotal(results)+" / "+(guided?5000:500);
 }
 function renderHints(){
   const p=rounds[currentRound-1];
@@ -315,8 +324,8 @@ async function startRound() {
   }
   const saved=drill?{}:read(hintKey);
   ({stage:portraitStage,spent}=restorePortrait(saved.id===rounds[currentRound-1].id?saved:{}));
-  loadPortrait(rounds[currentRound-1],()=>{if(!roundFinished)paintPortrait(portraitStage,hints,drill,spent)},drill?Math.random():date+mode);
-  hints=saved.id===rounds[currentRound-1].id?saved.count:0;
+  loadPortrait(rounds[currentRound-1],()=>{if(!roundFinished){if(easy)easy.redraw();else paintPortrait(portraitStage,hints,drill,spent)}},drill?Math.random():date+mode);
+  hints=saved.id===rounds[currentRound-1].id?(saved.count||0):0;
   el("portrait-hint").hidden=true;
   hintPanel.hidden=true;
   collectionDescription.textContent="Use the two locations and dates to identify this person.";
@@ -328,7 +337,8 @@ async function startRound() {
   await renderClue(rounds[currentRound - 1]);
   roundFinished = false;
   setControls(true);
-  renderHints();
+  if(easy)easy.start(rounds[currentRound-1],saved.id===rounds[currentRound-1].id?saved:{});
+  else renderHints();
   if(matchMedia("(pointer:fine)").matches) guessInput.focus({preventScroll:true});
   if(el("game-map").getBoundingClientRect().top<0) el("game-map").scrollIntoView({block:"start"});
 }
@@ -340,7 +350,7 @@ async function finish(correct,pinResult={}) {
   const person = rounds[currentRound - 1];
   const before=drill?null:profile();
   if(correct)celebrate();
-  results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version});
+  results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version,...easy?.finish(correct)});
   if(drill){
     practised.push(person);
   }else{
@@ -380,7 +390,7 @@ async function finish(correct,pinResult={}) {
   function count(){
     if(results.at(-1)!==row||resultOverlay.hidden)return;
     const fraction=duration?Math.min(1,(performance.now()-start)/duration):1;
-    resultStatusElement.textContent="Correct · +"+Math.round(points(row)*fraction)+" pts"+suffix;
+    resultStatusElement.textContent="Correct · +"+Math.round(shownPoints(row)*fraction)+" pts"+suffix;
     if(fraction<1)requestAnimationFrame(count);
   }
   count();
@@ -431,7 +441,7 @@ function showGameOver() {
   gameSummaryAccuracy.textContent = accuracy + "%";
   gameSummaryHints.textContent = hintsUsed;
   gameSummaryMode.textContent = weekly?"×1.5":practice ? "Practice" : streak(calendarLog(recordMode,historyLog), date) + " d";
-  gameSummaryMainLabel.textContent = total(results) + " / 500 points";
+  gameSummaryMainLabel.textContent = shownTotal(results) + " / "+maximum(results)+" points";
   gameSummaryMainValue.textContent = results.map(tile).join("");
   gameSummaryMainValue.style.fontSize = "clamp(20px, 6vw, 36px)";
   gameSummaryMainDetail.textContent = weekly?"New theme on Monday at local midnight":"Next challenge at local midnight";
@@ -521,14 +531,16 @@ function showConnection(){
 }
 
 playAgainButton.onclick = async () => {
-  const text = category?["Histoglyph · "+label,gameSummaryMainValue.textContent,total(results)+"/500",location.href].join("\n"):[weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,total(results)+"/500"+(practice||weekly?"":" · 🔥 "+streak(calendarLog(recordMode,historyLog),date)+" days"),"https://histoglyph.com/?level="+mode+(reverse?"&difficulty="+reverseLevel:"")+(practice?"&date="+date:"")].join("\n");
+  const text = category?["Histoglyph · "+label,gameSummaryMainValue.textContent,shownTotal(results)+"/"+maximum(results),location.href].join("\n"):[weekly?"🌍 Histoglyph Weekly · "+label+" · "+date:"🌍 Histoglyph #"+number+" · "+label+" · "+date+(practice?" · Practice":""),gameSummaryMainValue.textContent,shownTotal(results)+"/"+maximum(results)+(practice||weekly?"":" · 🔥 "+streak(calendarLog(recordMode,historyLog),date)+" days"),"https://histoglyph.com/?level="+mode+(reverse?"&difficulty="+reverseLevel:"")+(practice?"&date="+date:"")].join("\n");
   try { await navigator.clipboard.writeText(text); playAgainButton.textContent = "Copied!"; }
   catch { gameSummaryMessage.textContent = text; }
 };
 guessForm.onsubmit = event => {
   event.preventDefault();
   if (roundFinished) return;
+  if(easy&&guessForm.classList.contains("choosing-name"))return;
   if (matches(rounds[currentRound - 1], guessInput.value)) return finish(true);
+  if(easy)return easy.guess(guessInput.value);
   setFeedback("Try again or choose I don’t know.", "incorrect");
   guessInput.select();
 };
@@ -571,6 +583,10 @@ el("enlarge").onclick=()=>{
   dialog.querySelector("small").textContent=resultPortraitCredit.textContent;
   dialog.showModal();
 };
+if(easy){
+  document.querySelector("#rules p").textContent="Classic Easy · Start at 1,000 points. Each clue lowers the available score. A new recognised wrong guess gives a comparison and costs 50 points, down to a minimum of 100. Last chance replaces typing with four names. Pick once for 100 points or skip for zero.";
+  document.querySelector("#rules p:last-child").textContent="A gold marker shows a place linked to this life. Each 10 points earns 1 XP in daily play. Complete all five for your streak.";
+}
 el("rules-button").onclick=()=>el("rules").showModal();
 document.body.classList.add("untimed-game");
 el("back-today").href="?level="+mode;

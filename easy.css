@@ -1,0 +1,29 @@
+.easy-play #portrait-hint,.easy-play #collection-description,.easy-play #guess-form.choosing-name :is(.input-row,label,.guess-help),.easy-play #hint-button[hidden]{display:none!important}
+.easy-play .years{margin:8px 0 10px;padding:10px 0}
+#easy-board{margin:0 0 12px;color:#143a39}
+#easy-board .stake{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+.stake strong{font:700 23px var(--serif);color:var(--jade)}
+#easy-board .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:6px 0}
+.steps span{text-align:center;background:#ece9df;border-radius:5px;font:bold 12px/28px system-ui;color:#57645d}
+.steps .current{background:var(--jade);color:white}
+.steps .used{opacity:.6;text-decoration:line-through}
+.trail-clues:not(:empty),.comparisons:not(:empty){border-radius:10px;margin-top:12px;padding:10px 12px;background:#f7efdc}
+#easy-board p,.comparisons details{font-size:14px;line-height:1.45;margin:4px 0}
+#easy-board .trail-clues button{display:block;color:#734300;min-height:32px;background:transparent;padding:3px 0;border:none;text-align:left;text-decoration:underline}
+#easy-board .comparisons:not(:empty){background:#edf3ee;max-height:186px;overflow:auto}
+.comparisons summary{font-weight:bold;cursor:pointer}
+.comparisons span{display:inline-block;padding:3px 7px;background:white;border-radius:6px;margin:4px 4px 0 0;font-size:13px}
+#guess-form p[role=status]{font-size:13px;color:#93422c;font-weight:bold;margin:8px auto 0}
+#guess-form p[role=status]:empty{display:none}
+#easy-board .rescue:not(:empty){display:grid;gap:7px;margin-top:12px}
+#easy-board .rescue button{background:#fffcf5;color:#134842;border:1px solid #c9c4ae;text-align:left}
+#easy-board .rescue button:hover{background:#def0e7}
+.easy-play .answer-card .action-row:has(#hint-button[hidden]){grid-template-columns:1fr}
+.easy-play #hint-button{background:#164f48;color:white}
+.easy-play #reveal-button{background:#fcf1d7;color:#714611}
+.easy-play .offline-map-marker--landmark{position:absolute;width:19px;height:19px;box-sizing:border-box;border-radius:50% 50% 0 50%;background:#ffbf31;border:2px solid #fff;box-shadow:0 0 0 1.5px #7f490e,0 2px 6px #0005;transform:translate(-100%,-100%);pointer-events:none;z-index:4}
+.easy-play .offline-map-marker--landmark:before{content:"";position:absolute;inset:4px;background:#753d0c;border-radius:50%}
+.easy-play .answer-card:has(#round-result[hidden]) #next-button{display:none!important}
+.easy-play #guess-form .guess-help{line-height:1.45}
+.easy-play .steps .current{outline:2px solid #15554f;outline-offset:1px}
+.easy-play .answer-card:has(#round-result:not([hidden])) #guess-form{display:none!important}
