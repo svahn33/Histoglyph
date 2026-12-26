@@ -1,0 +1,10 @@
+.git/
+.wrangler/
+node_modules/
+worker.mjs
+wrangler.jsonc
+functions/
+tools/
+database/
+.dev.vars*
+.env*

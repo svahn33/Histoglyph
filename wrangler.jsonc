@@ -1,0 +1,8 @@
+{
+  "name":"histoglyph",
+  "compatibility_date":"2025-12-01",
+  "main":"worker.mjs",
+  "assets":{"directory":".","binding":"ASSETS","run_worker_first":["/api/traffic"]},
+  "d1_databases":[{"binding":"TRAFFIC_DB","database_name":"histoglyph-traffic","database_id":"223a32ba-90be-4987-b51a-50d58c49403e"}],
+  "vars":{"TRAFFIC_HASH":"832112d38b283e9e1361ee9030f2b3221aa146c90415e4295399611c5ec0679f"}
+}

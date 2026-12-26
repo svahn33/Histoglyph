@@ -165,13 +165,12 @@ from the repository root. Also regenerate after changing the main navigation.
 Separate paragraphs and ## headings with blank lines. Include image attribution,
 rights information and HTTPS sources. Review facts and permissions before release.
 
-## Optional private traffic report (Cloudflare Pages)
+## Private traffic report (Cloudflare Workers)
 
-1. Create a D1 database and run database/traffic-d1.sql in its SQL console.
-2. In the production Pages project bind that database as TRAFFIC_DB and add
-   TRAFFIC_SECRET as an encrypted secret (random 32+ ASCII characters, no spaces).
-   Never commit the secret. Deploy from the repo root including functions/.
-   Static-only hosting cannot run the endpoint. Keep preview bindings separate.
+1. Run database/traffic-d1.sql in D1. wrangler.jsonc binds TRAFFIC_DB.
+2. Use a random 32-byte token encoded as 64 lowercase hex characters.
+   Set TRAFFIC_HASH to the SHA-256 hex digest of that text without a newline.
+   Never commit the token. Production deploys from main via wrangler deploy.
 3. Visit https://histoglyph.com/ directly, then open /statistics and enter the secret.
    Verify that an unauthenticated GET to /api/traffic returns 401.
    Use Cloudflare rate limiting for POST /api/traffic to reduce automated writes.

@@ -2,9 +2,13 @@ import {pages,modes} from '../../js/traffic.mjs';
 export async function onRequest({request,env}) {
   const reply=(status,data)=>new Response(data?JSON.stringify(data):null,{status,headers:{
     'Cache-Control':'private, no-store','Content-Type':'application/json'}});
-  if(!env.TRAFFIC_DB || !(env.TRAFFIC_SECRET?.length>=24))return reply(503);
+  if(!env.TRAFFIC_DB || !/^[0-9a-f]{64}$/.test(env.TRAFFIC_HASH))return reply(503);
   if(request.method==='GET'){
-    if(request.headers.get('Authorization')!=='Bearer '+env.TRAFFIC_SECRET)return reply(401);
+    const token=request.headers.get('Authorization')?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];
+    if(!token)return reply(401);
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+    const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    if(hash!==env.TRAFFIC_HASH)return reply(401);
     const {results}=await env.TRAFFIC_DB.prepare("SELECT * FROM traffic WHERE day>=date('now','-29 days') ORDER BY day DESC").all();
     const games=await env.TRAFFIC_DB.prepare("SELECT * FROM game_counts WHERE day>=date('now','-29 days')").all();
     return reply(200,{games:games.results,today:new Date().toISOString().slice(0,10),results});
