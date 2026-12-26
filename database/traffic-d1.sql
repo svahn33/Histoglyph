@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS traffic (
+ day TEXT NOT NULL, page TEXT NOT NULL, views INTEGER NOT NULL, entries INTEGER NOT NULL,
+ PRIMARY KEY(day,page)
+);
+CREATE TABLE IF NOT EXISTS game_counts (
+ day TEXT NOT NULL, mode TEXT NOT NULL, starts INTEGER NOT NULL, finishes INTEGER NOT NULL,
+ PRIMARY KEY(day,mode)
+);

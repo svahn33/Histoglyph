@@ -1,3 +1,4 @@
+import {gameProgress,sendTraffic} from "./traffic.mjs";
 import {reverseKey,dailyKeyFor,combinedLog,calendarLog} from "./records.js";
 import {categories,categoryRound} from "./categories.js";
 import {reverseRound,connection,portraitCosts,restorePortrait} from "./discovery.js";
@@ -357,6 +358,7 @@ async function finish(correct,pinResult={}) {
   const person = rounds[currentRound - 1];
   if(correct)celebrate();
   results.push({id: person.id, correct,hints,portraitStage,portraitCost:spent,...pinResult,...version,...easy?.finish(correct)});
+  gameProgress(drill?"training":category?"categories":practice?"archive":reverse?"reverse":"classic",results.length,drill?Infinity:roundCount);
   if(drill){
     practised.push(person);
   }else{
@@ -400,6 +402,7 @@ async function finish(correct,pinResult={}) {
 function trainingReview(){
   if(!drill||gameFinished||!results.length||resultOverlay.hidden)return;
   gameFinished=true;
+  sendTraffic({mode:"training",event:"finish"});
   resultOverlay.hidden=true;
   const found=results.filter(row=>row.correct).length;
   const count=results.length;

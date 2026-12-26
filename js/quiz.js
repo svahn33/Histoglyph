@@ -1,3 +1,4 @@
+import {gameProgress} from "./traffic.mjs";
 import {personalBest,bestLabel,finishBest} from "./best.js";
 import {quizWeek,originalQuestions,choices,editions} from "./expeditions.js";
 import {today,watchDay,total} from "./daily.js";
@@ -111,6 +112,7 @@ function showQuiz(questions){
           return resume();
         }
         rows.push({quiz:true,journeyVersion:1,choice,correct});
+        if(!preview)gameProgress(practice?"journey":"weekly",rows.length,items.length);
         if(!practice)try{
           localStorage.setItem(key,JSON.stringify({...log,[start]:rows}));
         }catch{

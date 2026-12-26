@@ -19,6 +19,7 @@ function page(header,title,description,url,image,content){
 <link rel="canonical" href="https://histoglyph.com/${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:image" content="https://histoglyph.com/${esc(image)}">
 <link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="articles.css">
+<script type="module" src="/js/visits.mjs"></script>
 </head><body class="choosing press">${header}
 <main>${content}</main><footer><a href="./#play">Play Histoglyph</a><a href="editorial.html">Editorial policy</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></footer></body></html>\n`
 }

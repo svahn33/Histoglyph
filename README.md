@@ -164,3 +164,22 @@ To edit existing stories, update `articles.json` and run `node tools/articles.mj
 from the repository root. Also regenerate after changing the main navigation.
 Separate paragraphs and ## headings with blank lines. Include image attribution,
 rights information and HTTPS sources. Review facts and permissions before release.
+
+## Optional private traffic report (Cloudflare Pages)
+
+1. Create a D1 database and run database/traffic-d1.sql in its SQL console.
+2. In the production Pages project bind that database as TRAFFIC_DB and add
+   TRAFFIC_SECRET as an encrypted secret (random 32+ ASCII characters, no spaces).
+   Never commit the secret. Deploy from the repo root including functions/.
+   Static-only hosting cannot run the endpoint. Keep preview bindings separate.
+3. Visit https://histoglyph.com/ directly, then open /statistics and enter the secret.
+   Verify that an unauthenticated GET to /api/traffic returns 401.
+   Use Cloudflare rate limiting for POST /api/traffic to reduce automated writes.
+
+Game counts use the first submitted answer (including reveals) and the last answer or manual training review. They count games, not players. Starts and finishes can fall on different days. Re-run the idempotent SQL script when upgrading.
+
+The report covers the last 30 UTC days. D1 retains daily aggregate totals until
+deleted. No historical backfill. Direct/external navigations estimate visits,
+not unique people. Hidden referrers, automation, blocked scripts and forged
+events affect counts. Add new page slugs to js/traffic.mjs and include the
+visits.mjs module on new pages. Play does not depend on the report.

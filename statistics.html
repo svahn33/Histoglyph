@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Besöksstatistik · Histoglyph</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3eb;color:#173a36;font:16px/1.5 system-ui;margin:6vh auto;padding:0 5%;max-width:980px}
+h1,h2,strong{font:normal clamp(26px,5vw,44px) Georgia}h2{font-size:24px}header{letter-spacing:.18em;font-size:13px;font-weight:bold}
+form,.cards{display:flex;flex-wrap:wrap;gap:12px}input,button,select{font:inherit;border:1px solid #bdb8a8;border-radius:8px;padding:10px;max-width:100%}button{background:#17443e;color:white;cursor:pointer}
+article{background:white;border-radius:14px;padding:20px;margin-top:18px;flex:1}strong{display:block}
+.row{display:grid;grid-template-columns:minmax(105px,1fr) 2fr auto;align-items:center;gap:12px;padding:5px 0;overflow-wrap:anywhere}
+i{background:#278071;height:12px;border-radius:3px}small{color:#51645f}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 2px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}tfoot{font-weight:bold}@media(max-width:500px){table{font-size:13px}}
+</style></head>
+<body><header>HISTOGLYPH / PRIVAT</header><h1>Besöksstatistik</h1>
+<form id="login"><input type="password" placeholder="Lösenord" aria-label="Lösenord" required autocomplete="current-password">
+<select aria-label="Period"><option value="1">Idag</option><option value="7" selected>Senaste 7 dagarna</option><option value="30">Senaste 30 dagarna</option></select><button>Visa statistik</button></form>
+<p role="status"></p><main hidden>
+<div class="cards"><article>Uppskattade besök<strong></strong></article><article>Sidvisningar<strong></strong></article></div>
+<article><h2>Spelomgångar</h2>
+<table><thead><tr><th>Spelläge</th><th>Påbörjade</th><th>Slutförda</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<small>Första svaret räknas som start, sista svaret som avslut. Träning avslutas manuellt. En omgång kan börja och sluta under olika perioder.</small></article>
+<article><h2>Besök per dag · UTC</h2><div id="days"></div></article>
+<article><h2>Sidvisningar per sida och spelläge</h2><div id="pages"></div></article>
+<p><small>Direkta och externa ankomster räknas som besök. Samma person kan räknas flera gånger. Ett byte av spelläge räknas som en visning. Dagar utan data visas som streck.</small></p></main>
+<script type="module">
+const $=s=>document.querySelector(s), form=$('form'), status=$('[role=status]');
+let report;
+const labels={play:'Classic',reverse:'Twin Pins',free:'Free play',weekly:'Weekly',year:'The World In'};
+function bars(target,rows){
+ const max=Math.max(1,...rows.map(([,n])=>n??0));
+ $(target).replaceChildren(...rows.map(([name,n])=>{
+  const row=document.createElement('div'),bar=document.createElement('i');
+  row.className='row';
+  bar.style.width=100*(n??0)/max+'%';
+  row.append(labels[name]||name.replace(/^read-/,'').replaceAll('-',' '),bar,String(n??'—'));
+  return row;
+ }));
+}
+function draw(){
+ if(!report)return;
+ const days=new Map(),pages=new Map();
+ for(let i=0;i<Number($('select').value);i++)days.set(new Date(Date.parse(report.today)-86400000*i).toISOString().slice(0,10),null);
+ let visits=0,views=0;
+ for(const {day,page,entries,views:n} of report.results){
+  if(!days.has(day))continue;
+  visits+=entries;views+=n;
+  days.set(day,(days.get(day)??0)+entries);
+  pages.set(page,(pages.get(page)||0)+n);
+ }
+ $('main').hidden=false;
+ const names={classic:'Classic',reverse:'Twin Pins',weekly:'Weekly',events:'Events',categories:'Kategorier',training:'Träning',archive:'Tidigare dagar',journey:'Tidigare resor'};
+ const sums=new Map();
+ let starts=0,ends=0;
+ for(const row of report.games){
+  if(!days.has(row.day))continue;
+  const pair=sums.get(row.mode)||[0,0];
+  pair[0]+=row.starts;pair[1]+=row.finishes;
+  starts+=row.starts;ends+=row.finishes;sums.set(row.mode,pair);
+ }
+ function line(...values){
+  const tr=document.createElement('tr');
+  for(const val of values)tr.insertCell().textContent=val;
+  return tr;
+ }
+ $('tbody').replaceChildren(...Array.from(sums,([mode,pair])=>line(names[mode],...pair)));
+ $('tfoot').replaceChildren(line('Totalt',starts,ends));
+ status.textContent=views||sums.size?'':'Inga registrerade visningar under perioden.';
+ const totals=document.querySelectorAll('strong');
+ totals[0].textContent=views?visits:'—';totals[1].textContent=views||'—';
+ bars('#days',[...days]);bars('#pages',[...pages].sort((a,b)=>b[1]-a[1]));
+}
+$('select').onchange=draw;
+form.onsubmit=async e=>{
+ e.preventDefault();report=null;$('main').hidden=true;status.textContent='Hämtar…';
+ const key=$('input').value;$('input').value='';$('button').disabled=true;
+ try{
+  const res=await fetch('/api/traffic',{headers:{Authorization:'Bearer '+key},cache:'no-store',redirect:'error'});
+  if(res.status===401){status.textContent='Fel lösenord.';return}
+  if(!res.ok)throw Error();
+  report=await res.json();draw();
+ }catch{status.textContent='Statistiken är inte ansluten eller kan inte hämtas.'}
+ finally{$('button').disabled=false}
+};
+</script></body></html>

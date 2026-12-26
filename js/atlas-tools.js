@@ -1,3 +1,4 @@
+import {gameProgress} from "./traffic.mjs";
 import {personalBest,bestLabel,finishBest} from "./best.js"
 import {subjects,indexLives,screen} from './world.js'
 import {historyLevel} from './eras.js'
@@ -254,6 +255,7 @@ function eventGame(root){
       const km=Math.round(distance(guess,target)),points=Math.round(100*Math.exp(-km/1600))
       score+=points
       results.push('<li>'+title+' · '+answer+' · '+km+' km · '+points+'/100</li>')
+      gameProgress('events',results.length,5)
       if(results.length===5)record=finishBest('events',score,priorBest)
       map.setGameLocations([guess,target]);map.fitToLocations([guess,target])
       status.textContent='Green pin · '+answer+' · '+km.toLocaleString('en')+' km away · +'+points+' points. '+info
